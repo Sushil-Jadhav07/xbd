@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import mailchimp from '@mailchimp/mailchimp_marketing';
 
+export const dynamic = 'force-static';
+
 // Check if Mailchimp is configured
 const isMailchimpConfigured = process.env.MAILCHIMP_API_KEY && 
                               process.env.MAILCHIMP_API_SERVER && 

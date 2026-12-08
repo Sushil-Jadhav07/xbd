@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>REWIRE X embed test</title>
+<style>
+:root{--ink:#18202E;--ink2:#222B3B;--line:#343E50;--paper:#F7F4EE;--mute:#B9C0CC;--copper:#C9A45C;--warn:#E8A08A}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:18px}
+h1{font:600 1.6rem Georgia,serif;margin:0} p{margin:0}
+.mute{color:var(--mute);font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
+td:first-child{color:var(--mute);width:42%}
+.ok{color:var(--copper);font-weight:600} .bad{color:var(--warn);font-weight:600}
+button{font:600 .95rem system-ui;padding:10px 16px;border:1px solid var(--copper);background:var(--copper);color:var(--ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:150px;background:var(--ink2);color:var(--paper);border:1px solid var(--line);font:13px/1.4 ui-monospace,monospace;padding:10px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="mute">REWIRE X · Technical check for Aniket · not for learners</p>
+  <h1>Can the Engage pages work inside Graphy?</h1>
+  <p class="mute">Open this page in each of the three ways listed at the bottom. Each time, press "Save a marker", then "Copy the report", and send the reports to Anuj.</p>
+  <table id="t"></table>
+  <div class="row">
+    <button id="mark">Save a marker</button>
+    <button class="ghost" id="clip">Test copy to clipboard</button>
+    <button class="ghost" id="prn">Test print</button>
+    <button class="ghost" id="copy">Copy the report</button>
+  </div>
+  <p class="mute" id="msg"></p>
+  <textarea id="rep" readonly></textarea>
+  <p class="mute"><b>The three ways to open it:</b> (1) directly in a browser tab at its xbd.co.in address; (2) as a Graphy <b>Link</b> item; (3) as a Graphy <b>Text</b> item with this HTML pasted in: <code>&lt;iframe src="THIS-PAGE-ADDRESS" style="width:100%;height:900px;border:0" allow="clipboard-write"&gt;&lt;/iframe&gt;</code>. Do (1) first, then (2) and (3), on Chrome, Safari and the Graphy mobile app if you use it.</p>
+</div>
+<script>
+const R={};const $=s=>document.querySelector(s);
+function row(k,v,good){R[k]=v;$("#t").insertAdjacentHTML("beforeend",`<tr><td>${k}</td><td class="${good===true?"ok":good===false?"bad":""}">${v}</td></tr>`)}
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+row("Opened inside a frame",framed?"Yes":"No (direct tab)",null);
+let parent="—";try{if(location.ancestorOrigins&&location.ancestorOrigins.length)parent=location.ancestorOrigins[location.ancestorOrigins.length-1]}catch(e){}
+if(parent==="—"&&framed&&document.referrer){try{parent=new URL(document.referrer).origin}catch(e){}}
+row("Page it sits inside",framed?parent:"—",null);
+row("This page's own address",location.origin+location.pathname,null);
+let ls=false;try{localStorage.setItem("rewire.embedtest.probe","1");ls=localStorage.getItem("rewire.embedtest.probe")==="1"}catch(e){}
+row("Can save to browser storage",ls?"Yes":"No: pages could not keep answers",ls);
+let prev=null;try{prev=localStorage.getItem("rewire.embedtest.marker")}catch(e){}
+row("Marker found from an earlier visit",prev?prev:"None yet",prev?true:null);
+let sandboxed="Unknown";try{sandboxed=(window.origin==="null")?"Yes, without same-origin: storage blocked":"No sign of a restrictive sandbox"}catch(e){}
+row("Sandbox",sandboxed,!(sandboxed.startsWith("Yes")));
+row("Browser",navigator.userAgent.replace(/^Mozilla\/5\.0 /,""),null);
+if(document.hasStorageAccess){document.hasStorageAccess().then(v=>row("Storage access granted to this frame",v?"Yes":"No (storage may be partitioned)",v)).catch(()=>{})}
+$("#mark").onclick=()=>{const v=(framed?"framed in "+parent:"direct tab")+" · "+new Date().toLocaleString("en-GB");try{localStorage.setItem("rewire.embedtest.marker",v);$("#msg").textContent="Marker saved: "+v+". Now open the page the next way and see whether it is found."}catch(e){$("#msg").textContent="Could not save: storage is blocked here."}};
+$("#clip").onclick=()=>{try{navigator.clipboard.writeText("REWIRE X clipboard test").then(()=>{row("Copy to clipboard","Works",true)},()=>{row("Copy to clipboard","Blocked: pages will fall back to select-and-copy",false)})}catch(e){row("Copy to clipboard","Blocked: pages will fall back to select-and-copy",false)}};
+$("#prn").onclick=()=>{let opened=false;const t=Date.now();try{window.print();opened=Date.now()-t>300}catch(e){}
+  row("Print window (needed for the Memo PDF)",opened?"Opened":"Did not open, or closed at once: check by eye",opened?true:null)};
+$("#copy").onclick=()=>{const txt=Object.entries(R).map(([k,v])=>k+": "+v).join("\n");$("#rep").value=txt;$("#rep").select();try{navigator.clipboard.writeText(txt).then(()=>$("#msg").textContent="Report copied.",()=>$("#msg").textContent="Report selected: press Ctrl+C or ⌘C.")}catch(e){$("#msg").textContent="Report selected: press Ctrl+C or ⌘C."}};
+</script>
+</body>
+</html>

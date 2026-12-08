@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Judgement Checks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: seven set tabs → one question card at a time → running summary.
+   Single theme, matching the REWIRE X module page: copper marks the design answer; steel and grey mark the traps. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E; --warn:#E8A08A;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)} h3{font-size:1.15rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.1rem;color:var(--mute);max-width:64ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:16px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+
+/* predict */
+.card{border:1px solid var(--line);background:var(--ink-2);padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+.scenario{font-size:1.15rem;line-height:1.5;max-width:60ch}
+.scenario b{color:var(--copper);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{min-height:52px;padding:12px 16px;text-align:left;font:500 1rem/1.3 var(--f-body);color:var(--paper);background:var(--ink);border:1px solid var(--line);cursor:pointer}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true].right{border-color:var(--copper);background:var(--ink-3)}
+.opt[aria-pressed=true].wrong{border-color:var(--steel);background:var(--ink-3)}
+.opt.answer{border-color:var(--copper)}
+.opt[disabled]{cursor:default}
+.reveal{border-left:2px solid var(--copper);padding-left:16px;display:grid;gap:8px}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.chartbox{display:grid;gap:10px;min-width:0}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{font:500 .85rem/1 var(--f-body);color:var(--mute);background:transparent;border:0;padding:9px 14px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink-3);color:var(--paper)}
+.scn{display:grid;gap:8px;justify-items:start}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle}
+.scale-note{font-size:.92rem;color:var(--mute);border-left:2px solid var(--line);padding-left:12px;min-height:2.8em}
+.controls{display:grid;gap:20px;border:1px solid var(--line);padding:20px;background:var(--ink-2)}
+.ctl{display:grid;gap:6px}
+.ctl-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctl label{font-size:.92rem;color:var(--mute)}
+.ctl output{font-family:var(--f-mono);font-size:.95rem;color:var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl small{font-size:.78rem;color:var(--faint)}
+input[type=range]{width:100%;accent-color:var(--copper);height:28px;margin:0}
+.mine{display:grid;gap:10px}
+.mine-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine label{font-size:.82rem;color:var(--mute);display:grid;gap:4px}
+input[type=number],input[type=text],textarea,select{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink);border:1px solid var(--line);padding:9px 11px;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--copper);outline:none}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer;color:var(--paper)}
+.toggle input{accent-color:var(--copper);width:18px;height:18px}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+
+/* readouts */
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:760px){.reads{grid-template-columns:minmax(0,1fr)}}
+.read{background:var(--ink);padding:18px 20px;display:grid;gap:6px;align-content:start}
+.read .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.read .v{font-family:var(--f-display);font-size:clamp(1.9rem,4.5vw,2.5rem);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.read .v.c{color:var(--copper)}
+.read p{font-size:.9rem;color:var(--mute)}
+.insight{font-family:var(--f-display);font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.3;max-width:52ch;text-wrap:balance}
+.insight em{color:var(--copper)}
+
+/* reflect */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.foot{font-size:.82rem;color:var(--faint);display:grid;gap:6px;max-width:80ch}
+.locked{opacity:.35;pointer-events:none;filter:saturate(.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .4s ease both}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+.sets{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:860px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.set:last-child{grid-column:1/-1}}
+.set{display:grid;gap:2px;padding:12px 14px;background:var(--ink);color:var(--paper);text-decoration:none;min-width:0}
+.set:hover{background:var(--ink-2)} .set.locked{opacity:.45;cursor:default} .set.locked:hover{background:var(--ink)} .set.on{background:var(--ink-3);box-shadow:inset 0 -2px 0 var(--copper)}
+.set .n{font-family:var(--f-display);font-weight:700;font-size:1.3rem;color:var(--copper);line-height:1}
+.set .nm{font-size:.86rem;line-height:1.3} .set .st{font-family:var(--f-mono);font-size:.7rem;color:var(--faint);letter-spacing:.06em}
+.qopts{display:grid;gap:10px}
+.qopt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;text-align:left;padding:14px 16px;background:var(--ink);border:1px solid var(--line);color:var(--paper);font:inherit;font-size:1rem;line-height:1.45;cursor:pointer}
+.qopt:hover:not([disabled]){border-color:var(--mute)} .qopt[disabled]{cursor:default}
+.qopt .l{font-family:var(--f-display);font-weight:700;font-size:1.2rem;color:var(--faint);line-height:1.2}
+.qopt .tag{grid-column:2} .qopt.right{border-color:var(--copper)} .qopt.right .l{color:var(--copper)}
+.qopt.picked-wrong{border-color:var(--steel);background:var(--ink-3)} .qopt.picked-right{background:var(--ink-3)}
+.tag{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.tag.t1{color:var(--steel)} .tag.t2{color:var(--mute)} .tag.t3{color:var(--copper)}
+.big{font-family:var(--f-display);font-size:clamp(2.6rem,8vw,3.4rem);font-weight:600;line-height:1} .big small{font-size:1rem;color:var(--mute);font-family:var(--f-body)}
+.dots{display:flex;gap:8px;flex-wrap:wrap} .dots span{font-family:var(--f-mono);font-size:.75rem;padding:6px 10px;border:1px solid var(--line)}
+.dots .y{border-color:var(--copper);color:var(--copper)} .dots .n{color:var(--faint)}
+.note{border-left:2px solid var(--line);padding:4px 0 4px 14px;color:var(--mute);font-size:.94rem}
+.summary{display:grid;gap:14px}
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:640px){.sumrow{grid-template-columns:minmax(0,1fr)}}
+.sumrow>div{background:var(--ink);padding:16px 18px;display:grid;gap:4px;align-content:start}
+.sumrow .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.sumrow .v{font-family:var(--f-display);font-size:2rem;font-weight:600;line-height:1.1} .sumrow .v.c{color:var(--copper)} .sumrow .v small{font-size:.95rem;color:var(--mute);font-family:var(--f-body)}
+.rev{display:grid;gap:18px;padding-left:20px;margin:0} .rev li{display:grid;gap:6px} .rev .ans{display:grid;gap:2px}
+a.btn{text-decoration:none}
+.dash{display:grid;gap:18px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);background:var(--ink-2);padding:18px;display:grid;gap:10px;align-content:start}
+.panel h3{font-size:1.05rem}
+.drow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 40px;gap:12px;align-items:center}
+.dn{font-size:.86rem;line-height:1.3;min-width:0} .dn b{color:var(--copper);font-family:var(--f-display);margin-right:4px}
+.dtrack{position:relative;height:12px;background:var(--ink)}
+.dfill{position:absolute;left:0;top:0;bottom:0;background:var(--steel)} .dfill.hi{background:var(--copper)} .dfill.trap{background:var(--mute)}
+.dmark{position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:var(--paper);opacity:.5}
+.dv{font-family:var(--f-mono);font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums}
+.verdict-s{border-left:2px solid var(--steel);padding:4px 0 4px 12px;display:grid;gap:4px;margin-top:6px}
+@media (max-width:480px){.drow{grid-template-columns:minmax(0,1fr) 40px}.drow .dtrack{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· Judgement checks</span></div>
+  <div class="beats" id="beats"></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · The Exponential Shift · Engage</p>
+    <h1>Judgement <em>checks</em></h1>
+    <p class="lede">Five scenarios at the end of each section, opened from the course as you reach it. Every wrong answer is one a capable leader would plausibly give: the linear answer, the bolt-on answer, the cost answer or the follower answer. If you pick one and think "that is exactly what my leadership team would have said", the check is doing its job.</p>
+  </section>
+
+  <nav class="sets" id="sets" aria-label="Choose a set"></nav>
+
+  <section class="card" id="stage" aria-live="polite"></section>
+
+  <section class="summary" id="summary" aria-live="polite"></section>
+
+  <footer class="foot">
+    <p>Each set can be taken twice. Your better score counts. The options are reshuffled on the second attempt. An average of 70% across all seven sets, together with a submitted Exponential Shift Memo, earns the Certificate of Completion with Assessment.</p>
+  </footer>
+</main>
+
+<script>
+/* Judgement-check item bank. Each option has a type: design (correct), linear, bolt (bolt-on), cost, follower. */
+const SETS=[
+{id:1,name:"The Exponential Shift",sec:"Section I",after:"A6",lessons:"A1 to A6",items:[
+ {b2b:true,q:"A logistics company's CFO says AI route planning costs too much and should be revisited in three years. Running it today costs five times what the human planners cost, and that cost is falling about 60% a year. What is the best response?",
+  o:[["Start redesigning route planning now, so the new process is running when the costs cross","design"],["Agree, and revisit once AI is clearly cheaper than the planners","linear"],["Give the planners an AI tool that speeds up their current work","bolt"],["Reduce the planning team now to fund a future AI project","cost"]],
+  x:"At a 60% annual fall, a fivefold gap closes in under two years, and redesigning the work takes time. Waiting for the crossover means committing too late. This is X-Lab 1's decision point."},
+ {b2b:true,q:"A bank's head of SME lending plans to give every relationship manager an AI assistant that drafts credit memos. Which question best tests whether this is part of the exponential shift or simply a faster version of the old process?",
+  o:[["If an agent can assemble and assess the case end to end, which parts of the credit process still need a person, and why?","design"],["How many hours per memo will relationship managers save?","cost"],["Which vendor's assistant has the best accuracy?","follower"],["How quickly can we roll it out to every branch?","bolt"]],
+  x:"Agents change what work exists, not just how fast it is done. The other questions all accept the current process as given and ask how to speed it up."},
+ {b2b:false,q:"Two competitors in the same market have access to exactly the same AI models at the same price. Which is most likely to build an advantage that lasts?",
+  o:[["The one that designs intelligence into how it makes decisions and serves customers","design"],["The one with the larger AI budget","linear"],["The one running the most AI pilots","bolt"],["The one that hires the best data scientists to work alongside existing teams","bolt"]],
+  x:"When everyone can buy the same AI, access stops being an advantage. What differs is how intelligence is designed into the organisation. Budgets, pilots and specialists added to an unchanged model are the activity trap."},
+ {b2b:true,q:"An industrial pump maker could add a sensor and connectivity to every pump for about 3% more cost. No customer is asking for it. What does the NVIDIA story suggest?",
+  o:[["Put it in every pump and open the data to service partners, accepting the cost now for an installed base later","design"],["Offer it only on premium pumps, where customers will pay for it","bolt"],["Wait until customers start asking for it","linear"],["Partner with a sensor company that sells retrofits to customers who want them","follower"]],
+  x:"NVIDIA put CUDA in every chip, so the capability reached the people who would discover its use. Ring-fencing keeps a platform safe and sterile. The caution applies too: this only pays where an ecosystem can form around the data."},
+ {b2b:false,q:"A competitor has tripled its output in two years with half your headcount. Your board calls it an outlier that will not last. Which response reflects the exponential shift?",
+  o:[["Ask what in its design lets output grow without proportional people, and where you would need to change to do the same","design"],["Wait two more years to see whether the growth holds","linear"],["Benchmark your cost per unit against theirs and close the gap","cost"],["Copy its marketing and pricing approach","follower"]],
+  x:"The shift is visible first as an outlier. By the time it looks normal, the design advantage has compounded. The useful question is about architecture, not about this year's numbers."}
+]},
+{id:2,name:"Design for a Winner-Takes-Most World",sec:"Section II",after:"A13",lessons:"A7 to A13",items:[
+ {b2b:true,q:"A mid-sized logistics company grows revenue 15% a year. Its board proposes deploying AI route optimisation across the fleet to cut fuel costs by 8%. Which question should the board ask first?",
+  o:[["Does every route we run make the next route better, and if not, why not?","design"],["What is the payback period on the software?","cost"],["How quickly can we roll it out to every depot?","bolt"],["Which competitor has already deployed it?","follower"]],
+  x:"Only one question asks whether the business has a learning loop, which is what turns growth from additive to compounding. The others make the linear model faster."},
+ {b2b:true,q:"A cement maker writes a strategy every three years. Since the last one, its two key assumptions, energy prices and infrastructure demand, have both changed. What is the best change to how it plans?",
+  o:[["Keep a long-term direction, but re-allocate capital every quarter against the few signals that would change it","design"],["Commission a more detailed three-year plan with better forecasts","linear"],["Hire a scenario-planning consultancy once a year","bolt"],["Freeze capital spending until the uncertainty clears","cost"]],
+  x:"When assumptions expire faster than the plan, a better forecast does not help. A shorter loop does. This is X-Lab 3: the rolling plan stays true far more of the time."},
+ {b2b:true,q:"A distributor of hospital consumables sees a marketplace take 55% of hospital orders in its region, growing as both hospitals and suppliers join. The distributor plans a heavy discount campaign. What is the best judgement?",
+  o:[["First check whether the marketplace is past its tipping point; if it is, join it or build a network it cannot reach","design"],["Discount harder to win the hospitals back","follower"],["Launch its own online ordering website","bolt"],["Rely on long-standing relationships to hold customers","linear"]],
+  x:"Above a tipping point, a networked leader pulls in more than its share of new customers and money cannot buy the lead back. This is X-Lab 4. The question is where you can still build something the leader cannot."},
+ {b2b:false,q:"A traditional bank wants to compete with a digital bank that serves customers at a fraction of its cost per account. Which move addresses the architecture advantage rather than the symptoms?",
+  o:[["Build a new operation designed around digital service from the start, and move customers onto it over time","design"],["Launch a mobile app on top of the existing core systems and processes","bolt"],["Close a fifth of its branches to cut costs","cost"],["Match the digital bank's prices","follower"]],
+  x:"The digital bank's advantage is its architecture, not its app or its prices. An app on an old core keeps the old cost structure. This is the lesson of A11."},
+ {b2b:false,q:"A challenger is winning with a model your organisation could copy. In the light of A13 and Dilemma 2, what is the strongest response?",
+  o:[["Make your own architecture compound by connecting what only you have","design"],["Copy the challenger's visible tactics in a separate unit","bolt"],["Cut prices to defend share","cost"],["Wait to see whether the challenger becomes profitable","linear"]],
+  x:"Copying a challenger's tactics imports its costs without its system. Structural advantage comes from making your own architecture compound, before the advantage becomes obvious."}
+]},
+{id:3,name:"Hyperconvergence",sec:"Section III",after:"A20",lessons:"A14 to A20",items:[
+ {b2b:true,q:"A lift manufacturer has sensors in its lifts that send data to a service centre, where engineers decide when to send a technician. Which change turns this into an autonomous platform?",
+  o:[["The system predicts failures, schedules the visit, orders the parts and routes the technician, with engineers handling the exceptions","design"],["Add more engineers to watch the dashboards","linear"],["Give building managers a dashboard of their lifts' status","bolt"],["Move monitoring to a lower-cost service centre","cost"]],
+  x:"An autonomous platform senses, decides and acts, with people setting rules and handling exceptions. The other options keep a person in every decision."},
+ {b2b:true,q:"A tractor maker runs its dealer network, its parts business and its farm-data service as three divisions with separate targets. What is the most valuable first step?",
+  o:[["Connect them, so machine data tells dealers what each farm will need and dealers' work improves the data","design"],["Sharpen each division's targets separately","linear"],["Launch a customer app","bolt"],["Merge the divisions to cut overheads","cost"]],
+  x:"Networks within networks: the value comes from a gain in one showing up in the others. Separate targets keep three linear businesses."},
+ {b2b:false,q:"Two firms have the same revenue. One owns more plants. The other runs a platform that improves each time a customer uses it and serves a new customer at almost no extra cost. Which is likely to be stronger in five years?",
+  o:[["The platform firm, because each customer improves the service for the next while adding little cost","design"],["The plant owner, because physical scale is hard to copy","linear"],["The plant owner, once it adds AI maintenance to each plant","bolt"],["Whichever spends more on marketing","follower"]],
+  x:"The new economics of scale come from learning and near-zero marginal cost, not from owning more assets. Assets still matter, but they stop being the source of compounding."},
+ {b2b:false,q:"A home-appliance maker plans to connect its fridges, washing machines and air conditioners. Which design creates an autonomous experience rather than a set of connected gadgets?",
+  o:[["Devices that coordinate with each other around the household's patterns, with the household setting its preferences","design"],["An app to switch each device on and off remotely","bolt"],["More features on every device","linear"],["Cheaper devices to win market share","cost"]],
+  x:"An autonomous experience is designed around the customer's life, not the device. Remote control of each gadget is connectivity added on."},
+ {b2b:true,q:"A software firm connected its customer network to a partner network: partner-built add-ons attracted more customers, which attracted more partners. Where should it invest next?",
+  o:[["Connect a third network, its usage data, so add-ons and service improve with every customer and reinforce both loops","design"],["Hire more salespeople to capture the demand","linear"],["Raise prices while demand is strong","cost"],["Buy a competitor's add-ons","follower"]],
+  x:"Each connected network strengthens the others. Adding a third, here data, makes the multiplier stronger. X-Lab 4 shows how connecting networks moves the tipping point."}
+]},
+{id:4,name:"X-treme Reach",sec:"Section IV · first pillar",after:"A29",lessons:"A21 to A29",items:[
+ {b2b:true,q:"An industrial pump manufacturer sells through distributors and learns about a failure only when a customer calls. Which move most increases its reach in the X-Framework sense?",
+  o:[["Instrument the pump so it signals wear and triggers service before the customer notices a problem","design"],["Double the distributor network","linear"],["Add a customer service chatbot to the website","bolt"],["Increase the digital marketing budget","cost"]],
+  x:"X-treme Reach means being present where the need originates, often before the customer can name it. More distributors or marketing buy more of the same reach; a chatbot automates the old moment."},
+ {b2b:true,q:"A commercial property insurer wants to extend its reach. Which is a cognitive product move?",
+  o:[["Sensors at insured warehouses detect fire and water risk early, alert the client and adjust cover, so the product acts before a claim","design"],["Expand the broker network","linear"],["Put a quotation chatbot on the website","bolt"],["Cut premiums to win share","cost"]],
+  x:"A cognitive product senses, learns and acts on the customer's behalf. It reaches the customer at the origin of the need, not when they come looking for cover."},
+ {b2b:false,q:"A publisher sells exam textbooks through bookshops. Where does its customers' need originate, and how could it reach them there?",
+  o:[["At the moment a concept confuses a student while studying, by offering the right explanation inside the study tools they already use","design"],["During exam season, through more bookshop promotions","linear"],["On its own online store","bolt"],["Wherever prices are lowest, through discounts","cost"]],
+  x:"The need originates in a moment of confusion, long before a purchase. Reach at the point of need origination is the lesson of the Kindle case."},
+ {b2b:true,q:"A business-software firm's cost to serve each new customer is mostly onboarding consultants. What would change its reach economics?",
+  o:[["A product that configures itself from the customer's own data and learns from every onboarding, so each one costs less","design"],["Cheaper consultants offshore","cost"],["Implementation partners who supply the consultants","linear"],["A larger help-centre knowledge base","bolt"]],
+  x:"Reach economics change when the product, not people, does the work of reaching and serving, and gets better with each customer. Cheaper or outsourced people keep the cost per customer linear."},
+ {b2b:true,q:"A grocer has built world-class warehouse automation. Which approach treats intelligence as the engine of the business rather than an add-on?",
+  o:[["Treat the automation as the business itself, improving with every order at every site that runs it, including other retailers' sites","design"],["Use it only to reduce its own operating costs","cost"],["Add a recommendation engine to the website","bolt"],["Keep it as a private advantage for its own stores","linear"]],
+  x:"Ocado's lesson, and Dilemma 4's: turning the automation into a platform is the design move. Whether it compounds depends on two further tests: does reaching the next partner get cheaper, and does each partner make the platform more valuable to the others?"}
+]},
+{id:5,name:"X-tracting Emotional Influence",sec:"Section IV · second pillar",after:"A34",lessons:"A30 to A34",items:[
+ {b2b:true,q:"A cloud provider's client suffers an outage at 2 a.m. Which response is designed to extract emotional influence in the moment of truth?",
+  o:[["Detect it and message the client before they notice, with a named engineer and a live status, without waiting for approvals","design"],["Send the standard incident report the next business day, as the contract requires","linear"],["Offer service credits automatically","cost"],["Send a satisfaction survey after the incident is closed","bolt"]],
+  x:"In B2B, the emotions are risk, exposure and trust. The moment of truth is the outage. Speed and ownership in that moment build more influence than any compensation afterwards."},
+ {b2b:false,q:"A brand gets a moment of genuine cultural relevance, but its response takes three weeks because of approvals. What is the best fix?",
+  o:[["Agree guardrails in advance so a small team can respond within hours without escalation","design"],["Set aside a bigger budget for the next moment","linear"],["Hire an agency to monitor trends","bolt"],["Skip cultural moments and focus on the product","linear"]],
+  x:"Speed in emotional moments is an organisational design choice: who can decide, and what does not need approval. This is the Oreo lesson, and X-Lab 6's point about relevance decaying with delay."},
+ {b2b:false,q:"Which approach creates emotional reach at near-zero marginal cost?",
+  o:[["A recognisable, consistent voice that comments on shared moments, so each piece costs little and is widely shared","design"],["A celebrity endorsement for each campaign","linear"],["Paying influencers for every post","cost"],["Programmatic ads targeted by interest","bolt"]],
+  x:"When each piece of influence is cheap to make and spreads on its own, reach stops scaling with spend. That is the Amul lesson."},
+ {b2b:true,q:"A software vendor's renewal with a large client is at risk. The client's sponsor fears she will be blamed if the system disappoints. What builds the most influence?",
+  o:[["Give her evidence of value she can take to her board, and make her success visible inside her organisation","design"],["Discount the renewal","cost"],["Arrange a dinner with the vendor's CEO","linear"],["Ship the features on her wish list","bolt"]],
+  x:"In B2B buying, the deepest emotion is often career risk. Influence comes from making the buyer safe and successful, not from price or hospitality."},
+ {b2b:false,q:"Which organisational change most increases a company's ability to act in emotional moments at scale?",
+  o:[["Push decisions to the teams closest to the moment, with live data and clear guardrails","design"],["Create a central committee to approve every response for brand safety","linear"],["Buy a new customer-experience platform","bolt"],["Reduce frontline staff to fund the platform","cost"]],
+  x:"Extracting at scale depends on how the organisation is designed: decision rights, data and guardrails close to the moment. Central control slows every response."}
+]},
+{id:6,name:"X-tending Value",sec:"Section IV · third pillar",after:"A39",lessons:"A35 to A39",items:[
+ {b2b:false,q:"A profitable regional bank's lending book is still growing 12% a year. The CFO argues that a new platform business should wait until that growth slows. What does the tipping-point logic suggest?",
+  o:[["Disagree: the cheapest time to fund the second curve is while the first is still rising","design"],["Agree: fund new ventures from the surplus once the core matures","linear"],["Agree: focus protects margin","cost"],["Run a small pilot and decide in three years","bolt"]],
+  x:"Funding the next curve from a declining core deepens the valley between curves. Waiting feels prudent but closes the window. This is X-Lab 7."},
+ {b2b:true,q:"An equipment rental firm's core business grows 10% a year, and every machine it rents carries telematics. What is the strongest second curve?",
+  o:[["Sell site-productivity insight to contractors using the fleet's data, and fund it now","design"],["Open more depots","linear"],["Add online booking","bolt"],["Renew the fleet to cut maintenance costs","cost"]],
+  x:"X-tending Value means moving into the next value curve while the core still grows, often by selling outcomes or insight rather than more of the product."},
+ {b2b:true,q:"A retailer has built a logistics network for its own use. It has spare capacity and performs better than anything it could buy. What is the tipping-point move?",
+  o:[["Offer it to other sellers as a service, turning a cost centre into a business that improves with volume","design"],["Keep it for its own use to protect the advantage","linear"],["Outsource logistics to cut costs","cost"],["Add a parcel-tracking app","bolt"]],
+  x:"An internal capability can become a new value curve when opened to others, and more volume makes it better for everyone. The pivots in A37 follow this pattern."},
+ {b2b:true,q:"A credit bureau holds decades of repayment data and sells reports to lenders. How could it extend value through intelligence?",
+  o:[["Build decision services that sit inside lenders' workflows and learn from every lending outcome","design"],["Sell more reports to more lenders","linear"],["Add data-visualisation dashboards to the reports","bolt"],["Cut report prices to win volume","cost"]],
+  x:"The intelligence extension turns data into decisions that improve with use, placed where the customer acts. More reports is the same curve."},
+ {b2b:true,q:"The owner of a family textile mill asks whether the X-Framework applies to a business like hers. What is the most accurate answer?",
+  o:[["Yes: start where the mill's knowledge can compound, such as using production and buyer data to develop fabrics before buyers ask","design"],["No: it is meant for technology companies","linear"],["Yes: buy an ERP system and some AI tools","bolt"],["Only after automating to bring costs down","cost"]],
+  x:"The reflection in A39 is that the framework applies to traditional industries, but through design choices, not technology purchases."}
+]},
+{id:7,name:"The Exponential Enterprise",sec:"Section V",after:"A45",lessons:"A40 to A45",items:[
+ {b2b:true,q:"A steel distributor sets prices once a week in a pricing meeting. What is the most exponential change?",
+  o:[["Price every quote in real time from stock, demand and cost, with people setting the rules and handling exceptions, so each quote improves the model","design"],["Hold the pricing meeting twice a week","linear"],["Give the meeting a better pricing dashboard","bolt"],["Reduce the size of the pricing team","cost"]],
+  x:"Algorithmic operations make routine decisions continuously and learn from each one. People move to setting rules and handling exceptions."},
+ {b2b:false,q:"Which measure would best show whether an organisation is becoming an exponential enterprise?",
+  o:[["Value created per person and per unit of capital, rising as the organisation grows","design"],["Revenue growth","linear"],["The number of AI projects under way","bolt"],["The cost-to-income ratio","cost"]],
+  x:"Exponential leverage shows up as output growing faster than people and capital. Revenue alone can grow linearly, and project counts measure activity, not design."},
+ {b2b:false,q:"Two firms in the same industry adopt AI at the same time. One widens its lead every year. What most likely explains the difference?",
+  o:[["It redesigned workflows and decision rights around AI, rather than adding tools to existing ones","design"],["It started buying AI tools earlier","follower"],["It spent more on AI","linear"],["It cut costs faster with AI","cost"]],
+  x:"The divide between leaders and the rest comes from redesign, not from timing or spending. Tools on an unchanged model improve it at the margin."},
+ {b2b:true,q:"An agricultural equipment maker is considering selling outcomes, such as yield per acre, instead of machines. What is the biggest design requirement?",
+  o:[["Machines, data and agronomy linked so the company can guarantee and keep improving the outcome, sharing risk with the farmer","design"],["Bigger discounts for dealers","linear"],["An app for farmers","bolt"],["Cheaper machines","cost"]],
+  x:"Selling outcomes requires the company to control and improve the result, which means connecting product, data and service. This is the John Deere lesson."},
+ {b2b:false,q:"The CEO says that AI is the IT department's job. What is the best reply?",
+  o:[["AI is a question of business design, so the CEO and the leadership team own where the organisation learns and compounds","design"],["Agree: IT understands the technology","linear"],["Appoint a Chief AI Officer to run the AI projects","bolt"],["Ask finance to track the return on each AI project","cost"]],
+  x:"Leadership owns the design of the organisation. Delegating AI to a function or a projects office keeps it an add-on."}
+]}
+];
+const TYPES={design:{t:"The design answer",c:"t3"},linear:{t:"The linear answer",c:"t1"},bolt:{t:"The bolt-on answer",c:"t2"},cost:{t:"The cost answer",c:"t1"},follower:{t:"The follower answer",c:"t2"}};
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.checks.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+let DB=load(); DB.s=DB.s||{};
+const best=id=>{const a=(DB.s[id]||{}).att||[];return a.length?Math.max(...a):null};
+const tries=id=>((DB.s[id]||{}).att||[]).length;
+let cur=null; // {set, order:[[optIdx...]...], qi, answers:[]}
+let stage=null; // the set this visit was opened for
+const NEXTLESSON={1:"A7",2:"A14",3:"A21",4:"A30",5:"A35",6:"A40",7:"A46"};
+function isOpen(id){if(best(id)!==null)return true;if(stage)return id<=stage;const firstOpen=(SETS.find(x=>best(x.id)===null)||{id:7}).id;return id<=firstOpen}
+
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function renderSets(active){
+  $("#sets").innerHTML=SETS.map(s=>{const b=best(s.id),open=isOpen(s.id),tag=open?"a":"span";return `<${tag} ${open?`href="#check-${s.id}"`:"aria-disabled=\"true\""} class="set ${s.id===active?"on":""} ${open?"":"locked"}" aria-current="${s.id===active?"true":"false"}">
+    <span class="n">${s.id}</span><span class="nm">${s.name}</span><span class="st">${b!==null?Math.round(b*20)+"%":open?"After "+s.after:"Opens after "+s.after}</span></${tag}>`}).join("");
+}
+function renderSummary(){
+  const done=SETS.filter(s=>best(s.id)!==null), avg=done.length?done.reduce((a,s)=>a+best(s.id),0)/done.length/5:null;
+  $("#summary").innerHTML=`<div class="sumrow">
+    <div><span class="k">Sets completed</span><span class="v">${done.length} <small>of 7</small></span></div>
+    <div><span class="k">Average so far</span><span class="v ${avg!==null&&avg>=0.7?"c":""}">${avg===null?"—":Math.round(avg*100)+"%"}</span></div>
+    <div><span class="k">Certificate threshold</span><span class="v">70%</span><p class="small mute">${avg===null?"Complete a set to see where you stand.":avg>=0.7?(done.length<7?"On track. Keep going.":"Threshold met across all seven sets."):"Below the threshold so far. A second attempt at any set can lift it."}</p></div>
+  </div>
+  ${done.length?dashboard(done):""}
+  ${done.length?`<div class="row"><button class="btn ghost" id="copyAll">Copy my results</button><span class="toast" id="toast" role="status"></span></div><textarea id="copybox" rows="6" readonly hidden></textarea>`:""}`;
+  const c=$("#copyAll");if(c)c.onclick=()=>{
+    const text=["REWIRE X · Judgement checks · Module 1 · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),
+      ...SETS.map(s=>`Set ${s.id} · ${s.name}: ${best(s.id)===null?"not taken":best(s.id)+"/5"}`),
+      "Average: "+(avg===null?"—":Math.round(avg*100)+"%"),...profileLines()].join("\n");
+    const box=$("#copybox");box.value=text;
+    const ok=()=>{$("#toast").textContent="Copied.";setTimeout(()=>$("#toast").textContent="",2500)};
+    const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+    try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}};
+}
+
+const TRAPS={linear:{n:"The linear answer",d:"Your instinct is to do more of what already works: more people, more budget, more time to see the evidence. It is the most common pull in established organisations, and the one the module argues against most directly."},
+ bolt:{n:"The bolt-on answer",d:"Your instinct is to add something on top of an unchanged model: a tool, an app, a pilot, a separate unit. It feels like progress and is the activity trap the module describes: the linear model, made faster."},
+ cost:{n:"The cost answer",d:"Your instinct is to reach for efficiency and savings. It makes the old model cheaper rather than different, and it often removes the slack an organisation needs to redesign."},
+ follower:{n:"The follower answer",d:"Your instinct is to benchmark and match competitors' visible moves. It is reasonable, and it guarantees you arrive second, with someone else's architecture."}};
+function firstStats(){const r={design:0,linear:0,bolt:0,cost:0,follower:0},b={n:0,y:0},o={n:0,y:0};let total=0;
+  SETS.forEach(s=>{const f=(DB.s[s.id]||{}).first;if(!f)return;f.picks.forEach((t,i)=>{r[t]++;total++;const g=f.b2b[i]?b:o;g.n++;if(t==="design")g.y++})});return {r,b,o,total}}
+function profileLines(){const {r,total}=firstStats();if(!total)return [];const traps=["linear","bolt","cost","follower"].sort((a,c)=>r[c]-r[a]);
+  return ["","First-attempt instincts: design "+r.design+" · linear "+r.linear+" · bolt-on "+r.bolt+" · cost "+r.cost+" · follower "+r.follower,
+    (r[traps[0]]?"Most frequent trap: "+traps.filter(k=>r[k]===r[traps[0]]).map(k=>TRAPS[k].n).join(" and "):"No traps chosen on first attempts")]}
+function dashboard(done){
+  const {r,b,o,total}=firstStats(),misses=total-r.design;
+  const traps=["linear","bolt","cost","follower"].sort((a,c)=>r[c]-r[a]),top=traps[0],tops=traps.filter(k=>r[k]===r[top]&&r[k]>0);
+  const bars=SETS.map(s=>{const v=best(s.id);return `<div class="drow"><span class="dn"><b>${s.id}</b> ${s.name}</span><span class="dtrack"><i class="dfill ${v!==null&&v>=4?"hi":""}" style="width:${v===null?0:v*20}%"></i><i class="dmark"></i></span><span class="dv">${v===null?"—":v+"/5"}</span></div>`}).join("");
+  const maxT=Math.max(1,...Object.values(r));
+  const inst=[["design","The design answer"],["linear","The linear answer"],["bolt","The bolt-on answer"],["cost","The cost answer"],["follower","The follower answer"]].map(([k,n])=>`<div class="drow"><span class="dn">${n}</span><span class="dtrack"><i class="dfill ${k==="design"?"hi":tops.includes(k)?"trap":""}" style="width:${r[k]/maxT*100}%"></i></span><span class="dv">${r[k]}</span></div>`).join("");
+  const pct=g=>g.n?Math.round(g.y/g.n*100)+"%":"—";
+  return `<div class="dash">
+    <div class="stack-s"><p class="eyebrow">Your judgement profile</p><h2>Where your instincts pull</h2>
+      <p class="mute small">Built from your first attempt at each set, because that is closest to your instinct. Your best scores count for the certificate. ${done.length<7?"The profile sharpens as you complete more sets.":""}</p></div>
+    <div class="dgrid">
+      <div class="panel"><h3>Score by set</h3><p class="small faint">Best attempt. The line marks 70%.</p>${bars}</div>
+      <div class="panel"><h3>Your answers by type</h3><p class="small faint">${total} first-attempt answers, ${misses} of them traps.</p>${inst}
+        ${misses?`<div class="verdict-s"><p class="tag t1">${tops.length>1?"Your most frequent traps, tied":"Most frequent trap"}</p>${tops.map(k=>`<p><b>${TRAPS[k].n}.</b> <span class="mute">${TRAPS[k].d}</span></p>`).join("")}</div>`:`<div class="verdict-s"><p class="tag t3">No traps so far</p><p class="mute">Every first-attempt answer was the design answer. Check whether your organisation would have chosen the same.</p></div>`}</div>
+    </div>
+    <div class="sumrow">
+      <div><span class="k">B2B scenarios</span><span class="v">${pct(b)}</span><p class="small mute">${b.y} of ${b.n} first-attempt answers were the design answer.</p></div>
+      <div><span class="k">Other scenarios</span><span class="v">${pct(o)}</span><p class="small mute">${o.y} of ${o.n}.</p></div>
+      <div><span class="k">Carry it forward</span><p class="small mute">Note your most frequent trap on page W8 of your Rewiring Workbook. It is usually your organisation's default too.</p></div>
+    </div>
+  </div>`;
+}
+function intro(id){
+  const s=SETS[id-1],b=best(id),t=tries(id);cur=null;renderSets(id);
+  $("#beats").innerHTML=`<span class="on">Set ${id} of 7</span>`;
+  $("#stage").innerHTML=`<p class="eyebrow">${s.sec} · after Lesson ${s.after}</p>
+   <h2>Set ${id} · ${s.name}</h2>
+   <p class="mute">Covers Lessons ${s.lessons}. Five scenarios, about five minutes. Choose the response you believe is strongest, not the one you think the course wants.</p>
+   ${b!==null?`<p class="note">Your best score: <b>${b} of 5</b>. ${t<2?"You have one more attempt.":"You have used both attempts."}</p>`:""}
+   <div class="row">${t<2?`<button class="btn" id="go">${t===0?"Start the set":"Take it again"}</button>`:""}${b!==null?`<button class="btn ghost" id="review">Review the explanations</button>`:""}</div>`;
+  const g=$("#go");if(g)g.onclick=()=>start(id);
+  const r=$("#review");if(r)r.onclick=()=>review(id);
+}
+function start(id){const s=SETS[id-1];cur={id,order:s.items.map(it=>shuffle(it.o.length)),qi:0,ans:[],picks:[],b2b:[]};question()}
+function question(){
+  const s=SETS[cur.id-1],it=s.items[cur.qi],ord=cur.order[cur.qi];
+  $("#beats").innerHTML=s.items.map((_,i)=>`<span class="${i<cur.qi?"done":i===cur.qi?"on":""}">Q${i+1}</span>`).join("");
+  $("#stage").innerHTML=`<p class="eyebrow">Set ${cur.id} · Question ${cur.qi+1} of 5${it.b2b?" · B2B":""}</p>
+   <p class="scenario">${esc(it.q)}</p>
+   <div class="qopts" role="group" aria-label="Your answer">${ord.map((oi,k)=>`<button class="qopt" data-oi="${oi}"><span class="l">${"ABCD"[k]}</span><span class="t">${esc(it.o[oi][0])}</span><span class="tag" hidden></span></button>`).join("")}</div>
+   <div class="reveal fade" id="fb" hidden></div>`;
+  document.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>answer(+b.dataset.oi));
+  $("#stage").scrollIntoView({block:"nearest"});
+}
+function answer(oi){
+  const s=SETS[cur.id-1],it=s.items[cur.qi],ok=it.o[oi][1]==="design";cur.ans.push(ok?1:0);cur.picks.push(it.o[oi][1]);cur.b2b.push(!!it.b2b);
+  document.querySelectorAll(".qopt").forEach(b=>{const i=+b.dataset.oi,ty=it.o[i][1];b.disabled=true;
+    const tg=b.querySelector(".tag");tg.hidden=false;tg.textContent=TYPES[ty].t;tg.className="tag "+TYPES[ty].c;
+    if(ty==="design")b.classList.add("right");if(i===oi)b.classList.add(ok?"picked-right":"picked-wrong")});
+  const f=$("#fb");f.hidden=false;
+  f.innerHTML=`<h3>${ok?"That is the design answer.":"Not quite. That is "+TYPES[it.o[oi][1]].t.toLowerCase()+"."}</h3><p class="mute">${esc(it.x)}</p>
+   <div class="row"><button class="btn" id="next">${cur.qi<4?"Next question":"See my score"}</button></div>`;
+  $("#next").onclick=()=>{if(cur.qi<4){cur.qi++;question()}else finish()};
+  $("#next").focus();
+}
+function finish(){
+  const id=cur.id,score=cur.ans.reduce((a,b)=>a+b,0);
+  DB.s[id]=DB.s[id]||{att:[]};if(!DB.s[id].first)DB.s[id].first={picks:cur.picks,b2b:cur.b2b};DB.s[id].att.push(score);DB.s[id].last=new Date().toISOString();save(DB);
+  const b=best(id),t=tries(id);renderSets(id);renderSummary();
+  $("#beats").innerHTML=`<span class="done">Set ${id} complete</span>`;
+  const msg=score===5?"Every answer was the design answer.":score>=4?"Strong. Look at the one you missed: it is probably a habit worth noticing.":score>=3?"A solid start. The answers you missed show where linear instincts still pull.":"The linear and bolt-on answers are persuasive. That is the point. Read the explanations, then try again.";
+  $("#stage").innerHTML=`<p class="eyebrow">Set ${id} · Your score</p>
+   <p class="big">${score} <small>of 5</small></p><p class="mute">${msg}</p>
+   <div class="dots">${cur.ans.map((a,i)=>`<span class="${a?"y":"n"}">Q${i+1}</span>`).join("")}</div>
+   ${t>1?`<p class="note">Best of your two attempts: <b>${b} of 5</b>.</p>`:""}
+   <div class="row">${t<2?`<button class="btn ghost" id="again">Take it again</button>`:""}</div>
+   <p class="note">${id<7?`Return to the course: <b>Lesson ${NEXTLESSON[id]}</b> is next in Graphy. Set ${id+1} opens after Lesson ${SETS[id].after}.`:`That completes the judgement checks. Return to the course for Lesson A46, The choice, and then your second Linearity Audit.`}</p>`;
+  const a=$("#again");if(a)a.onclick=()=>start(id);
+}
+function review(id){
+  const s=SETS[id-1];renderSets(id);
+  $("#stage").innerHTML=`<p class="eyebrow">Set ${id} · Review</p><h2>${s.name}</h2>
+   <ol class="rev">${s.items.map(it=>`<li><p>${esc(it.q)}</p><p class="ans"><span class="tag t3">The design answer</span> ${esc(it.o.find(o=>o[1]==="design")[0])}</p><p class="mute small">${esc(it.x)}</p></li>`).join("")}</ol>
+   <div class="row"><button class="btn ghost" id="back">Back to the set</button></div>`;
+  $("#back").onclick=()=>intro(id);
+}
+function route(){
+  const m=(location.hash||"").match(/^#check-([1-7])$/);
+  if(m&&(stage===null||+m[1]>stage))stage=+m[1];
+  let id=m?+m[1]:(SETS.find(s=>best(s.id)===null)||SETS[0]).id;
+  if(!isOpen(id))id=stage||1;
+  intro(id);renderSummary();
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

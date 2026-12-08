@@ -1,6 +1,8 @@
 // src/app/api/lead/submit/route.js
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-static';
+
 // Mailchimp embed form URL
 const MAILCHIMP_FORM_URL = 'https://xbd.us11.list-manage.com/subscribe/post';
 const MAILCHIMP_U = '279a02443a57a9821b4e42c23';

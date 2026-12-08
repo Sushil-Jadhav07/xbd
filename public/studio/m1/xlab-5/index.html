@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Economics of X-treme Reach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: predict card → one chart with controls beside it → three readouts → reflect.
+   Single theme, matching the REWIRE X module page: steel = the human/linear line, copper = the intelligence curve. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E; --warn:#E8A08A;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)} h3{font-size:1.15rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.1rem;color:var(--mute);max-width:64ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:16px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+
+/* predict */
+.card{border:1px solid var(--line);background:var(--ink-2);padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+.scenario{font-size:1.15rem;line-height:1.5;max-width:60ch}
+.scenario b{color:var(--copper);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{min-height:52px;padding:12px 16px;text-align:left;font:500 1rem/1.3 var(--f-body);color:var(--paper);background:var(--ink);border:1px solid var(--line);cursor:pointer}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true].right{border-color:var(--copper);background:var(--ink-3)}
+.opt[aria-pressed=true].wrong{border-color:var(--steel);background:var(--ink-3)}
+.opt.answer{border-color:var(--copper)}
+.opt[disabled]{cursor:default}
+.reveal{border-left:2px solid var(--copper);padding-left:16px;display:grid;gap:8px}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.chartbox{display:grid;gap:10px;min-width:0}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{font:500 .85rem/1 var(--f-body);color:var(--mute);background:transparent;border:0;padding:9px 14px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink-3);color:var(--paper)}
+.scn{display:grid;gap:8px;justify-items:start}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle}
+.scale-note{font-size:.92rem;color:var(--mute);border-left:2px solid var(--line);padding-left:12px;min-height:2.8em}
+.controls{display:grid;gap:20px;border:1px solid var(--line);padding:20px;background:var(--ink-2)}
+.ctl{display:grid;gap:6px}
+.ctl-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctl label{font-size:.92rem;color:var(--mute)}
+.ctl output{font-family:var(--f-mono);font-size:.95rem;color:var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl small{font-size:.78rem;color:var(--faint)}
+input[type=range]{width:100%;accent-color:var(--copper);height:28px;margin:0}
+.mine{display:grid;gap:10px}
+.mine-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine label{font-size:.82rem;color:var(--mute);display:grid;gap:4px}
+input[type=number],input[type=text],textarea,select{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink);border:1px solid var(--line);padding:9px 11px;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--copper);outline:none}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer;color:var(--paper)}
+.toggle input{accent-color:var(--copper);width:18px;height:18px}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+
+/* readouts */
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:760px){.reads{grid-template-columns:minmax(0,1fr)}}
+.read{background:var(--ink);padding:18px 20px;display:grid;gap:6px;align-content:start}
+.read .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.read .v{font-family:var(--f-display);font-size:clamp(1.9rem,4.5vw,2.5rem);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.read .v.c{color:var(--copper)}
+.read p{font-size:.9rem;color:var(--mute)}
+.insight{font-family:var(--f-display);font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.3;max-width:52ch;text-wrap:balance}
+.insight em{color:var(--copper)}
+
+/* reflect */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.foot{font-size:.82rem;color:var(--faint);display:grid;gap:6px;max-width:80ch}
+.locked{opacity:.35;pointer-events:none;filter:saturate(.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .4s ease both}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· X-Lab 5 of 7</span></div>
+  <div class="beats" id="beats"><span class="on">Predict</span><span>Play</span><span>Reflect</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · Section IV · After Lesson A24 · Used again with A27 to A29</p>
+    <h1>The Economics of <em>X-treme Reach</em></h1>
+    <p class="lede">When people do the work of reaching and serving customers, cost grows with every customer you add. A cognitive product changes that by turning most of the cost into a platform you pay for once. This lab shows where the shift happens, and why automating part of a human journey changes much less than it appears to.</p>
+  </section>
+
+  <!-- PREDICT -->
+  <section class="card" id="predict" aria-labelledby="pq">
+    <p class="eyebrow">Beat 1 · Predict</p>
+    <p class="scenario" id="pq">Serving a customer through people costs <b>₹1,000</b>. A business puts in a cognitive product that handles <b>80%</b> of interactions, at <b>₹30</b> each. The other 20% still go to a person. Of the cost of serving the next customer, how much is the people?</p>
+    <div class="opts" role="group" aria-label="Your prediction">
+      <button class="opt" data-o="0" aria-pressed="false">About 20%</button>
+      <button class="opt" data-o="1" aria-pressed="false">About 40%</button>
+      <button class="opt" data-o="2" aria-pressed="false">About 65%</button>
+      <button class="opt" data-o="3" aria-pressed="false">About 90%</button>
+    </div>
+    <div class="reveal fade" id="reveal" hidden></div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="stack locked" id="play" aria-label="The simulator">
+    <div class="stack-s"><p class="eyebrow">Beat 2 · Play</p><h2>Move the cost of reach</h2></div>
+    <div class="scn">
+      <div class="seg" role="group" aria-label="Scenario">
+        <button id="scnB2C" aria-pressed="true">Consumer: retail banking</button>
+        <button id="scnB2B" aria-pressed="false">B2B: trade accounts</button>
+      </div>
+      <p class="small mute" id="scnDesc"></p>
+    </div>
+    <div class="lab">
+      <div class="chartbox">
+        <div class="chart-top">
+          <span class="small mute" id="unitLabel"></span>
+          <div class="seg" role="group" aria-label="Chart view">
+            <button id="vTot" aria-pressed="true">Total cost a year</button>
+            <button id="vPer" aria-pressed="false">Cost per customer</button>
+          </div>
+        </div>
+        <svg id="chart" viewBox="0 0 640 380" role="img" aria-labelledby="chartDesc"><desc id="chartDesc">Cost of reaching and serving customers in the two models.</desc></svg>
+        <div class="legend" id="legend"></div>
+        <p class="scale-note" id="scaleNote"></p>
+      </div>
+
+      <div class="controls">
+        <div class="ctl"><div class="ctl-top"><label for="vol" id="volL">Customers a year</label><output id="volO"></output></div>
+          <input type="range" id="vol" min="0" max="100" step="1" value="68"></div>
+        <div class="ctl"><div class="ctl-top"><label for="sh">Share the product handles</label><output id="shO"></output></div>
+          <input type="range" id="sh" min="0" max="95" step="5" value="80"><small>of all interactions, end to end, with no person involved</small></div>
+        <div class="ctl"><div class="ctl-top"><label for="mc">Cost when the product handles it</label><output id="mcO"></output></div>
+          <input type="range" id="mc" min="1" max="30" step="1" value="3"><small id="mcS"></small></div>
+        <div class="ctl" id="fixCtl"><div class="ctl-top"><label for="fix">Platform cost a year</label><output id="fixO"></output></div>
+          <input type="range" id="fix" min="0" max="100" step="1" value="50"><small>building, running and improving the product, whatever the volume</small></div>
+        <hr class="hr">
+        <label class="toggle" for="useMine"><input type="checkbox" id="useMine"> Use my organisation's numbers</label>
+        <div class="mine" id="mine" hidden>
+          <div class="mine-row">
+            <label for="cur">Currency<select id="cur"><option value="INR">₹ INR</option><option value="USD">$ USD</option></select></label>
+            <label for="hum">People cost per customer a year<input type="number" id="hum" min="0.01" step="any" value="1500"></label>
+          </div>
+          <label for="plat">Platform cost a year<input type="number" id="plat" min="0" step="any" value="80000000"></label>
+          <small class="faint">Rough figures are fine. Count everything people do to reach and serve a customer: sales, onboarding, service, account management.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="reads" aria-live="polite">
+      <div class="read"><span class="k">Break-even volume</span><span class="v" id="rBE"></span><p id="rBEP"></p></div>
+      <div class="read"><span class="k" id="rNextK">The next 10,000 customers</span><span class="v c" id="rNext"></span><p id="rNextP"></p></div>
+      <div class="read"><span class="k">Cost of the next customer that is people</span><span class="v" id="rHum"></span><p id="rHumP"></p></div>
+    </div>
+    <p class="insight" id="insight"></p>
+  </section>
+
+  <!-- REFLECT -->
+  <section class="card locked" id="reflect" aria-labelledby="rq">
+    <p class="eyebrow">Beat 3 · Reflect</p>
+    <h2 id="rq">Where in your customer journey does reach still need <em>a person, a branch or a sales call?</em></h2>
+    <p class="mute small">What would it take for the product to reach the customer instead? In a B2B business, look at quotations, technical pre-sales, onboarding, reordering and service calls: the steps where a customer waits for one of your people. Switch on "Use my organisation's numbers" and enter rough figures. Then note your break-even volume, and the share of interactions the product would have to handle before your cost of reach really changes.</p>
+    <label class="sr" for="note">Your reflection</label>
+    <textarea id="note" placeholder="The step that still needs a person, what the product would have to do instead, our break-even volume, and the share it would need to handle."></textarea>
+    <div class="row"><button class="btn" id="copy">Copy for my Rewiring Workbook</button><span class="toast" id="toast" role="status"></span></div>
+    <textarea id="copybox" rows="6" readonly hidden></textarea>
+  </section>
+
+  <footer class="foot">
+    <p><b style="color:var(--mute)">Illustrative arithmetic, not a forecast.</b> The model holds each cost flat per customer and leaves out the one-off cost of building the product. It assumes the interactions people still handle cost the same as any other. In practice they are usually the hardest cases and cost more, so the model is generous to the partial-automation case.</p>
+    <p>It also leaves out the effect that makes a cognitive product different from automation: it learns from every interaction, so the share it can handle tends to rise with volume. Move the share slider to see what that does to your numbers.</p>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.xlab5.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function saveLast(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),{last:o,lastAt:new Date().toISOString()})))}catch(e){}}
+const st={view:"tot",pred:null,scn:"b2c"};
+const SCN={
+  b2c:{H:{INR:1500,USD:18},F:{INR:8e7,USD:1e6},sh:80,mc:3,vol:68,lo:3,span:4,unit:"customers",unitOne:"customer",block:10000,
+    desc:"Illustrative: a retail bank reaches and serves each customer through branches and call centres for about ₹1,500 ($18) a year. A cognitive product would handle opening accounts, routine service and simple lending decisions."},
+  b2b:{H:{INR:40000,USD:480},F:{INR:6e7,USD:7.2e5},sh:60,mc:5,vol:57,lo:2,span:3,unit:"accounts",unitOne:"account",block:1000,
+    desc:"Illustrative: an industrial distributor serves each trade account through sales representatives and an inside-sales team, for about ₹40,000 ($480) a year. A cognitive product would handle quotations, reorders and routine technical questions. B2B relationships need people for more of the journey, so the default share is lower."}
+};
+
+/* ---------- model ---------- */
+function vol(){const c=SCN[st.scn],x=+$("#vol").value;const v=Math.pow(10,c.lo+c.span*x/100);const m=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/m)*m}
+function params(){
+  const mine=$("#useMine").checked,cur=$("#cur").value,c=SCN[st.scn];
+  const H=mine?Math.max(+$("#hum").value||0,0.01):c.H[cur];
+  const F=mine?Math.max(+$("#plat").value||0,0):c.F[cur]*0.25*Math.pow(16,+$("#fix").value/100);
+  const s=+$("#sh").value/100, mc=+$("#mc").value/100, V=vol();
+  const cd=s*mc*H+(1-s)*H; // marginal cost per customer in the designed model
+  return {H,F,s,mc,V,cd,cur,mine,unit:c.unit,unitOne:c.unitOne,block:c.block};
+}
+const lin=(p,n)=>n*p.H, des=(p,n)=>p.F+n*p.cd;
+const breakEven=p=>p.cd>=p.H?Infinity:p.F/(p.H-p.cd);
+
+/* ---------- formatting ---------- */
+function money(x,cur,compact){
+  const sym=cur==="USD"?"$":"₹";
+  if(!compact){const dp=x<10?2:x<100?1:0;return sym+x.toLocaleString(cur==="USD"?"en-US":"en-IN",{maximumFractionDigits:dp,minimumFractionDigits:0});}
+  if(cur==="INR"){ if(x>=1e7) return "₹"+(x/1e7).toFixed(x>=1e8?0:1)+" crore"; if(x>=1e5) return "₹"+(x/1e5).toFixed(x>=1e6?0:1)+" lakh"; return "₹"+Math.round(x).toLocaleString("en-IN"); }
+  if(x>=1e9) return "$"+(x/1e9).toFixed(1)+"bn"; if(x>=1e6) return "$"+(x/1e6).toFixed(1)+"m"; if(x>=1e3) return "$"+(x/1e3).toFixed(0)+"k"; return "$"+Math.round(x);
+}
+const num=(n,cur)=>Math.round(n).toLocaleString(cur==="USD"?"en-US":"en-IN");
+function short(n){if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"m";if(n>=1e3)return (n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,"")+"k";return String(Math.round(n))}
+const pc=x=>Math.round(x*100)+"%";
+
+/* ---------- chart ---------- */
+let W=640,Hh=380,M={l:64,r:20,t:18,b:42},PW=W-M.l-M.r,PH=Hh-M.t-M.b;
+function sizeChart(){const narrow=($('#chart').parentElement.clientWidth||640)<520;W=narrow?420:640;Hh=narrow?340:380;M={l:narrow?58:70,r:16,t:18,b:42};PW=W-M.l-M.r;PH=Hh-M.t-M.b;$('#chart').setAttribute('viewBox',`0 0 ${W} ${Hh}`)}
+function niceStep(max,n){const raw=max/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/mag;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*mag}
+function ticks(max,n){const s=niceStep(max,n),o=[];for(let v=0;v<=max*1.0001;v+=s)o.push(v);return o}
+function ylbl(v,cur){const s=cur==="USD"?"$":"₹";if(cur==="INR"){if(v>=1e7)return s+(+(v/1e7).toFixed(1))+"cr";if(v>=1e5)return s+(+(v/1e5).toFixed(1))+"L"}if(v>=1e9)return s+(+(v/1e9).toFixed(1))+"bn";if(v>=1e6)return s+(+(v/1e6).toFixed(1))+"m";if(v>=1e3)return s+(+(v/1e3).toFixed(1))+"k";return s+Math.round(v)}
+function draw(p){
+  sizeChart();const svg=$("#chart"),be=breakEven(p),tot=st.view==="tot";
+  const want=Math.max(p.V*1.25,isFinite(be)?be*2:0,10);
+  const xt=ticks(want,4),xmax=xt[xt.length-1];
+  const x=n=>M.l+PW*n/xmax;
+  let ymax;
+  if(tot){ymax=Math.max(lin(p,xmax),des(p,xmax))*1.05}else{ymax=p.H*2.5}
+  const yt=ticks(ymax,4),ytop=yt[yt.length-1],y=v=>M.t+PH*(1-Math.min(v,ytop)/ytop);
+  let g="";
+  yt.forEach(v=>{const yy=y(v);g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${M.l-10}" y="${yy+4}" text-anchor="end" fill="var(--faint)" font-family="var(--f-mono)" font-size="12">${ylbl(v,p.cur)}</text>`});
+  xt.forEach((v,i)=>{const last=i===xt.length-1;g+=`<text x="${x(v)}" y="${Hh-M.b+22}" text-anchor="${last?"end":i===0?"start":"middle"}" fill="var(--faint)" font-family="var(--f-mono)" font-size="12">${short(v)}</text>`});
+  // shade the gap at the learner's volume region
+  if(tot){
+    if(isFinite(be)&&be<xmax){ // area where the designed model is cheaper
+      g+=`<path d="M${x(be)},${y(lin(p,be))} L${x(xmax)},${y(lin(p,xmax))} L${x(xmax)},${y(des(p,xmax))} Z" fill="var(--copper)" fill-opacity=".2"/>`;
+    }
+    g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(xmax)}" y2="${y(lin(p,xmax))}" stroke="var(--steel)" stroke-width="3"/>`;
+    g+=`<line x1="${x(0)}" y1="${y(p.F)}" x2="${x(xmax)}" y2="${y(des(p,xmax))}" stroke="var(--copper)" stroke-width="3"/>`;
+    if(isFinite(be)&&be<xmax){g+=`<circle cx="${x(be)}" cy="${y(lin(p,be))}" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
+      const right=x(be)>W-150;g+=`<text x="${x(be)+(right?-10:10)}" y="${y(lin(p,be))-16}" text-anchor="${right?"end":"start"}" fill="var(--paper)" font-family="var(--f-mono)" font-size="12">Break-even ${short(be)}</text>`}
+  } else {
+    let d="";for(let i=1;i<=240;i++){const n=xmax*i/240,v=p.F/n+p.cd;if(v>ytop&&d==="")continue;d+=(d?" L":"M")+x(n).toFixed(1)+","+y(v).toFixed(1)}
+    g+=`<line x1="${x(0)}" y1="${y(p.H)}" x2="${x(xmax)}" y2="${y(p.H)}" stroke="var(--steel)" stroke-width="3"/>`;
+    g+=`<line x1="${x(0)}" y1="${y(p.cd)}" x2="${x(xmax)}" y2="${y(p.cd)}" stroke="var(--copper)" stroke-width="2" stroke-dasharray="6 5"/>`;
+    g+=`<path d="${d}" fill="none" stroke="var(--copper)" stroke-width="3"/>`;
+  }
+  // the learner's volume
+  const xv=x(Math.min(p.V,xmax));
+  g+=`<line x1="${xv}" x2="${xv}" y1="${M.t}" y2="${Hh-M.b}" stroke="var(--mute)" stroke-dasharray="1 4" stroke-width="1.4"/>`;
+  const rightV=xv>W-130;g+=`<text x="${xv+(rightV?-6:6)}" y="${M.t+12}" text-anchor="${rightV?"end":"start"}" fill="var(--mute)" font-family="var(--f-mono)" font-size="12">Your volume</text>`;
+  g+=`<line x1="${M.l}" x2="${M.l}" y1="${M.t}" y2="${Hh-M.b}" stroke="var(--line)"/>`;
+  svg.innerHTML=`<desc id="chartDesc">${tot?"Total cost a year":"Cost per "+p.unitOne} against ${p.unit} a year. Through people: ${money(p.H,p.cur)} per ${p.unitOne}. Designed in: platform ${money(p.F,p.cur,true)} a year plus ${money(p.cd,p.cur)} per ${p.unitOne}.${isFinite(be)?" Break-even at "+num(be,p.cur)+" "+p.unit+".":""}</desc>`+g;
+  $("#legend").innerHTML=tot
+    ?`<span><i style="background:var(--steel)"></i>Reach through people</span><span><i style="background:var(--copper)"></i>Reach designed into the product</span><span><i style="background:var(--copper);opacity:.3;height:10px"></i>Where the designed model costs less</span>`
+    :`<span><i style="background:var(--steel)"></i>Through people</span><span><i style="background:var(--copper)"></i>Designed in: average cost</span><span><i style="background:repeating-linear-gradient(90deg,var(--copper) 0 6px,transparent 6px 11px)"></i>Designed in: cost of one more ${p.unitOne}</span>`;
+  $("#scaleNote").textContent=tot
+    ?"Through people, total cost rises in a straight line from zero: every customer costs the same. Designed in, the line starts higher, because the platform is paid for whatever the volume, but rises far more gently."
+    :"Through people, every customer costs the same. Designed in, the platform cost is shared across more customers as volume grows, so the average falls towards the dashed line: the cost of one more customer.";
+  $("#unitLabel").textContent=(tot?"Total cost a year, ":"Cost per "+p.unitOne+" a year, ")+(p.cur==="USD"?"$":"₹")+" · "+p.unit+" a year";
+}
+
+/* ---------- readouts ---------- */
+function update(){
+  const p=params(),be=breakEven(p),hum=(1-p.s)*p.H/p.cd;
+  $("#volL").textContent=(st.scn==="b2b"?"Trade accounts":"Customers")+" a year";
+  $("#volO").textContent=num(p.V,p.cur);
+  $("#shO").textContent=pc(p.s);
+  $("#mcO").textContent=Math.round(p.mc*100)+"%";
+  $("#mcS").textContent="of the people cost, so "+money(p.mc*p.H,p.cur)+" per "+p.unitOne+" for the share it handles";
+  $("#fixO").textContent=money(p.F,p.cur,true);
+  draw(p);
+  if(!isFinite(be)){$("#rBE").textContent="Never";$("#rBEP").textContent="With the product handling nothing, there is nothing to pay the platform back.";}
+  else{$("#rBE").textContent=short(be);$("#rBEP").textContent=(p.V>=be?"You are past it: at "+num(p.V,p.cur)+" "+p.unit+" a year the designed model saves "+money(lin(p,p.V)-des(p,p.V),p.cur,true)+" a year.":"Below "+num(be,p.cur)+" "+p.unit+" a year, people are cheaper. You are at "+num(p.V,p.cur)+".");}
+  $("#rNextK").textContent="The next "+num(p.block,p.cur)+" "+p.unit;
+  $("#rNext").textContent=money(p.block*p.cd,p.cur,true);
+  $("#rNextP").textContent="Designed in, against "+money(p.block*p.H,p.cur,true)+" through people. The platform is already paid for, so only the cost per "+p.unitOne+" counts.";
+  $("#rHum").textContent=p.s===0?"100%":pc(hum);
+  $("#rHumP").textContent=p.s===0?"With no share handled, every interaction is still a person's.":"The "+pc(1-p.s)+" of interactions a person still handles make up "+pc(hum)+" of the "+money(p.cd,p.cur)+" it costs to serve one more "+p.unitOne+".";
+  let ins;
+  if(p.s===0) ins=`With the product handling nothing, the platform is pure cost. <em>Reach still runs entirely through people.</em>`;
+  else if(hum>=0.6) ins=`The technology is not the cost. <em>The people still in the journey are.</em> Push the share handled towards 95% and watch the cost of the next ${p.unitOne} fall.`;
+  else if(isFinite(be)&&p.V<be) ins=`At this volume, people are still cheaper. <em>A platform is a bet on volume</em>, which is why reach and cost have to be designed together.`;
+  else ins=`Past break-even, every extra customer widens the gap. <em>Cost has stopped growing with reach.</em>`;
+  $("#insight").innerHTML=ins;
+  window._last={p,be,hum};
+  saveLast({scn:st.scn,mine:p.mine,cur:p.cur,H:p.H,F:p.F,s:p.s,mc:p.mc,V:p.V,unit:p.unit,cd:p.cd,be:isFinite(be)?be:null,block:p.block,next:p.block*p.cd,nextLin:p.block*p.H,hum:p.s===0?1:hum});
+}
+
+/* ---------- predict ---------- */
+document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+  if(st.pred!==null)return;
+  st.pred=+b.dataset.o;const right=st.pred===3;
+  document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o===b){o.setAttribute("aria-pressed","true");o.classList.add(right?"right":"wrong")}if(o.dataset.o==="3")o.classList.add("answer")});
+  const r=$("#reveal");r.hidden=false;
+  r.innerHTML=`<h3>${right?"Right. The intuitive answer is far lower.":"It is about 90%."}</h3>
+   <p class="mute">The next customer costs ₹224: ₹24 for the 80% of interactions the product handles, and ₹200 for the 20% a person still handles. The people are about 90% of the cost, even though they do only a fifth of the work.</p>
+   <p class="mute">That is why putting a chatbot in front of a human journey changes so little. Cost keeps growing with every customer until the product handles almost the whole journey. Now play with it, and watch what happens between 80% and 95%.</p>`;
+  unlock();
+  try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),{pred:st.pred})))}catch(e){}
+}));
+function unlock(){$("#play").classList.remove("locked");$("#reflect").classList.remove("locked");
+  const bs=document.querySelectorAll("#beats span");bs[0].className="done";bs[1].className="on";bs[2].className=""}
+
+/* ---------- controls ---------- */
+function setScn(k){st.scn=k;const c=SCN[k];
+  $("#sh").value=c.sh;$("#mc").value=c.mc;$("#vol").value=c.vol;$("#fix").value=50;
+  $("#scnB2C").setAttribute("aria-pressed",k==="b2c");$("#scnB2B").setAttribute("aria-pressed",k==="b2b");
+  $("#scnDesc").textContent=c.desc;
+  if(!$("#hum").dataset.touched){const cur=$("#cur").value;$("#hum").value=c.H[cur];$("#plat").value=c.F[cur]}
+  update()}
+["vol","sh","mc","fix","hum","plat"].forEach(id=>$("#"+id).addEventListener("input",update));
+["hum","plat"].forEach(id=>$("#"+id).addEventListener("input",()=>{$("#hum").dataset.touched="1"}));
+$("#useMine").addEventListener("change",()=>{const on=$("#useMine").checked;$("#mine").hidden=!on;$("#fixCtl").hidden=on;update()});
+$("#cur").addEventListener("change",()=>{const c=$("#cur").value;if(!$("#hum").dataset.touched){$("#hum").value=SCN[st.scn].H[c];$("#plat").value=SCN[st.scn].F[c]}update()});
+$("#scnB2C").addEventListener("click",()=>setScn("b2c"));$("#scnB2B").addEventListener("click",()=>setScn("b2b"));
+$("#vTot").addEventListener("click",()=>{st.view="tot";$("#vTot").setAttribute("aria-pressed","true");$("#vPer").setAttribute("aria-pressed","false");update()});
+$("#vPer").addEventListener("click",()=>{st.view="per";$("#vPer").setAttribute("aria-pressed","true");$("#vTot").setAttribute("aria-pressed","false");update()});
+
+/* ---------- reflect ---------- */
+$("#note").addEventListener("focus",()=>{const bs=document.querySelectorAll("#beats span");bs[1].className="done";bs[2].className="on"});
+$("#note").addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),{note:$("#note").value})))}catch(e){}});
+$("#copy").addEventListener("click",()=>{
+  const {p,be,hum}=window._last;
+  const text=[
+    "REWIRE X · X-Lab 5 · The Economics of X-treme Reach · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),
+    "Inputs: people cost "+money(p.H,p.cur)+" per "+p.unitOne+" a year; platform "+money(p.F,p.cur,true)+" a year; product handles "+pc(p.s)+" of interactions at "+Math.round(p.mc*100)+"% of the people cost; "+num(p.V,p.cur)+" "+p.unit+" a year"+(p.mine?" (my numbers)":(st.scn==="b2b"?" (B2B trade-accounts scenario)":" (consumer banking scenario)")),
+    "Break-even: "+(isFinite(be)?num(be,p.cur)+" "+p.unit+" a year":"never")+" · Next "+num(p.block,p.cur)+" "+p.unit+": "+money(p.block*p.cd,p.cur,true)+" designed in, against "+money(p.block*p.H,p.cur,true)+" through people · People share of the next "+p.unitOne+"'s cost: "+(p.s===0?"100%":pc(hum)),
+    "","My reflection:",$("#note").value.trim()||"(not written yet)"].join("\n");
+  const box=$("#copybox");box.value=text;
+  const ok=()=>{$("#toast").textContent="Copied. Paste it into your Rewiring Workbook.";setTimeout(()=>$("#toast").textContent="",3000)};
+  const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+});
+window.addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(update,150)});
+
+/* ---------- boot ---------- */
+(function(){const s=load();if(s.note)$("#note").value=s.note;
+  $("#scnDesc").textContent=SCN.b2c.desc;
+  if(typeof s.pred==="number")document.querySelector(`.opt[data-o="${s.pred}"]`).click();
+  update()})();
+</script>
+</body>
+</html>

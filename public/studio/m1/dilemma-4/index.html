@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Ocado Dilemma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a case read top to bottom: chair → tension → exhibit → decision → lock → reveal → transfer.
+   Single theme matching REWIRE X module pages. Copper marks the design answer and the reveal. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:820px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.14;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.35rem,3.4vw,1.8rem)} h3{font-size:1.12rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.12rem;color:var(--mute);max-width:62ch}
+.prose{display:grid;gap:14px;max-width:66ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);flex-wrap:wrap}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+.chair{border-left:2px solid var(--copper);padding-left:18px}
+.date{font-family:var(--f-mono);font-size:.8rem;color:var(--copper);letter-spacing:.06em}
+
+/* exhibit */
+.exhibit{border:1px solid var(--line);background:var(--ink-2)}
+.exhibit header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.exhibit header b{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.ex-rows{display:grid}
+.ex-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ex-row:last-child{border-bottom:0}
+.ex-row dt{font-size:.9rem;color:var(--mute)}
+.ex-row dd{margin:0;font-size:.98rem}
+.ex-row dd b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.ex-src{padding:10px 18px;font-size:.78rem;color:var(--faint);border-top:1px solid var(--line)}
+@media (max-width:560px){.ex-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* options */
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:18px;border:1px solid var(--line);background:var(--ink-2);cursor:pointer;text-align:left;color:var(--paper);font:inherit}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1;color:var(--faint)}
+.opt b{display:block;font-weight:600;margin-bottom:4px;font-size:1.02rem}
+.opt span.d{color:var(--mute);font-size:.95rem}
+.opt:hover{border-color:var(--mute)}
+.opt:has(input:checked){border-color:var(--copper);background:var(--ink-3)}
+.opt:has(input:checked) .letter{color:var(--copper)}
+.opt:has(input:focus-visible){outline:2px solid var(--copper);outline-offset:3px}
+.locked .opt{cursor:default}
+.field{display:grid;gap:6px} .field label{font-size:.92rem;color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink-2);border:1px solid var(--line);padding:12px 14px;border-radius:0;min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus{border-color:var(--copper);outline:none}
+textarea[readonly]{opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{font-size:.88rem;color:var(--faint)}
+.lockmsg{font-size:.9rem;color:var(--copper)}
+
+/* reveal */
+.reveal{display:grid;gap:28px}
+.verdict{border:1px solid var(--copper);padding:20px 22px;display:grid;gap:8px;background:var(--ink-2)}
+.layer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-top:18px;border-top:1px solid var(--line)}
+.layer .tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
+.layer.fact .tag{color:var(--steel)} .layer.interp .tag{color:var(--mute)} .layer.x .tag{color:var(--copper)}
+@media (max-width:600px){.layer{grid-template-columns:minmax(0,1fr);gap:6px}}
+.timeline{display:grid;gap:0;margin:4px 0 0}
+.tl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl .y{font-family:var(--f-mono);font-size:.85rem;color:var(--copper);font-variant-numeric:tabular-nums}
+.tl p{font-size:.96rem}
+.quote{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.4;border-left:2px solid var(--line);padding-left:16px;color:var(--paper)}
+.quote small{display:block;font-family:var(--f-body);font-style:normal;font-size:.8rem;color:var(--faint);margin-top:6px}
+.caution{border:1px dashed var(--line);padding:16px 18px;display:grid;gap:6px}
+.caution h3{font-size:1rem}
+.xchain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.xchain div{background:var(--ink);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.xchain .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.xchain p{font-size:.92rem;color:var(--mute)}
+@media (max-width:640px){.xchain{grid-template-columns:minmax(0,1fr)}}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.sources{font-size:.82rem;color:var(--faint);display:grid;gap:6px}
+.sources ol{margin:0;padding-left:20px;display:grid;gap:4px}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .45s ease both}@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· Case dilemma 4 of 5</span></div>
+  <div class="beats" id="beats"><span class="on">The chair</span><span>Decide</span><span>Reveal</span><span>Transfer</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · Section IV · After Lesson A29 · Builds on X-Lab 5</p>
+    <h1>The technology your rivals <em>want to buy</em></h1>
+    <p class="lede">You have spent a decade building something no competitor has. Now one of them wants to use it. This is the most common platform decision in business, and the case with the least comfortable ending in this module. Make the call before you see it.</p>
+  </section>
+
+  <section class="stack">
+    <p class="date">Hatfield, Hertfordshire · May 2013</p>
+    <div class="prose chair">
+      <p>You sit on the board of Ocado, the online-only grocer. It owns no shops. For more than ten years it has built its own warehouse automation, ordering and delivery-routing software, because nothing on the market could do what it needed. It is growing, but it has yet to make a meaningful profit.</p>
+      <p>Morrisons, one of Britain's four largest supermarket groups, has no online grocery business and is under pressure to start one quickly. It has come to you with a proposal: a 25-year agreement to run its online business on your technology, using part of your newest warehouse.</p>
+      <p>Some of your board see a rival being handed the one thing that makes Ocado different. Others see the first customer for what Ocado could become.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>The tension</h2>
+    <div class="prose">
+      <p>If you have done X-Lab 5, you have seen why technology that is designed in changes the economics of reach: once it is built, serving one more customer costs little. Ocado's system was built for one retailer. Offered to many, the cost of building it is shared, and every site that runs it could make it better.</p>
+      <p>But a grocer's technology is not like software. Every new customer of the platform needs a large automated warehouse, which costs a great deal to build and only pays back when it is full. And the first customer would be a direct competitor, in your home market.</p>
+    </div>
+  </section>
+
+  <section class="exhibit" aria-labelledby="exT">
+    <header><b id="exT">Exhibit · What you know in May 2013</b><span class="small faint">Facts available at the time</span></header>
+    <dl class="ex-rows">
+      <div class="ex-row"><dt>Last full year (to December 2012)</dt><dd>Revenue <b>£664m</b>, up 11% · pre-tax loss <b>£0.6m</b> · EBITDA <b>£34.5m</b></dd></div>
+      <div class="ex-row"><dt>What you have built</dt><dd>Warehouse automation, ordering and routing software, developed in-house over a decade and used only by your own grocery business</dd></div>
+      <div class="ex-row"><dt>The proposal</dt><dd>A <b>25-year</b> agreement. The partner would pay up to about <b>£170m</b> for warehouse capacity, plus licence and integration fees</dd></div>
+      <div class="ex-row"><dt>The condition</dt><dd>Exclusivity in the UK: no other British supermarket could use your technology while the agreement runs</dd></div>
+      <div class="ex-row"><dt>Share price</dt><dd>About <b>200p</b></dd></div>
+    </dl>
+    <p class="ex-src">Figures from the company's results and contemporary press reports. Sources are listed once you lock your decision.</p>
+  </section>
+
+  <section class="stack" id="decide">
+    <div class="stack-s"><p class="eyebrow">Your decision</p><h2>What do you recommend to the board?</h2>
+      <p class="mute small">All three are defensible. Serious leadership teams would choose each of them.</p></div>
+    <div class="opts" role="radiogroup" aria-label="Your recommendation" id="opts">
+      <label class="opt" for="oA"><input type="radio" name="opt" id="oA" value="A"><span class="letter">A</span><span><b>Stay a retailer and keep the technology as your moat.</b><span class="d">Decline. Your technology is the reason Ocado can compete with far larger grocers, and handing it to one of them throws that away. Use the new warehouse capacity to grow your own grocery business faster.</span></span></label>
+      <label class="opt" for="oB"><input type="radio" name="opt" id="oB" value="B"><span class="letter">B</span><span><b>Take the deal as a one-off source of income.</b><span class="d">Sign the agreement on the best terms you can get, and use the cash to fund the retail business. Treat it as a service contract, not a change of direction: the technology team keeps building for Ocado's own grocery operation first.</span></span></label>
+      <label class="opt" for="oC"><input type="radio" name="opt" id="oC" value="C"><span class="letter">C</span><span><b>Make the technology the business.</b><span class="d">Sign, and treat Morrisons as the first of many partners. Package the whole system, software, robotics and warehouse design, as a platform to license to grocers around the world, including your competitors. Invest in it ahead of demand, and become a technology company that also runs a grocer.</span></span></label>
+    </div>
+    <div class="field"><label for="why">Your rationale, in two sentences. What are you betting on, and what would make you wrong?</label>
+      <textarea id="why" placeholder="I recommend … because … I would be wrong if …"></textarea></div>
+    <div class="row"><button class="btn" id="lock" disabled>Lock my decision and see what happened</button><span class="hint" id="lockHint">Choose an option and write at least one sentence.</span></div>
+    <p class="lockmsg" id="lockMsg" hidden></p>
+  </section>
+
+  <section class="reveal fade" id="reveal" hidden>
+    <div class="verdict" id="verdict"></div>
+
+    <div class="layer fact"><span class="tag">Fact</span><div class="stack">
+      <p>Ocado chose C. It signed with Morrisons in May 2013, and its shares rose 25% that day. It went on to license its system, later called the Ocado Smart Platform, to grocers across Europe, North America and Asia. Thirteen years on, the outcome is still contested.</p>
+      <div class="timeline">
+        <div class="tl"><span class="y">2018</span><p>By May, partners include Morrisons, Groupe Casino in France, Sobeys in Canada and ICA in Sweden. Then Kroger, the largest US supermarket group, agrees to identify 20 sites for Ocado warehouses. Ocado's shares reach an all-time high on the day.</p></div>
+        <div class="tl"><span class="y">2019</span><p>Ocado sells half of its own UK grocery business to Marks &amp; Spencer, in a deal worth up to £750m. The technology business is now the centre of the company.</p></div>
+        <div class="tl"><span class="y">2020</span><p>In September, as lockdowns push grocery shopping online, Ocado's market value reaches £21.7bn and passes Tesco's.</p></div>
+        <div class="tl"><span class="y">2025</span><p>In November, Kroger closes three of its eight Ocado warehouses. Ocado expects more than $250m in compensation and loses about $50m of annual fees. Its shares fall 16% in a day.</p></div>
+        <div class="tl"><span class="y">2026</span><p>In January, Sobeys closes its Calgary warehouse, citing the size of the local market and slower growth than expected, and keeps a planned Vancouver site on hold. In July, Ocado reports an underlying cash outflow of £147m for the half-year, while signing Asda as a new UK partner and targeting positive cash flow for the full year in FY2027. In October its market value is about £2.7bn.</p></div>
+      </div>
+    </div></div>
+
+    <div class="layer interp"><span class="tag">Interpretation</span><div class="prose">
+      <p>Option C was the design answer, and in one sense it worked. The technology became world-class, partly because it was improved across many sites rather than one. Ocado is now known mainly as a technology company. Options A and B would most likely have left it a small UK grocer with thin margins.</p>
+      <p>But C did not compound in the way its peak valuation assumed, and the reason is the lesson of X-Lab 5. Each new partner needed a large, expensive warehouse, sized for demand years ahead. Reach stayed heavy. A partner whose local online demand grew more slowly than planned was left with a warehouse it could not fill, and closing it was rational for that partner even as it hurt Ocado.</p>
+      <p>Nor did Ocado's partners form a network. Each was a separate, very large contract with one grocer in one market. One partner's success did not make the platform more valuable to the next in a way that partner could feel, and the UK exclusivity in the first deal shut out Ocado's home market for years. A platform made of a few large bilateral contracts behaves more like a portfolio of projects than a network.</p>
+    </div></div>
+
+    <div class="layer x"><span class="tag">X-Framework</span><div class="stack">
+      <div class="xchain">
+        <div><span class="k">Convergence</span><p>Robotics, software, data and warehouse design combined into one system that improves across every site that runs it.</p></div>
+        <div><span class="k">Divergence</span><p>A capability no grocer could build alone, offered to many. But the reach stayed asset-heavy, and the partners never connected into a network.</p></div>
+        <div><span class="k">X-Factor</span><p>Not yet achieved. The capability is real; the compounding economics are still being fought for.</p></div>
+      </div>
+      <p class="prose">This is <b>X-treme Reach</b> tested at its limits. The design move, turning an internal capability into a platform, was right. What decides whether it compounds is the second question: does reaching the next customer get cheaper, and does each customer make the platform more valuable to the others? Ocado answered the first part of the design question and is still working on the second. Its recent shift towards smaller sites, software that runs inside existing stores, and links to delivery aggregators reads as an attempt to make reach lighter.</p>
+    </div></div>
+
+    <div class="caution"><h3>Before you take the lesson too far</h3>
+      <p class="mute">Do not read this as "platforms fail" or "Ocado chose wrong". The peak valuation was set at the height of pandemic online shopping, which few markets sustained. The verdict is not in: Ocado is targeting positive cash flow, has new partners, and its technology is widely regarded as the best of its kind. And this case is not a reason to doubt the design answer in the other dilemmas. It is a reason to check every platform decision against two tests: does the cost of reaching the next customer fall, and does each customer strengthen the network for the others? Choosing the design answer is not the same as designing it to compound.</p>
+    </div>
+
+    <section class="card stack" style="border:1px solid var(--line);background:var(--ink-2);padding:22px" aria-labelledby="trq">
+      <p class="eyebrow">Transfer</p>
+      <h2 id="trq">What have you built that others <em>would pay to use?</em></h2>
+      <p class="mute small">Name a capability your organisation built for its own use: a system, a process, a data set, a logistics network or a testing facility. In B2B it is often something a customer or competitor already asks about. Then apply the two tests. Would serving the next user of it cost much less than the last? Would each new user make it more valuable to the others? If not, what would you have to redesign first? Which option is your organisation defaulting to, A, B or C?</p>
+      <label class="faint small" for="transfer">Your answer</label>
+      <textarea id="transfer" placeholder="The capability is … Others would pay because … The next user would cost … Each user would / would not strengthen it because … We default to option …"></textarea>
+      <div class="row"><button class="btn" id="copy">Copy for my Rewiring Workbook</button><span class="toast" id="toast" role="status"></span></div>
+      <textarea id="copybox" rows="6" readonly hidden></textarea>
+    </section>
+  </section>
+
+  <footer class="sources" id="srcs" hidden>
+    <p><b style="color:var(--mute)">Sources.</b> Case facts are drawn from Ocado's own announcements and results and from reputable press. The situation in 2013 has been simplified for teaching: the platform strategy developed over several years, not in one board meeting. Figures after 2025 are as reported by the company and the press at the time of writing, in November 2026, and will change.</p>
+    <ol>
+      <li><a href="https://www.retailgazette.co.uk/blog/2013/02/13301-ocado-ebitda-up-as-pretax-losses-fall/" target="_blank" rel="noopener">Retail Gazette (February 2013)</a>: fiscal 2012 revenue £664m, pre-tax loss £0.6m, EBITDA £34.5m.</li>
+      <li><a href="https://www.channel4.com/news/the-great-grocery-alliance" target="_blank" rel="noopener">Channel 4 News (17 May 2013)</a>: the 25-year Morrisons agreement, up to £170m for warehouse capacity plus fees; shares up 25% to 251p.</li>
+      <li><a href="https://www.computing.co.uk/ctg/news/2338988/morrisons-deal-the-first-of-many-according-to-ocado-but-not-in-the-uk" target="_blank" rel="noopener">Computing (April 2014)</a>: the agreement's UK exclusivity.</li>
+      <li><a href="https://www.ig.com/za/shares-news/ocado-share-price-soars-after-striking-transformational-deal--ha-180522" target="_blank" rel="noopener">IG (May 2018)</a>: the Kroger agreement to identify 20 sites; partners at the time; all-time share-price high.</li>
+      <li><a href="https://www.investegate.co.uk/announcement/rns/marks-spencer-group--mks/m-s-and-ocado-announce-new-joint-venture/5496342" target="_blank" rel="noopener">M&amp;S and Ocado announcement (27 February 2019)</a>: the joint venture.</li>
+      <li><a href="https://www.bmmagazine.co.uk/news/ocado-valuation-overtakes-tesco-to-become-britains-most-valuable-retailer/" target="_blank" rel="noopener">Business Matters (September 2020)</a>: market value of £21.7bn, passing Tesco.</li>
+      <li><a href="https://www.ajbell.co.uk/news/articles/ocado-shares-tumble-after-kroger-closes-three-automated-warehouses" target="_blank" rel="noopener">AJ Bell, reporting Alliance News (18 November 2025)</a>: Kroger closes three sites; compensation; fee impact; share fall.</li>
+      <li><a href="https://www.ajbell.co.uk/news/articles/ocado-shares-decline-partner-shuts-customer-fulfilment-centre" target="_blank" rel="noopener">AJ Bell (29 January 2026)</a>: Sobeys closes its Calgary site; Vancouver paused.</li>
+      <li><a href="https://www.ocadogroup.com/investors/results-and-presentations/half-year-results-2026" target="_blank" rel="noopener">Ocado Group, half-year results 2026 (July 2026)</a>: underlying cash outflow of £147m; Asda partnership; cash-flow target.</li>
+      <li><a href="https://stockanalysis.com/quote/lon/OCDO/" target="_blank" rel="noopener">Stock Analysis (22 October 2026)</a>: market capitalisation of about £2.7bn.</li>
+    </ol>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.dilemma4.v1";
+const FEEDBACK={
+  A:{h:"You chose A: stay a retailer and keep the technology as your moat.",p:"A reasonable call for a company that had only just reached break-even. But a moat used by one mid-sized grocer has to be paid for by that grocer alone. Read the interpretation and ask what Ocado's technology would have become with only one customer to fund it."},
+  B:{h:"You chose B: take the deal as a one-off source of income.",p:"The bolt-on answer, and the one that looks most prudent. It takes the partner's money without changing what the company is, so the technology keeps being built for one business. Compare it with what C made possible, and with what C still could not solve."},
+  C:{h:"You chose C: make the technology the business.",p:"This is what Ocado did, and it is the dilemma where the design answer has not, so far, paid off as hoped. Check your rationale against the two tests in the reveal: did you consider how much it would cost to reach each new partner, and whether partners would strengthen each other?"}
+};
+const LABELS={A:"A · Stay a retailer and keep the technology as your moat",B:"B · Take the deal as a one-off source of income",C:"C · Make the technology the business"};
+const CASE_LINE="REWIRE X · Case dilemma 4 · Ocado, 2013";
+const WHAT_HAPPENED="What happened: Ocado chose C and licensed its platform worldwide, passing Tesco's market value in 2020. From 2025, partners closed sites; in October 2026 Ocado was worth about £2.7bn and still targeting positive cash flow. The lesson: choosing the design answer is not the same as designing it to compound.";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}}
+function beat(n){document.querySelectorAll("#beats span").forEach((s,i)=>s.className=i<n?"done":i===n?"on":"")}
+function choice(){const c=document.querySelector('input[name=opt]:checked');return c?c.value:null}
+function check(){const ok=choice()&&$("#why").value.trim().length>=20;$("#lock").disabled=!ok;$("#lockHint").hidden=!!ok;if(choice())beat(1)}
+document.querySelectorAll('input[name=opt]').forEach(r=>r.addEventListener("change",check));
+$("#why").addEventListener("input",()=>{check();save({why:$("#why").value})});
+function reveal(c,why,date,animate){
+  document.querySelectorAll('input[name=opt]').forEach(r=>{r.disabled=true;if(r.value===c)r.checked=true});
+  $("#opts").classList.add("locked");
+  $("#why").value=why;$("#why").readOnly=true;
+  $("#lock").hidden=true;$("#lockHint").hidden=true;
+  const m=$("#lockMsg");m.hidden=false;m.textContent="Decision locked"+(date?" on "+date:"")+". You can't change it, which is the point.";
+  const f=FEEDBACK[c];$("#verdict").innerHTML=`<p class="eyebrow">Your call</p><h3>${f.h}</h3><p class="mute">${f.p}</p>`;
+  $("#reveal").hidden=false;$("#srcs").hidden=false;beat(2);
+  if(animate)$("#reveal").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+$("#lock").addEventListener("click",()=>{
+  const c=choice(),why=$("#why").value.trim();if(!c||why.length<20)return;
+  const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  save({choice:c,why,date});reveal(c,why,date,true);
+});
+$("#transfer").addEventListener("focus",()=>beat(3));
+$("#transfer").addEventListener("input",()=>save({transfer:$("#transfer").value}));
+$("#copy").addEventListener("click",()=>{
+  const s=load(),c=s.choice||choice();
+  const text=[CASE_LINE+" · "+(s.date||""),"My decision: "+(LABELS[c]||"(none)"),
+    "My rationale: "+(($("#why").value||"").trim()||"(none)"),WHAT_HAPPENED,
+    "","Transfer, in my organisation:",($("#transfer").value||"").trim()||"(not written yet)"].join("\n");
+  const box=$("#copybox");box.value=text;
+  const ok=()=>{$("#toast").textContent="Copied. Paste it into Dilemma notes in your Rewiring Workbook.";setTimeout(()=>$("#toast").textContent="",3200)};
+  const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+});
+(function boot(){const s=load();
+  if(s.why&&!s.choice)$("#why").value=s.why;
+  if(s.transfer)$("#transfer").value=s.transfer;
+  if(s.choice)reveal(s.choice,s.why||"",s.date,false);
+  check();
+})();
+</script>
+</body>
+</html>

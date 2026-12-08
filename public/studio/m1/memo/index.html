@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Exponential Shift Memo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: predict card → one chart with controls beside it → three readouts → reflect.
+   Single theme, matching the REWIRE X module page: steel = the human/linear line, copper = the intelligence curve. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E; --warn:#E8A08A;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)} h3{font-size:1.15rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.1rem;color:var(--mute);max-width:64ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:16px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+
+/* predict */
+.card{border:1px solid var(--line);background:var(--ink-2);padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+.scenario{font-size:1.15rem;line-height:1.5;max-width:60ch}
+.scenario b{color:var(--copper);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{min-height:52px;padding:12px 16px;text-align:left;font:500 1rem/1.3 var(--f-body);color:var(--paper);background:var(--ink);border:1px solid var(--line);cursor:pointer}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true].right{border-color:var(--copper);background:var(--ink-3)}
+.opt[aria-pressed=true].wrong{border-color:var(--steel);background:var(--ink-3)}
+.opt.answer{border-color:var(--copper)}
+.opt[disabled]{cursor:default}
+.reveal{border-left:2px solid var(--copper);padding-left:16px;display:grid;gap:8px}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.chartbox{display:grid;gap:10px;min-width:0}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{font:500 .85rem/1 var(--f-body);color:var(--mute);background:transparent;border:0;padding:9px 14px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink-3);color:var(--paper)}
+.scn{display:grid;gap:8px;justify-items:start}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle}
+.scale-note{font-size:.92rem;color:var(--mute);border-left:2px solid var(--line);padding-left:12px;min-height:2.8em}
+.controls{display:grid;gap:20px;border:1px solid var(--line);padding:20px;background:var(--ink-2)}
+.ctl{display:grid;gap:6px}
+.ctl-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctl label{font-size:.92rem;color:var(--mute)}
+.ctl output{font-family:var(--f-mono);font-size:.95rem;color:var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl small{font-size:.78rem;color:var(--faint)}
+input[type=range]{width:100%;accent-color:var(--copper);height:28px;margin:0}
+.mine{display:grid;gap:10px}
+.mine-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine label{font-size:.82rem;color:var(--mute);display:grid;gap:4px}
+input[type=number],input[type=text],textarea,select{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink);border:1px solid var(--line);padding:9px 11px;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--copper);outline:none}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer;color:var(--paper)}
+.toggle input{accent-color:var(--copper);width:18px;height:18px}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+
+/* readouts */
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:760px){.reads{grid-template-columns:minmax(0,1fr)}}
+.read{background:var(--ink);padding:18px 20px;display:grid;gap:6px;align-content:start}
+.read .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.read .v{font-family:var(--f-display);font-size:clamp(1.9rem,4.5vw,2.5rem);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.read .v.c{color:var(--copper)}
+.read p{font-size:.9rem;color:var(--mute)}
+.insight{font-family:var(--f-display);font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.3;max-width:52ch;text-wrap:balance}
+.insight em{color:var(--copper)}
+
+/* reflect */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.foot{font-size:.82rem;color:var(--faint);display:grid;gap:6px;max-width:80ch}
+.locked{opacity:.35;pointer-events:none;filter:saturate(.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .4s ease both}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body style="margin:0">
+
+<style>
+/* Memo studio additions */
+.secgrid{display:grid;gap:22px}
+.msec{border:1px solid var(--line);background:var(--ink-2);padding:clamp(18px,3vw,24px);display:grid;gap:12px}
+.msec .num{font-family:var(--f-display);font-weight:700;font-size:1.6rem;color:var(--copper);line-height:1}
+.msec-top{display:flex;gap:14px;align-items:baseline}
+.msec .src{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.wc{font-family:var(--f-mono);font-size:.78rem;color:var(--faint)} .wc.ok{color:var(--copper)} .wc.over{color:var(--warn)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.meta{grid-template-columns:minmax(0,1fr)}}
+.meta label{display:grid;gap:4px;font-size:.85rem;color:var(--mute)}
+.evid{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.evid li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 12px;border:1px solid var(--line);background:var(--ink);font-size:.94rem}
+.evid .to{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);padding-top:3px}
+@media (max-width:520px){.evid li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.rub{width:100%;border-collapse:collapse;font-size:.88rem}
+.rub th,.rub td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+.rub th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:500}
+.rub td.crit{width:20%}
+.rub td.crit b{display:block;font-family:var(--f-display);font-size:1.02rem;color:var(--paper);margin-bottom:4px}
+.rub td.lvl{cursor:pointer;color:var(--mute)} .rub td.lvl:hover{background:var(--ink-3)}
+.rub td.lvl.sel{background:var(--ink-3);color:var(--paper);box-shadow:inset 0 0 0 2px var(--copper)}
+.rubwrap{overflow-x:auto}
+@media (max-width:760px){.rub,.rub tbody,.rub tr,.rub td{display:block;width:100%!important}.rub thead{display:none}.rub tr{margin-bottom:14px}.rub td.lvl::before{content:attr(data-l);display:block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:.94rem}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px}
+.checks .y{color:var(--copper)} .checks .n{color:var(--faint)}
+/* the memo itself: paper */
+.paper{background:#FBF9F4;color:#1B1E24;padding:clamp(22px,5vw,48px);font:400 15px/1.55 "Source Sans 3",system-ui,sans-serif;max-width:800px;box-shadow:0 1px 0 var(--line)}
+.paper .mh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #1B1E24;padding-bottom:8px;margin-bottom:14px}
+.paper .mh b{font-family:"Playfair Display",Georgia,serif;font-size:1.25rem} .paper .mh span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#6A6B70}
+.paper dl{display:grid;grid-template-columns:80px minmax(0,1fr);gap:2px 10px;margin:0 0 14px;font-size:.92rem}
+.paper dt{color:#6A6B70} .paper dd{margin:0}
+.paper h4{font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;margin:14px 0 4px;color:#1B1E24}
+.paper p{margin:0;white-space:pre-wrap} .paper .q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.08rem}
+.paper .foot{margin-top:16px;border-top:1px solid #D9D5CC;padding-top:6px;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.08em;color:#8A8B90}
+.paper .ph{color:#A09A8C;font-style:italic}
+.exmemo{border:1px dashed var(--copper);padding:14px;display:grid;gap:12px}
+#printArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea .paper{box-shadow:none;padding:0;max-width:none;font-size:10.5pt;line-height:1.45}
+  #printArea .paper h4{font-size:11pt;margin:9pt 0 2pt}
+  #printArea .paper .q{font-size:11pt}
+}
+</style>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· Capstone</span></div>
+  <div class="beats" id="beats"><span class="on">Evidence</span><span>Write</span><span>Assess</span><span>Submit</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · After Lesson A46 · About 40 minutes</p>
+    <h1>The Exponential Shift <em>Memo</em></h1>
+    <p class="lede">One page, addressed to your chief executive or your board. Everything you have done in this module was preparation for it: the audit, the labs, the dilemmas and the Workbook. The test is simple. Would a leadership team that read it on Monday do something different by Friday?</p>
+    <p class="small mute">Submitting the memo, together with an average of 70% across the judgement checks, earns the Certificate of Completion with Assessment. Your draft saves in this browser as you write.</p>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section class="stack" aria-labelledby="h-ev">
+    <div class="stack-s"><p class="eyebrow">Step 1 · Your evidence</p><h2 id="h-ev">What your work in the module already says</h2>
+      <p class="mute small">Drawn from the instruments you completed in this browser. Use it as raw material, not as text to paste: the memo should read as your judgement, supported by your numbers.</p></div>
+    <ul class="evid" id="evid"></ul>
+    <div class="row"><button class="btn ghost" id="exToggle">See an example memo</button></div>
+    <div class="exmemo" id="exmemo" hidden>
+      <p class="small" style="color:var(--copper)">An example, written for a fictional industrial company, to show the standard. Your memo will be about your own organisation, in your own words.</p>
+      <div id="exPaper"></div>
+    </div>
+  </section>
+
+  <!-- WRITE -->
+  <section class="stack" aria-labelledby="h-wr">
+    <div class="stack-s"><p class="eyebrow">Step 2 · Write</p><h2 id="h-wr">Four parts, one page</h2>
+      <p class="mute small">Aim for 350 to 500 words in all. A board reads a page; it skims two.</p></div>
+    <div class="meta">
+      <label for="mTo">To<select id="mTo"><option>Chief Executive</option><option>The Board</option><option>Chief Executive and the Board</option><option>The leadership team</option></select></label>
+      <label for="mFrom">From<input type="text" id="mFrom" placeholder="Your name and role"></label>
+      <label for="mOrg">Organisation<input type="text" id="mOrg" placeholder="The organisation the memo is about"></label>
+      <label for="mSub">Subject<input type="text" id="mSub" placeholder="One line a busy reader would stop for"></label>
+    </div>
+    <div class="secgrid" id="secs"></div>
+  </section>
+
+  <!-- ASSESS -->
+  <section class="stack" aria-labelledby="h-as">
+    <div class="stack-s"><p class="eyebrow">Step 3 · Assess</p><h2 id="h-as">Score your memo against the rubric</h2>
+      <p class="mute small">Choose the description that best fits your memo on each criterion, honestly. The score is for you: any memo you submit counts towards the certificate. Then note what would move it up a level, and revise before you submit.</p></div>
+    <div class="rubwrap"><table class="rub" id="rub"></table></div>
+    <div class="reads" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="read"><span class="k">Your self-assessment</span><span class="v c" id="rScore">—</span><p id="rScoreP">Choose a level for each criterion.</p></div>
+      <div class="read"><span class="k">Before you submit</span><ul class="checks" id="checks"></ul></div>
+    </div>
+    <div class="field"><label class="faint small" for="mUp">What would move your weakest criterion up a level?</label>
+      <textarea id="mUp" style="min-height:80px" placeholder="My weakest criterion is … To move it up I would …"></textarea></div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="card stack" aria-labelledby="h-sb">
+    <p class="eyebrow">Step 4 · Submit</p>
+    <h2 id="h-sb">Your memo, <em>ready for the board</em></h2>
+    <div id="preview"></div>
+    <div class="row"><button class="btn" id="print">Save as PDF</button><button class="btn ghost" id="copy">Copy the memo text</button><span class="toast" id="toast" role="status"></span></div>
+    <textarea id="copybox" rows="8" readonly hidden></textarea>
+    <p class="small mute">"Save as PDF" opens your browser's print window: choose <b>Save as PDF</b> as the destination. Then upload the PDF to the assignment <b>The Exponential Shift Memo</b> in your Graphy course. If printing is blocked in your browser, copy the text into a document and save that as a PDF instead.</p>
+  </section>
+
+  <footer class="foot">
+    <p>The rubric is published so you can see exactly how a strong memo is judged. Keep your Workbook and this memo together: they are the record of how your view of your organisation changed during the module.</p>
+  </footer>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.memo.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+let M=load();M.r=M.r||{};
+function save(){M.updated=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}}
+function get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const words=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
+
+/* ---------- the four parts ---------- */
+const SECS=[
+ {k:"s1",t:"Where we are still linear",src:"From W8 and your Linearity Audit",min:70,max:130,
+  g:"Name two or three specific places where growth still depends on adding people, assets or approvals. Say what keeps each one linear, and give a number where you can.",
+  ph:"Three parts of our business still grow only by adding … For example … Our audit scored us … on …"},
+ {k:"s2",t:"The one structural advantage forming in our market",src:"From W3 and X-Lab 4",min:60,max:120,
+  g:"One advantage, not a list. Who is building it, which networks or data it connects, and when it will become obvious to everyone, by which point it will be too late to match.",
+  ph:"The advantage forming in our market is … It compounds because … At its current rate, it will be obvious by …"},
+ {k:"s3",t:"The design change I would make first, and why",src:"From W5, W6 or W7, and your X-Labs",min:100,max:180,
+  g:"One change to how the organisation is designed, not a project. Name the pillar it acts on, the first move, who owns it, what it costs, what you would stop doing, and why waiting costs more.",
+  ph:"I would … First move: … Owner: … It costs … We would stop … It acts on … Waiting would cost …"},
+ {k:"s4",t:"The question I want the leadership team to answer",src:"From the last box of W8",min:8,max:50,
+  g:"One question. Make it one they cannot answer with \"we're already doing that\".",
+  ph:"If …, what would …?"}
+];
+function renderSecs(){
+  $("#secs").innerHTML=SECS.map((s,i)=>`<div class="msec"><div class="msec-top"><span class="num">${i+1}</span><div class="stack-s"><h3>${s.t}</h3><span class="src">${s.src}</span></div></div>
+    <p class="small mute">${s.g}</p>
+    <label class="sr" for="${s.k}">${s.t}</label><textarea id="${s.k}" placeholder="${esc(s.ph)}" style="min-height:${i===3?80:140}px">${esc(M[s.k]||"")}</textarea>
+    <span class="wc" id="wc_${s.k}"></span></div>`).join("");
+  SECS.forEach(s=>$("#"+s.k).addEventListener("input",e=>{M[s.k]=e.target.value;save();refresh()}));
+}
+
+/* ---------- rubric ---------- */
+const LEVELS=["Emerging","Developing","Strong","Exceptional"];
+const RUB=[
+ {k:"dp",n:"Diagnostic precision",q:"Is the diagnosis specific enough to act on?",d:[
+  "General statements that could describe any organisation: \"we need to be more agile\".",
+  "Names areas of the business, but not what keeps them linear.",
+  "Names two or three specific places and the mechanism: what grows only with people, assets or approvals.",
+  "As Strong, and ranks them by consequence, including one the leadership team would rather not hear."]},
+ {k:"xf",n:"Use of the X-Framework",q:"Does the framework explain, or only decorate?",d:[
+  "Framework terms are absent, or used as labels.",
+  "Terms are used correctly, but each part stands alone.",
+  "The framework explains why: the advantage forming is a network effect; the design change acts on a named pillar.",
+  "Shows how the change moves from convergence to divergence to X-Factor, and how a gain in one pillar or network strengthens another."]},
+ {k:"ev",n:"Evidence",q:"Could the reader check it?",d:[
+  "Assertion only.",
+  "One anecdote or one number.",
+  "Numbers from the organisation or the X-Labs, audit scores, or a named market move, each tied to a claim.",
+  "As Strong, and the evidence that cuts against the case is acknowledged and answered."]},
+ {k:"bo",n:"Boldness of the recommendation",q:"Would it change what the organisation does?",d:[
+  "Recommends a study, a pilot or a committee.",
+  "A real change, but a bolt-on: it adds to the current model without changing it.",
+  "A design change with a first move, an owner, and something the organisation will stop doing.",
+  "A change the leadership team will find uncomfortable, with a clear case for why waiting costs more."]}
+];
+function renderRub(){
+  $("#rub").innerHTML=`<thead><tr><th>Criterion</th>${LEVELS.map((l,i)=>`<th>${i+1} · ${l}</th>`).join("")}</tr></thead><tbody>`+
+   RUB.map(r=>`<tr><td class="crit"><b>${r.n}</b><span class="small mute">${r.q}</span></td>${r.d.map((d,i)=>`<td class="lvl ${M.r[r.k]===i+1?"sel":""}" data-k="${r.k}" data-v="${i+1}" data-l="${i+1} · ${LEVELS[i]}" tabindex="0" role="button" aria-pressed="${M.r[r.k]===i+1}">${d}</td>`).join("")}</tr>`).join("")+`</tbody>`;
+  document.querySelectorAll("td.lvl").forEach(td=>{const f=()=>{M.r[td.dataset.k]=+td.dataset.v;save();renderRub();refresh()};td.onclick=f;td.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
+}
+
+/* ---------- evidence from the other instruments ---------- */
+const DIMS=["Growth design","Horizon and competitive frame","Network structure","The three pillars","Operating logic"];
+const TRAPS={linear:"the linear answer",bolt:"the bolt-on answer",cost:"the cost answer",follower:"the follower answer"};
+const hrs=h=>{const v=h<24?Math.round(h*10)/10:Math.round(h/24*10)/10;return v+(h<24?(v===1?" hour":" hours"):(v===1?" day":" days"))};
+function evidence(){
+  const L=[],pc=x=>Math.round(x*100)+"%";
+  const a=get("rewire.linearityAudit.v1")||{},run=(a.run2&&a.run2.scores)?a.run2:(a.run1&&a.run1.scores)?a.run1:null;
+  if(run){const d=DIMS.map((_,k)=>{const v=run.scores.slice(k*4,k*4+4).filter(x=>x>0);return v.reduce((p,q)=>p+q,0)/v.length});
+    const o=d.map((v,k)=>[v,k]).sort((x,y)=>x[0]-y[0]);L.push(["Part 1",`Your ${a.run2?"second":"first"} Linearity Audit${run.org?" of "+esc(run.org):""} reads you as most linear in ${DIMS[o[0][1]].toLowerCase()} (${o[0][0].toFixed(1)} of 5) and ${DIMS[o[1][1]].toLowerCase()} (${o[1][0].toFixed(1)}).`])}
+  const x4=(get("rewire.xlab4.v1")||{}).last;if(x4&&x4.thr!=null)L.push(["Part 2",`X-Lab 4: in your settings the market tips at a ${(Math.round(x4.thr*1000)/10).toFixed(1)}% share, and connecting networks moved the tipping point.`]);
+  const x2=(get("rewire.xlab2.v1")||{}).last;if(x2&&x2.cross!=null)L.push(["Part 2",`X-Lab 2: a compounding challenger overtook the incumbent in year ${x2.cross<10?x2.cross.toFixed(1):Math.round(x2.cross)}.`]);
+  const x5=(get("rewire.xlab5.v1")||{}).last;if(x5)L.push(["Part 1 or 3",`X-Lab 5: people are ${pc(x5.hum)} of the cost of serving the next ${x5.unit==="accounts"?"account":"customer"}${x5.be!=null?", and break-even comes at "+Math.round(x5.be).toLocaleString("en-IN")+" "+x5.unit+" a year":""}.`]);
+  const x6=(get("rewire.xlab6.v1")||{}).last;if(x6)L.push(["Part 1 or 3",`X-Lab 6: responding in ${hrs(x6.d)}, each viewer brings ${(+x6.R).toFixed(2)} new people${x6.close!=null?"; the window closes after "+hrs(x6.close):""}.`]);
+  const x7=(get("rewire.xlab7.v1")||{}).last;if(x7)L.push(["Part 3",x7.depth>0.005?`X-Lab 7: funding your second curve in year ${x7.tau}, from ${x7.fromStrength?"strength":"decline"}, leaves a valley ${pc(x7.depth)} deep.`:`X-Lab 7: funding your second curve in year ${x7.tau} avoids a valley altogether.`]);
+  const dl=["dilemma1","dilemma1b","dilemma2","dilemma3","dilemma4","dilemma5"].map(k=>(get("rewire."+k+".v1")||{}).choice).filter(Boolean);
+  if(dl.length){const c={A:0,B:0,C:0};dl.forEach(x=>c[x]++);const tm=n=>n===1?"once":n+" times",parts=[[c.C,"redesigned"],[c.B,"added on"],[c.A,"protected the core"]].filter(x=>x[0]).map(x=>x[1]+" "+tm(x[0]));L.push(["Part 3",`Case dilemmas: across ${dl.length} decision${dl.length===1?"":"s"}, you ${parts.join(", ")}. Is your recommendation the kind you tend to make?`])}
+  const ch=(get("rewire.checks.v1")||{}).s||{},p={linear:0,bolt:0,cost:0,follower:0};let tot=0;
+  Object.values(ch).forEach(s=>{if(s.first)s.first.picks.forEach(t=>{if(p[t]!=null){p[t]++;tot++}})});
+  const top=Object.keys(p).sort((x,y)=>p[y]-p[x])[0];if(tot&&p[top])L.push(["Part 3",`Judgement checks: your most frequent pull under pressure was ${TRAPS[top]}. Check your design change does not fall into it.`]);
+  $("#evid").innerHTML=L.length?L.map(([t,s])=>`<li><span class="to">${t}</span><span>${s}</span></li>`).join("")
+    :`<li><span class="to">Workbook</span><span>No results from the instruments are saved in this browser. Work from your Rewiring Workbook: W8 for part 1, W3 and your X-Lab 4 notes for part 2, and W5, W6 or W7 for part 3.</span></li>`;
+}
+
+/* ---------- judgement-check record, printed on the memo for certificate review ---------- */
+function checkLine(){const ch=(get("rewire.checks.v1")||{}).s||{},best=[];
+  for(let i=1;i<=7;i++){const at=(ch[i]||{}).att||[];if(at.length)best.push(Math.max(...at))}
+  if(!best.length)return " · Judgement checks: none recorded in this browser";
+  return " · Judgement checks: "+best.length+" of 7 sets, average "+Math.round(best.reduce((x,y)=>x+y,0)/best.length/5*100)+"%";}
+/* ---------- the memo on paper ---------- */
+function paper(m,example){
+  const d=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  const blk=(s,i)=>{const v=(m[s.k]||"").trim();return `<h4>${i+1}. ${s.t}</h4>${v?(i===3?`<p class="q">${esc(v)}</p>`:`<p>${esc(v)}</p>`):`<p class="ph">Not written yet.</p>`}`};
+  return `<div class="paper"><div class="mh"><b>Memo</b><span>${example?"Example · fictional company":"REWIRE X · The Exponential Shift"}</span></div>
+   <dl><dt>To</dt><dd>${esc(m.to||"Chief Executive")}</dd><dt>From</dt><dd>${esc(m.from||"")||'<span class="ph">Your name and role</span>'}</dd>
+   <dt>About</dt><dd>${esc(m.org||"")||'<span class="ph">Your organisation</span>'}</dd><dt>Date</dt><dd>${m.date||d}</dd>
+   <dt>Subject</dt><dd><b>${esc(m.sub||"")||'<span class="ph">Your subject line</span>'}</b></dd></dl>
+   ${SECS.map(blk).join("")}
+   <div class="foot">${example?"Illustrative example for REWIRE X learners. The company and figures are fictional.":"Prepared as the capstone of REWIRE X · Module 1 · The Exponential Shift · XBD Consulting"+checkLine()}</div></div>`;
+}
+const EXAMPLE={to:"Chief Executive and the Board",from:"Head of Strategy",org:"Example Industrial Ltd",date:"",sub:"We still sell pumps. Our customers are starting to buy uptime.",
+ s1:"Three parts of our business grow only by adding people. Our cost to serve a trade account is about ₹40,000 a year and has not fallen in five years, because every new region has meant new branches and sales engineers. Every quotation still needs an engineer, so twice the enquiries would need twice the team. And we are slow when it matters: when a competitor's plant failed last year, our first note to its customers took nine days and four sign-offs. Our Linearity Audit scored us 1.8 of 5 on network structure, our weakest dimension.",
+ s2:"The advantage forming in our market is being built by a distributor, not a manufacturer. One of our larger distributors now fits sensors to the pumps it sells, ours included, and offers customers a monitoring service. Every connected pump improves its failure predictions for the next one. At its current rate it will hold the best failure data in our category within three years, and our customers will start to treat it, not us, as the expert on their pumps.",
+ s3:"I would make guaranteed uptime, not pumps, our product for our 200 largest accounts. First move: from April, every new pump for those accounts ships connected, with monitoring included in a service contract priced per hour of guaranteed operation. Owner: the Director of Service, with a target of 50 accounts in twelve months. It would cost about 6% of revenue for three years. We would stop selling extended warranties as a separate product, and stop paying sales engineers only on equipment revenue. The change acts on X-treme Reach, because we would see the need as it starts, inside the customer's plant, and on X-tending Value. Our X-Lab 7 settings show a valley of about 17% if we wait until equipment sales turn down. The risk is the Deere lesson: customers must keep control of their data and their repairs, so the contract will say so.",
+ s4:"If our largest distributor offers our top customers guaranteed uptime on our own pumps before we do, what will we have left to sell them?"};
+
+/* ---------- checks and refresh ---------- */
+function refresh(){
+  let total=0;SECS.forEach(s=>{const n=words(M[s.k]);total+=n;const el=$("#wc_"+s.k);el.textContent=n+" words · aim for "+s.min+" to "+s.max;el.className="wc"+(n>s.max?" over":n>=s.min?" ok":"")});
+  const sc=RUB.map(r=>M.r[r.k]||0),done=sc.every(v=>v>0),sum=sc.reduce((a,b)=>a+b,0);
+  $("#rScore").textContent=done?sum+" of 16":"—";
+  $("#rScoreP").textContent=!done?"Choose a level for each criterion.":sum>=13?"A memo a board would act on. Check the weakest criterion once more before you submit.":sum>=9?"A solid memo. One criterion at Strong or above would change how it lands.":"Worth another pass. Start with the criterion you scored lowest.";
+  const all=(M.s1||"")+" "+(M.s2||"")+" "+(M.s3||"");
+  const ck=[
+    [SECS.every(s=>words(M[s.k])>=s.min),"All four parts written"],
+    [total>=300&&total<=520,"About one page: "+total+" words"],
+    [/\d/.test(all),"At least one number as evidence"],
+    [/(x-treme reach|emotional influence|x-tending value|extending value|network|convergence|divergence|x-factor|pillar)/i.test(all),"The design change is tied to the X-Framework"],
+    [/(stop|no longer|instead of)/i.test(M.s3||""),"Part 3 says what you would stop doing"],
+    [/\?\s*$/.test((M.s4||"").trim()),"Part 4 is a single question"],
+    [!!(M.from&&M.org&&M.sub),"To, from, organisation and subject filled in"]];
+  $("#checks").innerHTML=ck.map(([ok,t])=>`<li><span class="${ok?"y":"n"}">${ok?"✓":"○"}</span><span class="${ok?"":"mute"}">${t}</span></li>`).join("");
+  $("#preview").innerHTML=paper(M,false);$("#printArea").innerHTML=paper(M,false);
+  const bs=document.querySelectorAll("#beats span");const wrote=SECS.some(s=>words(M[s.k])>0),assessed=done,ready=ck.slice(0,1).every(c=>c[0]);
+  bs[0].className=wrote?"done":"on";bs[1].className=ready?"done":wrote?"on":"";bs[2].className=assessed?"done":ready?"on":"";bs[3].className=ready&&assessed?"on":"";
+  M.ready=ck[0][0];M.words=total;M.score=done?sum:null;save();
+}
+
+/* ---------- wiring ---------- */
+[["mTo","to"],["mFrom","from"],["mOrg","org"],["mSub","sub"]].forEach(([id,k])=>{const el=$("#"+id);if(M[k])el.value=M[k];el.addEventListener("input",()=>{M[k]=el.value;save();refresh()});el.addEventListener("change",()=>{M[k]=el.value;save();refresh()})});
+if(!M.org){const a=get("rewire.linearityAudit.v1")||{};const o=(a.run2&&a.run2.org)||(a.run1&&a.run1.org);if(o){M.org=o;$("#mOrg").value=o}}
+$("#mUp").value=M.up||"";$("#mUp").addEventListener("input",e=>{M.up=e.target.value;save()});
+$("#exToggle").onclick=()=>{const h=$("#exmemo").hidden;$("#exmemo").hidden=!h;$("#exToggle").textContent=h?"Hide the example":"See an example memo";if(h)$("#exPaper").innerHTML=paper(EXAMPLE,true)};
+$("#print").onclick=()=>{refresh();try{window.print()}catch(e){$("#toast").textContent="Printing is blocked here. Copy the text instead."}};
+$("#copy").onclick=()=>{
+  const text=["MEMO","To: "+(M.to||"Chief Executive"),"From: "+(M.from||""),"About: "+(M.org||""),"Date: "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),"Subject: "+(M.sub||""),"",
+    ...SECS.flatMap((s,i)=>[(i+1)+". "+s.t,(M[s.k]||"").trim()||"(not written yet)",""])].join("\n");
+  const box=$("#copybox");box.value=text;
+  const ok=()=>{$("#toast").textContent="Copied.";setTimeout(()=>$("#toast").textContent="",2500)};
+  const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}};
+renderSecs();renderRub();evidence();refresh();
+</script>
+</body>
+</html>

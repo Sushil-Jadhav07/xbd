@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The John Deere Dilemma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a case read top to bottom: chair → tension → exhibit → decision → lock → reveal → transfer.
+   Single theme matching REWIRE X module pages. Copper marks the design answer and the reveal. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:820px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.14;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.35rem,3.4vw,1.8rem)} h3{font-size:1.12rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.12rem;color:var(--mute);max-width:62ch}
+.prose{display:grid;gap:14px;max-width:66ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);flex-wrap:wrap}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+.chair{border-left:2px solid var(--copper);padding-left:18px}
+.date{font-family:var(--f-mono);font-size:.8rem;color:var(--copper);letter-spacing:.06em}
+
+/* exhibit */
+.exhibit{border:1px solid var(--line);background:var(--ink-2)}
+.exhibit header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.exhibit header b{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.ex-rows{display:grid}
+.ex-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ex-row:last-child{border-bottom:0}
+.ex-row dt{font-size:.9rem;color:var(--mute)}
+.ex-row dd{margin:0;font-size:.98rem}
+.ex-row dd b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.ex-src{padding:10px 18px;font-size:.78rem;color:var(--faint);border-top:1px solid var(--line)}
+@media (max-width:560px){.ex-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* options */
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:18px;border:1px solid var(--line);background:var(--ink-2);cursor:pointer;text-align:left;color:var(--paper);font:inherit}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1;color:var(--faint)}
+.opt b{display:block;font-weight:600;margin-bottom:4px;font-size:1.02rem}
+.opt span.d{color:var(--mute);font-size:.95rem}
+.opt:hover{border-color:var(--mute)}
+.opt:has(input:checked){border-color:var(--copper);background:var(--ink-3)}
+.opt:has(input:checked) .letter{color:var(--copper)}
+.opt:has(input:focus-visible){outline:2px solid var(--copper);outline-offset:3px}
+.locked .opt{cursor:default}
+.field{display:grid;gap:6px} .field label{font-size:.92rem;color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink-2);border:1px solid var(--line);padding:12px 14px;border-radius:0;min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus{border-color:var(--copper);outline:none}
+textarea[readonly]{opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{font-size:.88rem;color:var(--faint)}
+.lockmsg{font-size:.9rem;color:var(--copper)}
+
+/* reveal */
+.reveal{display:grid;gap:28px}
+.verdict{border:1px solid var(--copper);padding:20px 22px;display:grid;gap:8px;background:var(--ink-2)}
+.layer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-top:18px;border-top:1px solid var(--line)}
+.layer .tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
+.layer.fact .tag{color:var(--steel)} .layer.interp .tag{color:var(--mute)} .layer.x .tag{color:var(--copper)}
+@media (max-width:600px){.layer{grid-template-columns:minmax(0,1fr);gap:6px}}
+.timeline{display:grid;gap:0;margin:4px 0 0}
+.tl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl .y{font-family:var(--f-mono);font-size:.85rem;color:var(--copper);font-variant-numeric:tabular-nums}
+.tl p{font-size:.96rem}
+.quote{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.4;border-left:2px solid var(--line);padding-left:16px;color:var(--paper)}
+.quote small{display:block;font-family:var(--f-body);font-style:normal;font-size:.8rem;color:var(--faint);margin-top:6px}
+.caution{border:1px dashed var(--line);padding:16px 18px;display:grid;gap:6px}
+.caution h3{font-size:1rem}
+.xchain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.xchain div{background:var(--ink);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.xchain .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.xchain p{font-size:.92rem;color:var(--mute)}
+@media (max-width:640px){.xchain{grid-template-columns:minmax(0,1fr)}}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.sources{font-size:.82rem;color:var(--faint);display:grid;gap:6px}
+.sources ol{margin:0;padding-left:20px;display:grid;gap:4px}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .45s ease both}@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· Case dilemma 5 of 5</span></div>
+  <div class="beats" id="beats"><span class="on">The chair</span><span>Decide</span><span>Reveal</span><span>Transfer</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · Section V · After Lesson A43 · Builds on X-Lab 7</p>
+    <h1>Selling the machine, or <em>the harvest</em></h1>
+    <p class="lede">The last dilemma in the module brings everything together: reach, influence and value, inside a business built on heavy machinery and long relationships. It is a B2B decision through and through, and the one most like the choice many learners' own organisations face.</p>
+  </section>
+
+  <section class="stack">
+    <p class="date">Moline, Illinois · August 2017</p>
+    <div class="prose chair">
+      <p>You sit on the leadership team of Deere &amp; Company, the leading maker of farm machinery. Farmers have had several years of low crop prices and weak incomes, and they have bought fewer machines. Deere's profits are well below where they were.</p>
+      <p>In May, Deere abandoned its purchase of a precision-planting business after the US Department of Justice sued to block it. Now an opportunity has come up: Blue River Technology, a 60-person start-up in Sunnyvale, California, founded in 2011. Its sprayers use cameras and machine learning to tell crops from weeds, plant by plant, and spray only the weeds. It can be bought for about $305m.</p>
+      <p>Deere has sold machines for 180 years. The question is what it should sell for the next twenty.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>The tension</h2>
+    <div class="prose">
+      <p>X-Lab 7 showed why a second curve should be funded while the core is still strong. Deere's core is in a cyclical trough, not a structural decline, and the obvious response to a trough is to cut spending and wait for prices to recover. That is when buying a loss-making Silicon Valley start-up looks least defensible.</p>
+      <p>There is a deeper problem. A farmer buys a sprayer once and a dealer sells it. A system that decides, plant by plant, where to spray is worth most when it is connected, learns across millions of acres and is paid for by what it saves the farmer. That means changing what Deere sells, how it is priced, and how much of the farmer's machine Deere still controls after the sale.</p>
+    </div>
+  </section>
+
+  <section class="exhibit" aria-labelledby="exT">
+    <header><b id="exT">Exhibit · What you know in August 2017</b><span class="small faint">Facts available at the time</span></header>
+    <dl class="ex-rows">
+      <div class="ex-row"><dt>Last full year (to October 2016)</dt><dd>Net sales and revenues <b>$26.6bn</b>, down 8% · net income <b>$1.52bn</b>, down from <b>$1.94bn</b> in 2015</dd></div>
+      <div class="ex-row"><dt>The market</dt><dd>Low crop prices and weak farm incomes; the company expected equipment sales to fall again in 2017</dd></div>
+      <div class="ex-row"><dt>The blocked deal</dt><dd>A precision-planting purchase worth about <b>$190m</b>, abandoned in May 2017 after an antitrust lawsuit</dd></div>
+      <div class="ex-row"><dt>The opportunity</dt><dd>A machine-learning start-up with <b>60</b> staff and a spraying system that targets individual weeds, available for about <b>$305m</b></dd></div>
+    </dl>
+    <p class="ex-src">Figures from the company's results announcements and contemporary press reports. Sources are listed once you lock your decision.</p>
+  </section>
+
+  <section class="stack" id="decide">
+    <div class="stack-s"><p class="eyebrow">Your decision</p><h2>What do you recommend to the chief executive?</h2>
+      <p class="mute small">All three are defensible. Serious leadership teams would choose each of them.</p></div>
+    <div class="opts" role="radiogroup" aria-label="Your recommendation" id="opts">
+      <label class="opt" for="oA"><input type="radio" name="opt" id="oA" value="A"><span class="letter">A</span><span><b>Build better machines, and ride out the cycle.</b><span class="d">Farmers buy reliable, productive machines from dealers they trust, and that has made Deere the market leader. Protect cash in the downturn, invest in bigger, more efficient equipment, and add technology as features on the machine.</span></span></label>
+      <label class="opt" for="oB"><input type="radio" name="opt" id="oB" value="B"><span class="letter">B</span><span><b>Add connected services as an upsell.</b><span class="d">Partner with or license from start-ups like this one, and sell connectivity, data and smart spraying as optional add-ons through dealers. The machine stays the product; the services are extra revenue, priced and sold separately.</span></span></label>
+      <label class="opt" for="oC"><input type="radio" name="opt" id="oC" value="C"><span class="letter">C</span><span><b>Redesign the business around data, autonomy and outcomes.</b><span class="d">Buy the start-up and make machine learning a core capability. Connect every machine by default, build a platform that learns across every field it works, and move towards charging for what the farmer gets, such as acres treated or herbicide saved, not only for the iron.</span></span></label>
+    </div>
+    <div class="field"><label for="why">Your rationale, in two sentences. What are you betting on, and what would make you wrong?</label>
+      <textarea id="why" placeholder="I recommend … because … I would be wrong if …"></textarea></div>
+    <div class="row"><button class="btn" id="lock" disabled>Lock my decision and see what happened</button><span class="hint" id="lockHint">Choose an option and write at least one sentence.</span></div>
+    <p class="lockmsg" id="lockMsg" hidden></p>
+  </section>
+
+  <section class="reveal fade" id="reveal" hidden>
+    <div class="verdict" id="verdict"></div>
+
+    <div class="layer fact"><span class="tag">Fact</span><div class="stack">
+      <p>Deere chose C. On 6 September 2017 it agreed to buy Blue River for $305m, in the middle of the downturn. Its chief information officer, John May, said machine learning was "an important capability for Deere's future". The following decade turned it into a technology company that also builds machines, but not without a fight over who controls them.</p>
+      <div class="timeline">
+        <div class="tl"><span class="y">2022</span><p>In January, Deere unveils a fully autonomous tractor at CES, the consumer-technology show. In September, chief executive John May says software fees will make up 10% of revenue by the end of the decade.</p></div>
+        <div class="tl"><span class="y">2024</span><p>See &amp; Spray, built on Blue River's technology, is used on more than a million acres, with average herbicide savings of 59%, according to Deere. For one season, Deere installs the kit free on qualifying sprayers and charges farmers a fee per acre for using it.</p></div>
+        <div class="tl"><span class="y">2025</span><p>In January, the US Federal Trade Commission sues Deere, alleging that its repair restrictions drive up costs and delay repairs for farmers. In December, Deere reports more than a million connected machines and about 500 million engaged acres, aiming for 600 million by 2030. Its fiscal 2025 net income is $5.03bn, down from $7.10bn the year before, as the farm cycle turns down again.</p></div>
+        <div class="tl"><span class="y">2026</span><p>Deere pays $99m to settle a class action over repair costs. In July, it settles with the FTC and five states: for ten years, farmers and independent repair shops get the same diagnostic software, manuals and tools as Deere's dealers.</p></div>
+      </div>
+    </div></div>
+
+    <div class="layer interp"><span class="tag">Interpretation</span><div class="prose">
+      <p>Option A would have protected cash in the short run, and Deere's results still rise and fall with the farm cycle, which shows how much of the business is still iron. But it would have left Deere selling machines that competitors could match, into a market where the value was moving into the decisions the machines make.</p>
+      <p>Option B is the common answer for an industrial company, and it rarely compounds. Services sold as optional extras reach only the customers who choose them, so the data stays thin, and dealers are paid to sell machines, not subscriptions. The free installation and per-acre fee in 2024 show C working as intended: Deere gave away the hardware to get the system into use, and earned from what it achieved.</p>
+      <p>The repair settlement is the other half of the lesson. Designing value into a connected machine also designs in control over it. Farmers experienced that control as a loss: they could not fix what they had bought. A platform that captures value from the customer's asset has to earn the customer's trust, or a regulator will set the terms instead.</p>
+    </div></div>
+
+    <div class="layer x"><span class="tag">X-Framework</span><div class="stack">
+      <div class="xchain">
+        <div><span class="k">Convergence</span><p>Machines, sensors, machine learning, connectivity and agronomic data combined into one system that works plant by plant.</p></div>
+        <div><span class="k">Divergence</span><p>Outcomes priced by the acre and a platform that learns across about 500 million acres: an advantage no rival can buy by building a bigger tractor.</p></div>
+        <div><span class="k">X-Factor</span><p>In progress. The test is whether recurring, outcome-based revenue makes Deere less dependent on the farm cycle. It has not yet.</p></div>
+      </div>
+      <p class="prose">This case uses all three pillars. <b>X-treme Reach</b>: a connected machine reaches the farmer at the point of need, in the field, every pass. <b>X-tending Value</b>: the second curve was funded in a trough, from a strong position, not after the core had declined. And <b>X-tracting Emotional Influence</b> in reverse: the repair fight shows what happens when the customer feels the design is working against them. The exponential enterprise of Section V needs all three, together.</p>
+    </div></div>
+
+    <div class="caution"><h3>Before you take the lesson too far</h3>
+      <p class="mute">The herbicide figure is Deere's own and varies by field and crop. Machines still provide most of Deere's revenue, and the 10% software target is for 2030. Deere's scale made C possible: an installed base of machines, a dealer network and the balance sheet to buy during a downturn. A smaller manufacturer would need partners to do the same. And the repair settlement is not a footnote. Any organisation that moves from selling a product to running it on the customer's behalf has to decide, early, what the customer will still control.</p>
+    </div>
+
+    <section class="card stack" style="border:1px solid var(--line);background:var(--ink-2);padding:22px" aria-labelledby="trq">
+      <p class="eyebrow">Transfer</p>
+      <h2 id="trq">Your customers buy your product to get a result. <em>Could you sell the result?</em></h2>
+      <p class="mute small">Name the result your customers really want from what you sell: uptime, output, savings, a harvest. What would you need to know about every product in use to deliver it, and what would you charge for it? Then the harder question from this case: what would your customers fear losing control of, and how would you earn their trust? Which option is your organisation defaulting to, A, B or C?</p>
+      <label class="faint small" for="transfer">Your answer</label>
+      <textarea id="transfer" placeholder="Our customers really want … To deliver it we would need to know … We would charge for … They would fear losing control of … We default to option …"></textarea>
+      <div class="row"><button class="btn" id="copy">Copy for my Rewiring Workbook</button><span class="toast" id="toast" role="status"></span></div>
+      <textarea id="copybox" rows="6" readonly hidden></textarea>
+    </section>
+  </section>
+
+  <footer class="sources" id="srcs" hidden>
+    <p><b style="color:var(--mute)">Sources.</b> Case facts are drawn from Deere's own announcements and results, regulatory filings and reputable press. The 2017 situation has been simplified for teaching: Deere's technology strategy predates Blue River and developed over many years. Figures after 2025 are as reported at the time of writing, in November 2026.</p>
+    <ol>
+      <li><a href="https://www.oemoffhighway.com/market-analysis/industry-news/agriculture/press-release/20844979/john-deere-worldwide-construction-forestry-div-deere-reports-fourth-quarter-2016-sales-down-3-and-down-8-for-full-fiscal-year" target="_blank" rel="noopener">Deere fiscal 2016 results (November 2016)</a>: revenues $26.644bn, down 8%; net income $1.524bn against $1.940bn; outlook for 2017.</li>
+      <li><a href="https://techcrunch.com/2017/09/06/after-scraping-monsanto-deal-deere-agrees-to-buy-precision-farming-startup-blue-river-for-305m" target="_blank" rel="noopener">TechCrunch (6 September 2017)</a>: the Blue River acquisition; the abandoned Precision Planting deal.</li>
+      <li><a href="https://www.deere.com/en/news/all-news/autonomous-tractor-reveal/" target="_blank" rel="noopener">Deere (4 January 2022)</a>: the autonomous tractor at CES.</li>
+      <li><a href="https://www.theregister.com/2022/09/12/deere_software_revenues/" target="_blank" rel="noopener">The Register, reporting the Wall Street Journal (September 2022)</a>: software fees to reach 10% of revenue by 2030.</li>
+      <li><a href="https://croplife.com/?p=101136" target="_blank" rel="noopener">CropLife, reporting Deere (2024)</a>: See &amp; Spray on more than a million acres, 59% average herbicide savings.</li>
+      <li><a href="https://www.agweb.com/news/business/technology/call-your-dealer-get-john-deeres-see-spray-technology-free-right-now" target="_blank" rel="noopener">AgWeb (September 2024)</a>: free installation offer and per-acre fee.</li>
+      <li><a href="https://www.digitalcommerce360.com/2025/12/11/john-deere-emphasizes-digital-scale-and-connected-customers/" target="_blank" rel="noopener">Digital Commerce 360 (December 2025)</a>: more than a million connected machines; about 500 million engaged acres; 2030 target.</li>
+      <li><a href="https://www.farms.com/news/farm-equipment/deere-reports-net-income-of-1-065-billion-for-fourth-quarter-5-027-billion-for-fiscal-year-235964.aspx" target="_blank" rel="noopener">Deere fiscal 2025 results (November 2025)</a>: net income $5.027bn against $7.100bn in 2024.</li>
+      <li><a href="https://www.kcrg.com/2026/07/08/deere-reaches-settlement-with-ftc-right-to-repair-antitrust-lawsuit/" target="_blank" rel="noopener">KCRG (8 July 2026)</a>: the FTC settlement and the earlier $99m class-action settlement.</li>
+    </ol>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.dilemma5.v1";
+const FEEDBACK={
+  A:{h:"You chose A: build better machines, and ride out the cycle.",p:"The prudent answer in a downturn, and Deere's results still move with the farm cycle. But better machines can be matched by rivals, while the value was moving into the decisions the machines make. Read the reveal with your rationale beside it."},
+  B:{h:"You chose B: add connected services as an upsell.",p:"The most common answer in industrial companies. Optional services reach only the customers who choose them, so the data stays thin, and dealers are paid to sell machines. Compare it with how Deere actually priced See & Spray."},
+  C:{h:"You chose C: redesign the business around data, autonomy and outcomes.",p:"This is what Deere did, and the capability is now real. But read the whole timeline: designing value into the customer's machine also designed in control over it, and that cost Deere a regulatory fight. Did your rationale consider what the farmer would lose?"}
+};
+const LABELS={A:"A · Build better machines, and ride out the cycle",B:"B · Add connected services as an upsell",C:"C · Redesign the business around data, autonomy and outcomes"};
+const CASE_LINE="REWIRE X · Case dilemma 5 · John Deere, 2017";
+const WHAT_HAPPENED="What happened: Deere chose C, buying Blue River for $305m in the 2017 downturn. By 2025 it had more than a million connected machines and about 500 million engaged acres, and charged per acre for See & Spray. In 2026 it settled the FTC's right-to-repair case, opening its repair tools to farmers for ten years.";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}}
+function beat(n){document.querySelectorAll("#beats span").forEach((s,i)=>s.className=i<n?"done":i===n?"on":"")}
+function choice(){const c=document.querySelector('input[name=opt]:checked');return c?c.value:null}
+function check(){const ok=choice()&&$("#why").value.trim().length>=20;$("#lock").disabled=!ok;$("#lockHint").hidden=!!ok;if(choice())beat(1)}
+document.querySelectorAll('input[name=opt]').forEach(r=>r.addEventListener("change",check));
+$("#why").addEventListener("input",()=>{check();save({why:$("#why").value})});
+function reveal(c,why,date,animate){
+  document.querySelectorAll('input[name=opt]').forEach(r=>{r.disabled=true;if(r.value===c)r.checked=true});
+  $("#opts").classList.add("locked");
+  $("#why").value=why;$("#why").readOnly=true;
+  $("#lock").hidden=true;$("#lockHint").hidden=true;
+  const m=$("#lockMsg");m.hidden=false;m.textContent="Decision locked"+(date?" on "+date:"")+". You can't change it, which is the point.";
+  const f=FEEDBACK[c];$("#verdict").innerHTML=`<p class="eyebrow">Your call</p><h3>${f.h}</h3><p class="mute">${f.p}</p>`;
+  $("#reveal").hidden=false;$("#srcs").hidden=false;beat(2);
+  if(animate)$("#reveal").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+$("#lock").addEventListener("click",()=>{
+  const c=choice(),why=$("#why").value.trim();if(!c||why.length<20)return;
+  const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  save({choice:c,why,date});reveal(c,why,date,true);
+});
+$("#transfer").addEventListener("focus",()=>beat(3));
+$("#transfer").addEventListener("input",()=>save({transfer:$("#transfer").value}));
+$("#copy").addEventListener("click",()=>{
+  const s=load(),c=s.choice||choice();
+  const text=[CASE_LINE+" · "+(s.date||""),"My decision: "+(LABELS[c]||"(none)"),
+    "My rationale: "+(($("#why").value||"").trim()||"(none)"),WHAT_HAPPENED,
+    "","Transfer, in my organisation:",($("#transfer").value||"").trim()||"(not written yet)"].join("\n");
+  const box=$("#copybox");box.value=text;
+  const ok=()=>{$("#toast").textContent="Copied. Paste it into Dilemma notes in your Rewiring Workbook.";setTimeout(()=>$("#toast").textContent="",3200)};
+  const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+});
+(function boot(){const s=load();
+  if(s.why&&!s.choice)$("#why").value=s.why;
+  if(s.transfer)$("#transfer").value=s.transfer;
+  if(s.choice)reveal(s.choice,s.why||"",s.date,false);
+  check();
+})();
+</script>
+</body>
+</html>

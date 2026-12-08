@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Microsoft Dilemma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a case read top to bottom: chair → tension → exhibit → decision → lock → reveal → transfer.
+   Single theme matching REWIRE X module pages. Copper marks the design answer and the reveal. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:820px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.14;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.35rem,3.4vw,1.8rem)} h3{font-size:1.12rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.12rem;color:var(--mute);max-width:62ch}
+.prose{display:grid;gap:14px;max-width:66ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);flex-wrap:wrap}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+.chair{border-left:2px solid var(--copper);padding-left:18px}
+.date{font-family:var(--f-mono);font-size:.8rem;color:var(--copper);letter-spacing:.06em}
+
+/* exhibit */
+.exhibit{border:1px solid var(--line);background:var(--ink-2)}
+.exhibit header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.exhibit header b{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.ex-rows{display:grid}
+.ex-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ex-row:last-child{border-bottom:0}
+.ex-row dt{font-size:.9rem;color:var(--mute)}
+.ex-row dd{margin:0;font-size:.98rem}
+.ex-row dd b{font-family:var(--f-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.ex-src{padding:10px 18px;font-size:.78rem;color:var(--faint);border-top:1px solid var(--line)}
+@media (max-width:560px){.ex-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* options */
+.opts{display:grid;gap:12px}
+.opt{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:18px;border:1px solid var(--line);background:var(--ink-2);cursor:pointer;text-align:left;color:var(--paper);font:inherit}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .letter{font-family:var(--f-display);font-weight:700;font-size:1.6rem;line-height:1;color:var(--faint)}
+.opt b{display:block;font-weight:600;margin-bottom:4px;font-size:1.02rem}
+.opt span.d{color:var(--mute);font-size:.95rem}
+.opt:hover{border-color:var(--mute)}
+.opt:has(input:checked){border-color:var(--copper);background:var(--ink-3)}
+.opt:has(input:checked) .letter{color:var(--copper)}
+.opt:has(input:focus-visible){outline:2px solid var(--copper);outline-offset:3px}
+.locked .opt{cursor:default}
+.field{display:grid;gap:6px} .field label{font-size:.92rem;color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink-2);border:1px solid var(--line);padding:12px 14px;border-radius:0;min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus{border-color:var(--copper);outline:none}
+textarea[readonly]{opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
+.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{font-size:.88rem;color:var(--faint)}
+.lockmsg{font-size:.9rem;color:var(--copper)}
+
+/* reveal */
+.reveal{display:grid;gap:28px}
+.verdict{border:1px solid var(--copper);padding:20px 22px;display:grid;gap:8px;background:var(--ink-2)}
+.layer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding-top:18px;border-top:1px solid var(--line)}
+.layer .tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding-top:5px}
+.layer.fact .tag{color:var(--steel)} .layer.interp .tag{color:var(--mute)} .layer.x .tag{color:var(--copper)}
+@media (max-width:600px){.layer{grid-template-columns:minmax(0,1fr);gap:6px}}
+.timeline{display:grid;gap:0;margin:4px 0 0}
+.tl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl .y{font-family:var(--f-mono);font-size:.85rem;color:var(--copper);font-variant-numeric:tabular-nums}
+.tl p{font-size:.96rem}
+.quote{font-family:var(--f-display);font-style:italic;font-size:1.15rem;line-height:1.4;border-left:2px solid var(--line);padding-left:16px;color:var(--paper)}
+.quote small{display:block;font-family:var(--f-body);font-style:normal;font-size:.8rem;color:var(--faint);margin-top:6px}
+.caution{border:1px dashed var(--line);padding:16px 18px;display:grid;gap:6px}
+.caution h3{font-size:1rem}
+.xchain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.xchain div{background:var(--ink);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.xchain .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.xchain p{font-size:.92rem;color:var(--mute)}
+@media (max-width:640px){.xchain{grid-template-columns:minmax(0,1fr)}}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.sources{font-size:.82rem;color:var(--faint);display:grid;gap:6px}
+.sources ol{margin:0;padding-left:20px;display:grid;gap:4px}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .45s ease both}@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· Case dilemma 3 of 5</span></div>
+  <div class="beats" id="beats"><span class="on">The chair</span><span>Decide</span><span>Reveal</span><span>Transfer</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · Section III · After Lesson A18 · Closes Section III</p>
+    <h1>The franchise you would have to <em>break</em></h1>
+    <p class="lede">Lesson A18 told the story with the ending known. This dilemma takes the ending away. Go back to the week the story turned, with only what the leadership team knew then. Hindsight tells you the cloud won. It does not tell you how to get there without breaking the business that pays for the journey.</p>
+  </section>
+
+  <section class="stack">
+    <p class="date">Redmond, Washington · February 2014</p>
+    <div class="prose chair">
+      <p>You have just joined Microsoft's senior leadership team, in the week Satya Nadella is named its third chief executive. The company is enormously profitable, and almost all of that profit comes from two products sold as licences: Windows, and Office.</p>
+      <p>The two reinforce each other. Businesses buy Windows because their people work in Office, and Office runs best on Windows. For thirty years that loop has been one of the most valuable franchises in business.</p>
+      <p>But the loop is weakening. PC shipments have just had the steepest fall ever recorded. The devices people now reach for first, the iPhone, the iPad and Android phones, do not run Windows, and there is no Office for the iPad. Microsoft's own answers, the Surface tablet and the planned purchase of Nokia's phone business, are expensive and so far unconvincing. Its cloud businesses, Azure and Office 365, are growing fast, but from a small base, and they sit beside the licence business rather than at its centre.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>The tension</h2>
+    <div class="prose">
+      <p>Lesson A17 described the new economics of scale. A licence scales with units shipped. A platform scales with use, and every new customer, developer and workload on it makes it more valuable to the next. Most boards accept that argument in principle.</p>
+      <p>The difficulty is practical. Every move that would make Microsoft a true platform weakens the franchise that funds it. Office on the iPad removes a reason to buy Windows. Selling subscriptions instead of licences depresses reported revenue for years. Opening the cloud to rival operating systems means helping the competition. The question is not whether to go to the cloud. It is what you are prepared to cannibalise to get there.</p>
+    </div>
+  </section>
+
+  <section class="exhibit" aria-labelledby="exT">
+    <header><b id="exT">Exhibit · What you know in February 2014</b><span class="small faint">Facts available at the time</span></header>
+    <dl class="ex-rows">
+      <div class="ex-row"><dt>Last full year (to June 2013)</dt><dd>Revenue <b>$77.9bn</b> · operating income <b>$26.8bn</b></dd></div>
+      <div class="ex-row"><dt>The franchise</dt><dd>The Windows and Office divisions earned <b>$44.0bn</b> of that revenue and <b>$25.7bn</b> of operating income, almost all of the company's profit</dd></div>
+      <div class="ex-row"><dt>The PC market in 2013</dt><dd>Worldwide shipments down about <b>10%</b>, the steepest fall ever recorded</dd></div>
+      <div class="ex-row"><dt>The latest quarter (October to December 2013)</dt><dd>Record revenue of <b>$24.5bn</b> · Windows licence revenue from PC makers down <b>3%</b> · commercial cloud revenue more than <b>doubled</b></dd></div>
+      <div class="ex-row"><dt>The move into devices</dt><dd>A <b>$900m</b> charge on unsold tablets in 2013 · an agreed purchase of a phone maker's handset business for about <b>$7bn</b>, due to close this year</dd></div>
+      <div class="ex-row"><dt>Market value</dt><dd>About <b>$303bn</b></dd></div>
+    </dl>
+    <p class="ex-src">Figures from the company's results announcements and an industry analyst. Sources are listed once you lock your decision.</p>
+  </section>
+
+  <section class="stack" id="decide">
+    <div class="stack-s"><p class="eyebrow">Your decision</p><h2>What do you recommend to the new chief executive?</h2>
+      <p class="mute small">All three are defensible. Serious leadership teams would choose each of them.</p></div>
+    <div class="opts" role="radiogroup" aria-label="Your recommendation" id="opts">
+      <label class="opt" for="oA"><input type="radio" name="opt" id="oA" value="A"><span class="letter">A</span><span><b>Protect the franchise and win mobile on your own terms.</b><span class="d">Windows and Office are the strongest assets in the industry. Keep Office as the reason to choose Windows, keep it off rival tablets, keep the licence model, and invest heavily in your own devices, tablets and phones, so that the customers drifting to other screens come back to yours.</span></span></label>
+      <label class="opt" for="oB"><input type="radio" name="opt" id="oB" value="B"><span class="letter">B</span><span><b>Build the cloud as a separate growth business.</b><span class="d">Put Azure and Office 365 in their own division, with their own targets and their own sales teams, and fund them generously. Keep the licence business intact alongside, so the new business grows without damaging the profits that pay for it. Office stays Windows-first, and the cloud leads with Microsoft's own server software.</span></span></label>
+      <label class="opt" for="oC"><input type="radio" name="opt" id="oC" value="C"><span class="letter">C</span><span><b>Cannibalise the core to build a platform.</b><span class="d">Make the subscription the default way to buy Office, and put Office on every screen, including the iPad and Android. Open the cloud to rival operating systems and open-source software. Measure success by how many people and organisations use the platform, not by how many Windows licences are sold, and accept that Windows and reported revenue will suffer during the shift.</span></span></label>
+    </div>
+    <div class="field"><label for="why">Your rationale, in two sentences. What are you betting on, and what would make you wrong?</label>
+      <textarea id="why" placeholder="I recommend … because … I would be wrong if …"></textarea></div>
+    <div class="row"><button class="btn" id="lock" disabled>Lock my decision and see what happened</button><span class="hint" id="lockHint">Choose an option and write at least one sentence.</span></div>
+    <p class="lockmsg" id="lockMsg" hidden></p>
+  </section>
+
+  <section class="reveal fade" id="reveal" hidden>
+    <div class="verdict" id="verdict"></div>
+
+    <div class="layer fact"><span class="tag">Fact</span><div class="stack">
+      <p>Microsoft chose C, in steps rather than one announcement. Within eight weeks of his appointment, Nadella launched Office for the iPad, four years after the iPad itself. The apps were free to download, but editing a document needed an Office 365 subscription. The licence was no longer the product. The subscription was.</p>
+      <div class="timeline">
+        <div class="tl"><span class="y">2014</span><p>March: Office for the iPad launches. October: Nadella tells a press event that "Microsoft loves Linux", the open-source rival to Windows, and says about a fifth of Azure is already Linux.</p></div>
+        <div class="tl"><span class="y">2015</span><p>June: a new mission, "to empower every person and every organization on the planet to achieve more", replaces Bill Gates's goal of "a computer on every desk and in every home". July: Microsoft writes down $7.6bn of the Nokia phone business and announces 7,800 job cuts, mostly in phones.</p></div>
+        <div class="tl"><span class="y">2018</span><p>About half of the virtual machines running on Azure use Linux, according to the executive who runs the cloud business.</p></div>
+        <div class="tl"><span class="y">FY2025</span><p>In the year to June 2025, revenue reaches $281.7bn. Azure alone passes $75bn, up 34%, almost the size of the whole company in 2013.</p></div>
+        <div class="tl"><span class="y">2025</span><p>In July, Microsoft's market value passes $4 trillion, more than thirteen times its value in the week Nadella was appointed.</p></div>
+      </div>
+    </div></div>
+
+    <div class="layer interp"><span class="tag">Interpretation</span><div class="prose">
+      <p>Option A was not a straw man. It was the strategy Microsoft was already pursuing, and the timeline shows its cost: a $7.6bn write-down and thousands of jobs. Asking customers to adopt your device in order to keep your product works only while they have not already chosen another device.</p>
+      <p>Option B is the instructive one, because it sounds like moving to the cloud, and because Microsoft had in effect been running it since Azure launched in 2010 and Office 365 in 2011. A cloud business placed beside a licence business can grow only where it does not threaten the core. Its pricing, its sales incentives and its definition of success are all set by the division that pays for everyone else. It grows, but it stays a side bet.</p>
+      <p>What made C different was not the technology. It was a change in what the company sells. Office on the iPad meant Office no longer sold Windows: it sold a subscription. Linux on Azure meant the cloud no longer sold Windows software: it sold computing. The unit of value moved from the licence to the relationship, and a relationship can deepen every month in a way a licence cannot.</p>
+    </div></div>
+
+    <div class="layer x"><span class="tag">X-Framework</span><div class="stack">
+      <div class="xchain">
+        <div><span class="k">Convergence</span><p>Office, Windows, identity, data and computing combined into one cloud platform, sold as a continuing relationship rather than a product.</p></div>
+        <div><span class="k">Divergence</span><p>A platform that runs on any screen and any operating system, including rivals', and becomes the layer that other organisations and developers build on.</p></div>
+        <div><span class="k">X-Factor</span><p>Market value from about $303bn in February 2014 to more than $4 trillion in July 2025.</p></div>
+      </div>
+      <p class="prose">This is the closing argument of Section III. An <b>autonomous platform</b> scales with use, not with units shipped, and that only works if the platform is open to everyone who might use it, including people on a competitor's device. The franchise that made Microsoft rich was a closed loop between two products. The platform that replaced it is a set of <b>networks within networks</b>: customers, developers and partners whose activity strengthens one another's. Lesson A19 picks up exactly here.</p>
+    </div></div>
+
+    <div class="caution"><h3>Before you take the lesson too far</h3>
+      <p class="mute">Do not read this as one bold leader making one bold call. The foundations were laid under Steve Ballmer: Azure in 2010, Office 365 in 2011, and Nadella himself had run the server and cloud business. Microsoft still sells Office as a one-off purchase today. Much of the value created after 2019 also owes to its partnership with OpenAI and the wave of demand for AI computing, which no one could have planned for in 2014. And the market rewarded the whole cloud industry in these years, not Microsoft alone. The lesson is narrower and more useful: moving to a platform is not a new product line. It is a decision about what you are willing to stop protecting.</p>
+    </div>
+
+    <section class="card stack" style="border:1px solid var(--line);background:var(--ink-2);padding:22px" aria-labelledby="trq">
+      <p class="eyebrow">Transfer</p>
+      <h2 id="trq">What is your organisation <em>still protecting?</em></h2>
+      <p class="mute small">Name the product or contract that pays for everything today, and the thing your customers increasingly want instead. In B2B it might be equipment sold once with a service contract on the side, software sold per seat, or projects billed by the day when the client wants an outcome. What would you have to cannibalise to move from selling the product to running the relationship? Which option is your organisation defaulting to, A, B or C?</p>
+      <label class="faint small" for="transfer">Your answer</label>
+      <textarea id="transfer" placeholder="What pays for everything today is … Customers increasingly want … To move to the relationship we would have to give up … We default to option …"></textarea>
+      <div class="row"><button class="btn" id="copy">Copy for my Rewiring Workbook</button><span class="toast" id="toast" role="status"></span></div>
+      <textarea id="copybox" rows="6" readonly hidden></textarea>
+    </section>
+  </section>
+
+  <footer class="sources" id="srcs" hidden>
+    <p><b style="color:var(--mute)">Sources.</b> Case facts are drawn from Microsoft's own filings and announcements and from reputable press. The situation in 2014 has been simplified for teaching: Microsoft's shift was a series of decisions over several years, not one recommendation. The 2014 exhibit's operating-income comparison sets two divisions' results against a company total that also includes other divisions and corporate costs.</p>
+    <ol>
+      <li><a href="https://www.microsoft.com/investor/EarningsAndFinancials/Earnings/PressReleaseAndWebcast/FY13/Q4/default.aspx" target="_blank" rel="noopener">Microsoft, fourth-quarter and fiscal 2013 results (July 2013)</a>: revenue $77.85bn; operating income $26.76bn; Windows Division and Microsoft Business Division results; $900m Surface RT charge.</li>
+      <li><a href="https://www.engadget.com/2014/03/04/idc-pc-shipments-2013/" target="_blank" rel="noopener">Engadget, reporting IDC (March 2014)</a>: PC shipments fell 9.8% in 2013, the steepest drop ever recorded.</li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0000789019/000119312514018629/d661449dex991.htm" target="_blank" rel="noopener">Microsoft, second-quarter fiscal 2014 results (January 2014)</a>: revenue $24.52bn; Windows OEM revenue down 3%; commercial cloud revenue up more than 100%.</li>
+      <li><a href="https://www.geekwire.com/2014/wall-street-reacts-satya-nadellas-appointment-ceo-microsoft/" target="_blank" rel="noopener">GeekWire (February 2014)</a>: market value of about $303bn on the day of Nadella's appointment.</li>
+      <li><a href="https://fortune.com/2014/03/27/microsoft-ceo-satya-nadella-announces-office-for-ipad-at-public-debut" target="_blank" rel="noopener">Fortune (27 March 2014)</a>: Office for iPad; editing requires an Office 365 subscription.</li>
+      <li><a href="https://www.theregister.com/2014/10/20/microsoft_cloud_event/" target="_blank" rel="noopener">The Register (October 2014)</a>: "Microsoft loves Linux"; 20% of Azure already Linux.</li>
+      <li><a href="https://www.engadget.com/2015-06-25-nadella-mission-statement.html" target="_blank" rel="noopener">Engadget (June 2015)</a> on the new mission, and <a href="https://www.media-marketing.com/en/news/satya-nadella-says-microsofts-old-mission-statement-is-obsolete/" target="_blank" rel="noopener">Media &amp; Marketing (February 2017)</a> on the mission it replaced.</li>
+      <li><a href="https://techcrunch.com/2015/07/08/microsoft-writes-down-7-6b-of-its-nokia-acquisition-announces-7800-layoffs" target="_blank" rel="noopener">TechCrunch (July 2015)</a>: $7.6bn write-down of the Nokia acquisition; 7,800 job cuts.</li>
+      <li><a href="https://www.techzine.eu/news/infrastructure/36045/linux-is-the-most-popular-operating-system-on-microsoft-azure/" target="_blank" rel="noopener">Techzine (2018)</a>: Scott Guthrie on about half of Azure virtual machines running Linux.</li>
+      <li><a href="https://news.microsoft.com/source/2025/07/30/microsoft-cloud-and-ai-strength-fuels-fourth-quarter-results/" target="_blank" rel="noopener">Microsoft, fiscal 2025 results (July 2025)</a>: revenue $281.7bn; Azure passed $75bn, up 34%.</li>
+      <li><a href="https://www.entrepreneur.com/business-news/microsoft-passes-4-trillion-valuation-joining-nvidia/495308" target="_blank" rel="noopener">Entrepreneur (July 2025)</a>: market value passes $4 trillion.</li>
+    </ol>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.dilemma3.v1";
+const FEEDBACK={
+  A:{h:"You chose A: protect the franchise and win mobile on your own terms.",p:"A coherent strategy, and the one Microsoft was already pursuing. It asks customers to adopt your device in order to keep your product, at a moment when many had already chosen another device. Read the timeline for what this path cost, with your rationale beside it."},
+  B:{h:"You chose B: build the cloud as a separate growth business.",p:"This is the most persuasive option and the most useful one to get wrong, because it sounds like moving to the cloud. Microsoft had in effect been doing B since 2010. Ask what a separate cloud unit is allowed to do when its success would shrink the division that pays for everyone else."},
+  C:{h:"You chose C: cannibalise the core to build a platform.",p:"This is broadly what Microsoft did. You have the benefit of hindsight, so test your rationale harder than usual. Did you bet on the cloud, or on changing what the company sells, from a licence to a relationship? Only the second explains why C beats B."}
+};
+const LABELS={A:"A · Protect the franchise and win mobile on your own terms",B:"B · Build the cloud as a separate growth business",C:"C · Cannibalise the core to build a platform"};
+const CASE_LINE="REWIRE X · Case dilemma 3 · Microsoft, 2014";
+const WHAT_HAPPENED="What happened: Microsoft chose C, putting Office on the iPad as a subscription and opening Azure to Linux from 2014. Azure passed $75bn in revenue in FY2025, and market value rose from about $303bn to more than $4 trillion by July 2025.";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}}
+function beat(n){document.querySelectorAll("#beats span").forEach((s,i)=>s.className=i<n?"done":i===n?"on":"")}
+function choice(){const c=document.querySelector('input[name=opt]:checked');return c?c.value:null}
+function check(){const ok=choice()&&$("#why").value.trim().length>=20;$("#lock").disabled=!ok;$("#lockHint").hidden=!!ok;if(choice())beat(1)}
+document.querySelectorAll('input[name=opt]').forEach(r=>r.addEventListener("change",check));
+$("#why").addEventListener("input",()=>{check();save({why:$("#why").value})});
+function reveal(c,why,date,animate){
+  document.querySelectorAll('input[name=opt]').forEach(r=>{r.disabled=true;if(r.value===c)r.checked=true});
+  $("#opts").classList.add("locked");
+  $("#why").value=why;$("#why").readOnly=true;
+  $("#lock").hidden=true;$("#lockHint").hidden=true;
+  const m=$("#lockMsg");m.hidden=false;m.textContent="Decision locked"+(date?" on "+date:"")+". You can't change it, which is the point.";
+  const f=FEEDBACK[c];$("#verdict").innerHTML=`<p class="eyebrow">Your call</p><h3>${f.h}</h3><p class="mute">${f.p}</p>`;
+  $("#reveal").hidden=false;$("#srcs").hidden=false;beat(2);
+  if(animate)$("#reveal").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+$("#lock").addEventListener("click",()=>{
+  const c=choice(),why=$("#why").value.trim();if(!c||why.length<20)return;
+  const date=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  save({choice:c,why,date});reveal(c,why,date,true);
+});
+$("#transfer").addEventListener("focus",()=>beat(3));
+$("#transfer").addEventListener("input",()=>save({transfer:$("#transfer").value}));
+$("#copy").addEventListener("click",()=>{
+  const s=load(),c=s.choice||choice();
+  const text=[CASE_LINE+" · "+(s.date||""),"My decision: "+(LABELS[c]||"(none)"),
+    "My rationale: "+(($("#why").value||"").trim()||"(none)"),WHAT_HAPPENED,
+    "","Transfer, in my organisation:",($("#transfer").value||"").trim()||"(not written yet)"].join("\n");
+  const box=$("#copybox");box.value=text;
+  const ok=()=>{$("#toast").textContent="Copied. Paste it into Dilemma notes in your Rewiring Workbook.";setTimeout(()=>$("#toast").textContent="",3200)};
+  const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+});
+(function boot(){const s=load();
+  if(s.why&&!s.choice)$("#why").value=s.why;
+  if(s.transfer)$("#transfer").value=s.transfer;
+  if(s.choice)reveal(s.choice,s.why||"",s.date,false);
+  check();
+})();
+</script>
+</body>
+</html>

@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "zoho:secrets": "npx supabase secrets set --env-file supabase/functions/.env --project-ref pfhbikkeyphmbmybfbuh"
   },
   "dependencies": {
     "@mailchimp/mailchimp_marketing": "^3.0.80",

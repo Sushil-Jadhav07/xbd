@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Exponential Shift</title>
+<meta name="description" content="REWIRE X · Rewire 01. Rewire how you see growth: why growth in the AI era is a design problem, decoded through 16 companies and the X-Framework. Watch free lessons.">
+<link rel="canonical" href="https://www.xbd.co.in/learning-hub/the-exponential-shift">
+<meta property="og:title" content="The Exponential Shift · REWIRE X">
+<meta property="og:description" content="REWIRE X · Rewire 01. Rewire how you see growth: why growth in the AI era is a design problem, decoded through 16 companies and the X-Framework. Watch free lessons.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: the page is the buyer's decision journey. A left rail tracks
+   the REWIRE stages (Notice → Understand → Reframe → Design → Apply → Act);
+   each section answers the question a senior leader asks at that stage. */
+:root{
+  --ink:#18202E;        /* page ground: deep boardroom navy */
+  --ink-2:#222B3B;      /* raised surfaces */
+  --ink-3:#2B3547;      /* hover / selected */
+  --line:#343E50;       /* hairlines */
+  --paper:#F7F4EE;      /* primary text: warm paper */
+  --mute:#B9C0CC;       /* secondary text */
+  --copper:#C9A45C;     /* accent: compounding, action */
+  --copper-deep:#B9692F;
+  --steel:#6F8FB3;      /* linear, the old model */
+  --on-copper:#18202E;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --w:1180px;
+  color-scheme:dark;
+}
+html,body{background:var(--ink)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.04}
+h3{font-size:1.6rem;line-height:1.15}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+.lede{font-size:1.12rem;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 .95rem/1 var(--f-body);padding:15px 22px;border-radius:2px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn-primary{background:var(--copper);color:var(--on-copper)}
+.btn-primary:hover{background:#D6B676;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--copper);color:var(--copper)}
+.arrow{font-family:var(--f-mono)}
+section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line);position:relative}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,56px);max-width:780px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.brand b{font-family:var(--f-display);font-size:1.6rem;font-weight:400;color:var(--paper)}
+.brand b i{color:var(--copper);font-style:normal}
+.brand span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.brand b{white-space:nowrap}
+@media (max-width:520px){.brand span{display:none}}
+.nav-links{display:flex;gap:26px;font-size:.88rem}
+.nav-links a{text-decoration:none;color:var(--mute)}
+.nav-links a:hover{color:var(--paper)}
+.nav .btn{padding:11px 16px;font-size:.85rem}
+@media (max-width:900px){.nav-links{display:none}}
+
+/* ---------- journey rail ---------- */
+.rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);opacity:.55;transition:opacity .3s,color .3s}
+.rail a::before{content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:50%;flex:none;transition:background .3s}
+.rail a.on{opacity:1;color:var(--copper)}
+.rail a.on::before{background:var(--copper)}
+.rail a span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s}
+.rail:hover a span,.rail a.on span{max-width:120px}
+@media (max-width:1320px){.rail{display:none}}
+
+/* ---------- hero ---------- */
+.hero{border-top:0;padding-block:clamp(48px,7vw,96px) clamp(56px,7vw,96px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center;position:relative}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.9rem,7.2vw,5.8rem);line-height:.92;margin-top:18px}
+.hero h1 em{color:var(--copper);font-style:italic}
+.tagline{font-family:var(--f-display);font-style:italic;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.25;margin-top:22px;color:var(--paper)}
+.hero .lede{margin-top:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:38px;border-top:1px solid var(--line)}
+.facts div{padding:16px 22px 0 0;margin-right:22px;display:grid;gap:2px}
+.facts b{font-family:var(--f-display);font-weight:400;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* gap instrument */
+.instrument{background:var(--ink-2);border:1px solid var(--line);padding:22px;display:grid;gap:16px;min-width:0}
+.inst-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.inst-top h3{font-size:1.35rem}
+.legend{display:flex;gap:16px;font-family:var(--f-mono);font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px}
+.chart{width:100%;height:auto;display:block}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.readout div{padding:12px 10px 12px 0;display:grid;gap:2px}
+.readout div+div{padding-left:14px;border-left:1px solid var(--line)}
+.readout span{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.readout b{font-family:var(--f-display);font-weight:400;font-size:1.8rem;line-height:1;font-variant-numeric:tabular-nums}
+.readout .c{color:var(--copper)}.readout .s{color:var(--steel)}
+.controls{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.controls label{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:grid;gap:8px}
+input[type=range]{width:100%;accent-color:var(--copper)}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{background:none;border:0;color:var(--mute);font:500 .78rem var(--f-mono);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--copper);color:var(--on-copper)}
+.note{font-size:.82rem;color:var(--mute)}
+.note b{color:var(--paper);font-weight:500}
+
+/* ---------- tension ---------- */
+.tension{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.tension article{padding:28px 28px 0 0;display:grid;gap:12px;align-content:start}
+.tension article+article{padding-left:28px;border-left:1px solid var(--line)}
+.tension .k{font-family:var(--f-mono);font-size:.72rem;color:var(--copper);letter-spacing:.12em}
+.tension h3{font-size:1.75rem}
+.tension p{color:var(--mute)}
+@media (max-width:860px){.tension{grid-template-columns:1fr}.tension article+article{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:24px}}
+.pull{margin-top:56px;font-family:var(--f-display);font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.15;max-width:22ch}
+.pull em{color:var(--copper)}
+
+/* ---------- trailer ---------- */
+.trailer{position:relative;aspect-ratio:16/9;max-width:100%;background:radial-gradient(ellipse at 50% 60%,#16233F,var(--ink) 70%);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.trailer::before{content:"X";position:absolute;font-family:var(--f-display);font-size:150%;font-size:min(60vw,640px);line-height:.8;color:color-mix(in srgb,var(--copper) 9%,transparent);pointer-events:none}
+.frame{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8%;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.frame.on{opacity:1;transform:none}
+.frame p{font-family:var(--f-display);font-size:clamp(1.5rem,4.2vw,3.2rem);line-height:1.1;max-width:20ch}
+.frame p em{color:var(--copper)}
+.frame small{display:block;margin-top:14px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.t-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 85%,transparent))}
+.t-bar button{background:var(--copper);color:var(--on-copper);border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;font:600 .9rem var(--f-mono);flex:none}
+.t-prog{flex:1;display:flex;gap:4px}
+.t-prog i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.t-prog i b{position:absolute;inset:0;width:0;background:var(--copper)}
+.t-time{font-family:var(--f-mono);font-size:.7rem;color:var(--mute)}
+.video-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.video-grid{grid-template-columns:1fr}}
+.vlinks{display:grid;gap:12px}
+.vlink{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);text-decoration:none;transition:border-color .2s,background .2s}
+.vlink:hover{border-color:var(--copper);background:var(--ink-2)}
+.vlink .play{width:44px;height:44px;border-radius:50%;border:1px solid var(--copper);display:grid;place-items:center;color:var(--copper);font-size:.8rem}
+.vlink b{display:block;font-weight:500}
+.vlink span{font-size:.85rem;color:var(--mute)}
+
+/* ---------- diagnostic ---------- */
+.diag{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:900px){.diag{grid-template-columns:1fr}}
+.diag-card{background:var(--ink-2);border:1px solid var(--line);padding:clamp(20px,3vw,34px);min-height:420px;display:grid;align-content:start;gap:20px;min-width:0}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;border:1px solid var(--line);color:var(--mute);font:500 .82rem var(--f-body);padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--copper);color:var(--copper)}
+.qprog{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.72rem;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.qbar{height:2px;background:var(--line)}
+.qbar b{display:block;height:100%;background:var(--copper);transition:width .4s}
+.qtext{font-family:var(--f-display);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--ink);border:1px solid var(--line);color:var(--paper);font:400 1rem/1.4 var(--f-body);padding:15px 18px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--copper);background:var(--ink-3)}
+.opt span{font-family:var(--f-mono);font-size:.72rem;color:var(--copper)}
+.qnav{display:flex;justify-content:space-between;align-items:center}
+.link-btn{background:none;border:0;color:var(--mute);font:500 .85rem var(--f-body);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.result h3{font-size:2.2rem}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score b{font-family:var(--f-display);font-weight:400;font-size:4.2rem;line-height:1;color:var(--copper)}
+.meter{position:relative;height:6px;background:linear-gradient(90deg,var(--steel),var(--copper));margin:6px 0 4px}
+.meter i{position:absolute;top:-6px;width:2px;height:18px;background:var(--paper);transition:left .6s}
+.meter-l{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.focus{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+.focus li{color:var(--mute)}
+.focus li b{color:var(--paper);font-weight:500}
+.focus ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.diag-side{display:grid;gap:22px}
+.diag-side .why{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.why div{display:grid;grid-template-columns:auto 1fr;gap:14px;color:var(--mute);font-size:.95rem}
+.why div b{font-family:var(--f-mono);color:var(--copper);font-weight:400;font-size:.8rem;padding-top:3px}
+
+/* ---------- curriculum ---------- */
+.curr{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,56px)}
+@media (max-width:900px){.curr{grid-template-columns:1fr}}
+.tabs{display:grid;gap:4px;align-content:start;position:sticky;top:90px}
+@media (max-width:900px){.tabs{position:static;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;padding-bottom:6px}}
+.tab{text-align:left;background:none;border:0;border-left:2px solid var(--line);color:var(--mute);padding:14px 16px;cursor:pointer;display:grid;gap:4px;font:inherit}
+.tab small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.tab b{font-family:var(--f-display);font-weight:400;font-size:1.25rem;line-height:1.15;color:var(--paper)}
+.tab[aria-selected=true]{border-left-color:var(--copper);background:var(--ink-2)}
+.tab[aria-selected=true] small{color:var(--copper)}
+.panel{min-width:0}
+.panel h3{font-size:clamp(1.8rem,3vw,2.4rem)}
+.panel .q{margin-top:12px;color:var(--mute);max-width:60ch}
+.lessons{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.lessons li{display:grid;grid-template-columns:52px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lessons code{font-family:var(--f-mono);font-size:.74rem;color:var(--mute)}
+.tag{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);border:1px solid color-mix(in srgb,var(--copper) 45%,transparent);padding:3px 7px;white-space:nowrap}
+
+/* ---------- framework ---------- */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:0;margin-bottom:48px}
+.flow div{border:1px solid var(--line);padding:22px;display:grid;gap:8px}
+.flow div:last-child{border-color:var(--copper)}
+.flow b{font-family:var(--f-display);font-weight:400;font-size:1.7rem}
+.flow div:last-child b{color:var(--copper)}
+.flow p{color:var(--mute);font-size:.92rem}
+.flow .to{display:grid;place-items:center;padding:0 12px;font-family:var(--f-mono);color:var(--copper);border:0}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.flow .to{padding:8px;transform:rotate(90deg)}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+.pillar{background:var(--ink-2);border:1px solid var(--line);padding:26px;display:grid;gap:14px;align-content:start;cursor:pointer;text-align:left;color:var(--paper);font:inherit;transition:border-color .25s,transform .25s}
+.pillar:hover{transform:translateY(-3px)}
+.pillar[aria-expanded=true]{border-color:var(--copper)}
+.pillar .n{font-family:var(--f-mono);font-size:.7rem;color:var(--copper);letter-spacing:.14em}
+.pillar h3{font-size:2rem;line-height:1}
+.pillar h3 span{color:var(--copper)}
+.pillar p{color:var(--mute);font-size:.95rem}
+.pillar .more{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.pillar .more b{font-weight:500;font-size:.9rem}
+.pillar .cases{display:flex;flex-wrap:wrap;gap:6px}
+.pillar .cases span{font-family:var(--f-mono);font-size:.68rem;border:1px solid var(--line);padding:4px 8px;color:var(--mute)}
+.pillar .hint{font-family:var(--f-mono);font-size:.68rem;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.networks{margin-top:48px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;border-top:1px solid var(--line);padding-top:40px}
+@media (max-width:760px){.networks{grid-template-columns:minmax(0,1fr)}}
+.networks canvas{width:100%;max-width:320px;height:auto;aspect-ratio:1;display:block}
+
+/* ---------- cases ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.case{background:var(--ink);padding:24px;display:grid;gap:10px;align-content:start;min-height:190px;transition:background .2s}
+.case:hover{background:var(--ink-2)}
+.case header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.case h3{font-size:1.65rem}
+.case .sec{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.case p{color:var(--mute);font-size:.94rem}
+.case footer{font-family:var(--f-mono);font-size:.7rem;color:var(--copper);margin-top:auto}
+
+/* ---------- personas ---------- */
+.persona-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:760px){.persona{grid-template-columns:1fr}}
+.persona > div{background:var(--ink);padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+.persona .lab{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.persona .ask{font-family:var(--f-display);font-style:italic;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2}
+.persona ul{margin:0;padding-left:18px;display:grid;gap:10px;color:var(--mute)}
+.persona li b{color:var(--paper);font-weight:500}
+.persona > div:last-child{background:var(--ink-2)}
+
+/* ---------- outcomes + journey ---------- */
+.outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-bottom:64px}
+.outcomes div{display:grid;gap:10px;border-top:1px solid var(--copper);padding-top:16px}
+.outcomes b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.15}
+.outcomes p{color:var(--mute);font-size:.94rem}
+.path-wrap{overflow-x:auto;padding-bottom:8px}
+.path{display:grid;grid-template-columns:1fr 1fr 2.4fr;gap:12px;min-width:760px}
+.step{border:1px solid var(--line);padding:20px;display:grid;gap:8px;align-content:start;position:relative}
+.step.here{border-color:var(--copper);background:var(--ink-2)}
+.step .st{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.step.here .st{color:var(--copper)}
+.step h3{font-size:1.45rem}
+.step p{color:var(--mute);font-size:.88rem}
+.badge{justify-self:start;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);color:var(--mute)}
+.step.here .badge{background:var(--copper);color:var(--on-copper);border-color:var(--copper)}
+.prog-mods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.prog-mods div{border-top:1px solid var(--line);padding-top:8px;font-size:.84rem;color:var(--paper)}
+.prog-mods small{display:block;font-family:var(--f-mono);font-size:.62rem;color:var(--mute);letter-spacing:.1em}
+
+/* ---------- instructor ---------- */
+.inst{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:900px){.inst{grid-template-columns:1fr}}
+.monogram{aspect-ratio:4/5;max-width:100%;border:1px solid var(--line);background:linear-gradient(160deg,var(--ink-2),var(--ink));display:grid;place-items:center;position:relative;overflow:hidden}
+.monogram b{font-family:var(--f-display);font-weight:400;font-size:clamp(7rem,16vw,12rem);color:color-mix(in srgb,var(--copper) 70%,transparent);line-height:1}
+.monogram span{position:absolute;bottom:18px;left:20px;right:20px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.inst-body{display:grid;gap:18px}
+.inst-body h2{font-size:clamp(2.4rem,4.8vw,3.6rem)}
+.inst-body p{color:var(--mute)}
+.inst-body p strong{color:var(--paper);font-weight:500}
+.career{display:flex;flex-wrap:wrap;gap:8px}
+.career span{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--line);padding:6px 10px;color:var(--paper)}
+.endorse{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:12px}
+.endorse ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 24px}
+.endorse li{font-size:.9rem}
+.endorse li small{display:block;color:var(--mute);font-size:.8rem}
+
+/* ---------- enrol ---------- */
+.enrol{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:900px){.enrol{grid-template-columns:1fr}}
+.ticket{border:1px solid var(--copper);background:var(--ink-2);padding:clamp(24px,3vw,36px);display:grid;gap:18px}
+.ticket .eyebrow{color:var(--mute)}
+.ticket h3{font-size:2.2rem}
+.incl{list-style:none;margin:0;padding:0;display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.incl li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:.95rem}
+.incl li::before{content:"+";color:var(--copper);font-family:var(--f-mono)}
+.ticket .btn{justify-content:center}
+.ticket .small{font-size:.82rem;color:var(--mute);text-align:center}
+.teams{display:grid;gap:14px;border:1px solid var(--line);padding:24px;margin-top:20px}
+.teams p{color:var(--mute);font-size:.95rem}
+
+/* ---------- plans ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media (max-width:960px){.plans{grid-template-columns:1fr;max-width:560px}}
+.plan{border:1px solid var(--line);background:var(--ink);padding:clamp(22px,3vw,30px);display:grid;gap:18px;grid-template-rows:auto auto auto 1fr auto;position:relative;min-width:0}
+.plan.rec{border-color:var(--copper);background:var(--ink-2)}
+.plan .flag{position:absolute;top:-11px;left:24px;background:var(--copper);color:var(--on-copper);font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
+.plan h3{font-size:2rem}
+.plan .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan .price b{font-family:var(--f-display);font-weight:400;font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
+.plan .price span{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.plan .for{color:var(--mute);font-size:.92rem}
+.plan .price s{font-family:var(--f-display);font-size:1.5rem;color:var(--mute);text-decoration-thickness:1px}
+.plan .off{background:var(--copper);color:var(--on-copper);padding:3px 7px;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.plan .save{margin-top:10px;font-size:.84rem;color:var(--copper);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.facts s{font-size:1.1rem;color:var(--mute);text-decoration-thickness:1px}
+.offer-bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;padding:10px 16px;background:var(--copper);color:var(--on-copper);text-decoration:none;font-size:.88rem;font-weight:500;text-align:center}
+.offer-bar b{font-family:var(--f-mono);font-size:.78rem;font-weight:500;letter-spacing:.06em;border:1px solid color-mix(in srgb,var(--on-copper) 40%,transparent);padding:3px 8px}
+.offer-bar .go{text-decoration:underline;text-underline-offset:3px}
+.plan .incl{align-content:start}
+.plan .incl li.lead{grid-template-columns:1fr;color:var(--copper);font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.plan .incl li.lead::before{content:none}
+.plan .btn{justify-content:center}
+.enrol .teams{align-content:start}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-family:var(--f-display);font-size:1.45rem;line-height:1.2;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:22px;font-family:var(--f-mono);color:var(--copper);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--mute);max-width:66ch}
+
+/* ---------- closing ---------- */
+.closing{text-align:left;overflow:hidden}
+.closing h2{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;max-width:14ch}
+.closing h2 em{color:var(--copper)}
+.closing .cta-row{margin-top:36px}
+footer.site{border-top:1px solid var(--line);padding-block:32px;font-size:.84rem;color:var(--mute)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:20px}
+footer.site a{text-decoration:none}
+footer.site a:hover{color:var(--copper)}
+
+/* sticky mobile cta */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink-2);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .35s}
+.sticky.show{transform:none}
+.sticky div{display:grid;line-height:1.2}
+.sticky b{font-family:var(--f-display);font-weight:400;font-size:1.15rem}
+.sticky span{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.sticky .btn{padding:12px 16px;font-size:.85rem}
+@media (min-width:901px){.sticky{left:auto;right:24px;bottom:24px;border:1px solid var(--line);padding:12px 12px 12px 18px;max-width:420px}}
+</style>
+<style>
+/* REWIRE preview player — uses the module page tokens (--ink, --copper, --line …) */
+.pv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv-stage{position:relative;aspect-ratio:16/9;max-width:100%;border:1px solid var(--line);background:var(--ink-2);overflow:hidden}
+.pv-poster{position:absolute;inset:0;display:grid;align-items:end;padding:clamp(18px,3.4vw,36px);background:radial-gradient(ellipse at 78% 30%,var(--ink-3),var(--ink-2) 62%);background-size:cover;background-position:center}
+.pv-poster.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--ink) 88%,transparent))}
+.pv-code{position:absolute;right:clamp(12px,3vw,32px);top:clamp(4px,1.5vw,16px);font-family:var(--f-display);font-weight:700;font-size:clamp(5rem,15vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--copper) 40%,transparent);pointer-events:none}
+.pv-poster.has-img .pv-code{display:none}
+.pv-meta{position:relative;z-index:1;display:grid;gap:10px;max-width:36ch}
+.pv-sec{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.pv-title{font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,2.6vw,2.1rem);line-height:1.12;color:var(--paper);text-wrap:balance}
+.pv-cta{display:grid;gap:8px;justify-items:start;margin-top:6px}
+.pv-play{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 20px 12px 14px;background:var(--copper);color:var(--on-copper);border:0;font:600 .95rem/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.pv-play:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.pv-play.is-off{background:transparent;color:var(--mute);border:1px dashed var(--line);cursor:default;padding-left:20px}
+.pv-tri{width:26px;height:26px;border-radius:50%;background:var(--on-copper);position:relative;flex:none}
+.pv-tri::after{content:"";position:absolute;left:10px;top:7px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent var(--copper)}
+.pv-ext{font-family:var(--f-mono)}
+.pv-where{font-size:.8rem;color:var(--mute)}
+.pv-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.pv-fallback{position:absolute;right:10px;bottom:10px;font-size:.75rem;color:var(--mute);background:color-mix(in srgb,var(--ink) 80%,transparent);padding:4px 8px;text-decoration:none}
+.pv-side{display:grid;gap:12px;min-width:0}
+.pv-count{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pv-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pv-item{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;text-align:left;padding:14px 16px;background:transparent;border:1px solid var(--line);color:var(--paper);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.pv-item:hover{border-color:var(--copper)}
+.pv-item[aria-pressed=true]{border-color:var(--copper);background:var(--ink-2)}
+.pv-icode{font-family:var(--f-mono);font-size:.76rem;color:var(--copper);padding-top:3px}
+.pv-itext{display:grid;gap:3px;min-width:0}
+.pv-itext b{font-weight:600;font-size:.98rem;line-height:1.3}
+.pv-itext span{font-size:.86rem;color:var(--mute);line-height:1.45}
+.pv-dur{font-family:var(--f-mono);font-size:.72rem;color:var(--mute);padding-top:3px;font-variant-numeric:tabular-nums}
+.pv-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+.pv-foot p{color:var(--mute);font-size:.95rem;max-width:60ch}
+/* "Preview" tag inside the curriculum list */
+.tag-pv{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;background:var(--copper);color:var(--on-copper);border:0;padding:4px 8px;cursor:pointer;white-space:nowrap}
+.tag-pv:hover{filter:brightness(1.08)}
+.lessons li .tags{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+
+/* ---------- shared plan pieces (both module pages) ---------- */
+.plans-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.cur{display:flex;border:1px solid var(--line)}
+.cur button{background:none;border:0;color:var(--mute);font:500 .8rem var(--f-mono);padding:12px 16px;min-height:44px;cursor:pointer;letter-spacing:.06em}
+.cur button[aria-pressed=true]{background:var(--copper);color:var(--on-copper)}
+.plan .tier-q{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.plan.later{border-style:dashed}
+.plan .price b.later{font-size:1.9rem}
+.offer-bar b:empty{display:none}
+.crumb{display:inline-flex;align-items:center;min-height:44px}
+
+/* =================== Conversion rework (audit, Oct 2026) =================== */
+/* hero: outcome line, instructor byline, assurance micro-line */
+.outcome{margin-top:18px;font-size:1.12rem;line-height:1.5;color:var(--paper);max-width:52ch}
+.outcome b{color:var(--copper);font-weight:600}
+.stepup{margin-top:14px;font-size:.95rem;color:var(--mute)}
+.stepup a{color:var(--copper)}
+.byline{display:flex;align-items:center;gap:14px;margin-top:24px}
+.byline-face{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.byline-face.is-empty,.trailer-face.is-empty{display:grid;place-items:center;background:var(--ink-3);color:var(--copper);font:600 1.1rem var(--f-display)}
+.byline-text{display:grid;gap:2px;min-width:0}
+.byline-text b{font-weight:600;font-size:1rem}
+.byline-text span{font-size:.88rem;color:var(--mute);line-height:1.4}
+.assure-line{margin-top:14px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hero .cta-row{margin-top:26px}
+.hero .facts{margin-top:30px}
+/* hero trailer card (when a trailer is configured) */
+.trailer-card{position:relative;aspect-ratio:16/9;max-width:100%;border:1px solid var(--line);background:radial-gradient(ellipse at 70% 40%,var(--ink-3),var(--ink-2) 65%);display:grid;place-items:center;overflow:hidden}
+.trailer-play{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:12px 22px 12px 14px;background:var(--copper);color:var(--on-copper);border:0;font:600 1rem var(--f-body);cursor:pointer}
+.trailer-face{position:absolute;right:20px;bottom:20px;width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--copper)}
+
+/* proof band */
+.proof-band{padding-block:clamp(28px,4vw,44px);background:var(--ink-2)}
+.proof-band .wrap{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:center;justify-content:space-between}
+.proof-open{display:grid;gap:8px;flex:1 1 300px;min-width:0}
+.proof-line{font-family:var(--f-display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.25;max-width:30ch}
+.proof-book{flex:2 1 520px;min-width:0;display:grid;gap:12px}
+.proof-label{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.proof-names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px}
+.proof-names li{display:grid;gap:2px;font-size:.84rem;color:var(--mute);line-height:1.35}
+.proof-names b{color:var(--paper);font-weight:600;font-size:.95rem}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:100%}
+.quote{margin:0;border-top:1px solid var(--copper);padding-top:14px;display:grid;gap:12px}
+.quote blockquote{margin:0;font-family:var(--f-display);font-size:1.2rem;line-height:1.35}
+.quote figcaption{display:grid;gap:2px;font-size:.86rem;color:var(--mute)}
+.quote figcaption b{color:var(--paper);font-weight:600}
+
+/* section merged into the one above */
+.sec-head.sub{margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--line);padding-top:clamp(40px,5vw,64px)}
+
+/* instructor portrait */
+.portrait{aspect-ratio:4/5;max-width:100%;border:1px solid var(--line);background:linear-gradient(160deg,var(--ink-2),var(--ink));overflow:hidden;display:grid}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait-empty{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:24px}
+.portrait-empty b{font-family:var(--f-display);font-size:clamp(5rem,12vw,8rem);line-height:1;color:color-mix(in srgb,var(--copper) 70%,transparent)}
+.portrait-empty em{font-style:normal;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* plans: honest founding display + assurance row */
+.plan .price .founding-tag{color:var(--copper)}
+.plan .rises{margin-top:8px;font-size:.84rem;color:var(--mute);line-height:1.45}
+#plansFoot{margin-top:28px;display:grid;gap:18px}
+.assure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+@media (max-width:860px){.assure{grid-template-columns:minmax(0,1fr)}}
+.assure-item{padding:18px 20px;display:grid;gap:4px;align-content:start}
+.assure-item+.assure-item{border-left:1px solid var(--line)}
+@media (max-width:860px){.assure-item+.assure-item{border-left:0;border-top:1px solid var(--line)}}
+.assure-item b{font-weight:600}
+.assure-item span{font-size:.88rem;color:var(--mute);line-height:1.45}
+.assure-item a{color:var(--copper)}
+.student-line{font-size:.95rem;color:var(--mute)}
+.student-line a{color:var(--copper);font-weight:600}
+.bundle{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:16px 20px;border:1px dashed var(--copper);text-decoration:none}
+.bundle span{color:var(--copper);font-size:.9rem}
+.next-step{display:grid;gap:12px;border:1px solid var(--line);padding:24px;align-content:start}
+.next-step p{color:var(--mute);font-size:.95rem}
+
+/* email capture */
+.lead{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.lead-label{font-weight:600;font-size:.98rem}
+.lead-row{display:flex;flex-wrap:wrap;gap:8px}
+.lead-row input{flex:1 1 220px;min-width:0;min-height:48px;padding:10px 14px;background:var(--ink);border:1px solid var(--line);color:var(--paper);font:400 1rem var(--f-body)}
+.lead-row input:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+.lead-row .btn{min-height:48px}
+.lead-note{font-size:.8rem;color:var(--mute)}
+.lead-done{color:var(--paper)}
+.lead-done b{color:var(--copper)}
+.pv-lead{margin-top:20px;max-width:640px}
+
+/* sticky bar: second action + room so it never covers content */
+.sticky-actions{display:flex;gap:8px;flex:none}
+.sticky .btn-ghost{padding:12px 14px;font-size:.85rem}
+@media (max-width:900px){body{padding-bottom:84px}}
+@media (max-width:420px){.sticky .btn-ghost{display:none}}
+
+/* ===================== REWIRE X signature visuals ===================== */
+/* Hero junction: old wiring (steel, dashed, straight) vs new wiring (gold, rerouted through X) */
+[data-wires]{position:relative;overflow:hidden}
+[data-wires] > .wrap{position:relative;z-index:1}
+.xw-hero{position:absolute;right:-8%;top:50%;width:min(62vw,820px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;z-index:0;opacity:.55}
+.xw-hero path{fill:none;vector-effect:non-scaling-stroke}
+.xw-old{stroke:var(--steel,#6F8FB3);stroke-width:1;stroke-dasharray:3 7;opacity:.45}
+.xw-new{stroke:var(--copper,#C9A45C);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:0;opacity:.75}
+.xw-ring{fill:none;stroke:var(--copper,#C9A45C);stroke-width:1;opacity:.6}
+.xw-node{fill:var(--copper,#C9A45C)}
+@media (prefers-reduced-motion:no-preference){
+  [data-wires]:not(.wired) .xw-new{stroke-dashoffset:1}
+  .xw-new{transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1) var(--d,0s)}
+  [data-wires]:not(.wired) .xw-ring,[data-wires]:not(.wired) .xw-node{opacity:0;transform:scale(.6)}
+  .xw-ring,.xw-node{transform-origin:400px 400px;transition:opacity .6s 1.2s,transform .6s 1.2s}
+}
+@media (max-width:960px){.xw-hero{right:-40%;width:120vw;opacity:.28}}
+.xw-mark{width:28px;height:28px;color:var(--copper,#C9A45C);display:inline-block;vertical-align:middle}
+
+/* Rewires panel */
+.rw{border:1px solid var(--line);background:color-mix(in srgb,var(--ink-2,#222B3B) 70%,transparent)}
+.rw-head,.rw-row{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:0 8px;padding:22px clamp(18px,3vw,36px)}
+.rw-head{border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding-block:16px}
+.rw-head span:first-child{color:var(--steel)}
+.rw-head span:last-child{color:var(--copper)}
+.rw-x{justify-self:center}
+.rw-row{border-bottom:1px solid var(--line);row-gap:10px}
+.rw-row:last-child{border-bottom:0}
+.rw-from,.rw-to{margin:0;font-family:var(--f-display);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.3}
+.rw-from{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--steel) 55%,transparent);text-decoration-thickness:1px}
+.rw-n{font-family:var(--f-mono);font-size:.72rem;color:var(--steel);margin-right:12px;letter-spacing:.1em;text-decoration:none;display:inline-block}
+.rw-to{color:var(--paper)}
+.rw-why{grid-column:1 / -1;margin:0;font-size:.95rem;color:var(--mute);max-width:72ch;padding-left:calc(.72rem + 26px)}
+.rw-wire{width:100%;height:40px;overflow:visible}
+.rw-wire path{fill:none;vector-effect:non-scaling-stroke}
+.rw-old{stroke:var(--steel);stroke-width:1;stroke-dasharray:3 5}
+.rw-cut{stroke:var(--mute);stroke-width:1.2}
+.rw-new{stroke:var(--copper);stroke-width:1.6}
+.rw-dot{fill:var(--copper)}
+@media (prefers-reduced-motion:no-preference){
+  .rw-row .rw-new{stroke-dasharray:70;stroke-dashoffset:70;transition:stroke-dashoffset .6s calc(var(--i)*.12s)}
+  .rw-row.on .rw-new{stroke-dashoffset:0}
+}
+@media (max-width:720px){
+  .rw-head{grid-template-columns:1fr auto 1fr}
+  .rw-row{grid-template-columns:1fr;row-gap:6px}
+  .rw-wire{display:none}
+  .rw-to{border-left:2px solid var(--copper);padding-left:14px;margin-top:6px}
+  .rw-why{padding-left:0}
+}
+.rw-foot{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 28px}
+.rw-foot .pull{margin:0}
+.eyebrow [data-xmark] .xw-mark{width:18px;height:18px;margin:-3px 4px 0 0}
+
+/* =====================================================================
+   CONVERSION LAYOUT (October): banded sections, cover art, compact hero
+   ===================================================================== */
+/* Light band: flips the page tokens so every component works on paper */
+.light{--ink:#F7F4EE;--ink-2:#FFFFFF;--ink-3:#EFEAE0;--line:#E2DBCD;--paper:#18202E;--mute:#4F5868;--copper:#8A6629;--steel:#4F6F94;--on-copper:#18202E;background:var(--ink);color:var(--paper)}
+.light.alt{--ink:#EFEAE0;--ink-2:#F9F7F2}
+.light .btn-primary,.light .pv-play{background:#C9A45C;color:#18202E}
+.light .btn-primary:hover{background:#D4B271}
+.light .btn-ghost{color:var(--paper);border-color:#C9C1B1}
+.light .btn-ghost:hover{border-color:#8A6629;color:#8A6629}
+section.light + section.light{border-top-color:var(--line)}
+
+/* ---------- Cover art ---------- */
+.cover{position:absolute;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 62%,#24324B 0%,#18202E 55%,#10161F 100%);display:grid;place-items:center}
+.cv-glow{position:absolute;left:50%;top:62%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,164,92,.38),rgba(201,164,92,.08) 40%,transparent 68%);filter:blur(6px)}
+.cv-horizon{position:absolute;left:0;right:0;top:62%;height:1px;background:linear-gradient(90deg,transparent,rgba(232,206,150,.85),transparent);box-shadow:0 0 18px 2px rgba(201,164,92,.45)}
+.cv-x{position:absolute;left:50%;top:62%;width:120%;transform:translate(-50%,-50%)}
+.cv-x path{fill:none;vector-effect:non-scaling-stroke}
+.cv-x .o{stroke:#6F8FB3;stroke-width:1;stroke-dasharray:3 7;opacity:.45}
+.cv-x .n{stroke:#E2C58A;stroke-width:1.8;filter:drop-shadow(0 0 6px rgba(201,164,92,.8))}
+.cv-x .n2{stroke:#C9A45C;stroke-width:1;opacity:.7}
+.cv-x .r{fill:none;stroke:#E2C58A;stroke-width:1;opacity:.7}
+.cv-x .c{fill:#F3DFB0;filter:drop-shadow(0 0 10px rgba(243,223,176,.9))}
+.cv-text{position:absolute;top:17%;left:0;right:0;display:grid;justify-items:center;gap:10px;text-align:center}
+.cv-brand{font-family:var(--f-display);font-weight:500;letter-spacing:.42em;font-size:clamp(1.05rem,2.1vw,1.6rem);color:#F7F4EE;padding-left:.42em}
+.cv-brand i{font-style:normal;color:#E2C58A;text-shadow:0 0 14px rgba(201,164,92,.7)}
+.cv-label{font-family:var(--f-mono);letter-spacing:.5em;font-size:clamp(.66rem,1vw,.8rem);color:#D8DCE3;padding-left:.5em}
+.cv-sub{font-family:var(--f-mono);letter-spacing:.18em;text-transform:uppercase;font-size:.62rem;color:#C9A45C}
+@media (prefers-reduced-motion:no-preference){
+  .cv-glow{animation:cvpulse 6s ease-in-out infinite}
+  @keyframes cvpulse{50%{opacity:.75}}
+}
+
+/* ---------- Compact hero ---------- */
+.hero.hx{padding-block:clamp(28px,4vw,56px) clamp(32px,4vw,56px)}
+.hero.hx .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,56px)}
+.hero.hx h1{font-size:clamp(2.3rem,4.1vw,3.6rem);line-height:1.02;margin-top:12px}
+.hero.hx .tagline{margin-top:12px;font-size:clamp(1.2rem,2vw,1.6rem)}
+.hero.hx .outcome{margin-top:12px;font-size:1.06rem;max-width:56ch}
+.hx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.hx-chips li{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+.hx-chips li b{color:var(--paper);font-weight:500}
+.hero.hx .cta-row{margin-top:22px}
+.hx-price{display:block;font:500 .72rem/1 var(--f-mono);letter-spacing:.06em;opacity:.8;margin-top:5px}
+.hero.hx .btn-primary{flex-direction:column;align-items:flex-start;gap:0;padding:12px 22px}
+.hero.hx .btn-primary .l1{display:inline-flex;gap:.5em;align-items:center}
+.hero.hx .assure-line{margin-top:12px}
+.hero.hx .byline{margin-top:18px}
+.hero-cover{position:relative;aspect-ratio:4/3.1;border:1px solid #343E50;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.hero-cover .pv-frame{position:absolute;inset:0}
+.cv-playwrap{position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;justify-content:center;background:linear-gradient(180deg,transparent,rgba(16,22,31,.85))}
+.cv-play{display:inline-flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;background:rgba(24,32,46,.72);backdrop-filter:blur(6px);border:1px solid rgba(201,164,92,.55);color:#F7F4EE;text-decoration:none;font:inherit;text-align:left;cursor:pointer;max-width:100%;transition:border-color .2s,transform .2s}
+.cv-play:hover{border-color:#E2C58A;transform:translateY(-1px)}
+.cv-play b{display:block;font-weight:600;font-size:.98rem}
+.cv-play small{display:block;font-size:.8rem;color:#B9C0CC;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34ch}
+.cv-tri{width:44px;height:44px;border-radius:50%;background:#C9A45C;position:relative;flex:none;box-shadow:0 0 0 6px rgba(201,164,92,.18)}
+.cv-tri::after{content:"";position:absolute;left:17px;top:13px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #18202E}
+@media (max-width:960px){
+  .hero.hx .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero.hx #heroMedia{order:-1}
+  .hero-cover{aspect-ratio:16/9}
+  .cv-text{top:12%}
+}
+@media (max-width:520px){ .cv-play small{max-width:22ch} .hx-chips li:nth-child(n+4){display:none} }
+
+/* ---------- Preview cards ---------- */
+.pvc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.pvc{display:flex;flex-direction:column;text-align:left;text-decoration:none;color:var(--paper);background:var(--ink-2);border:1px solid var(--line);font:inherit;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pvc:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(24,32,46,.55);border-color:#C9A45C}
+.pvc.is-off{cursor:default;opacity:.85}.pvc.is-off:hover{transform:none;box-shadow:none}
+.pvc-thumb{position:relative;aspect-ratio:16/9;background:radial-gradient(120% 100% at 50% 70%,#2A3954,#18202E 60%,#10161F);background-size:cover;background-position:center;overflow:hidden;display:block}
+.art-lines{position:absolute;inset:0;width:100%;height:100%}
+.art-lines path{fill:none;vector-effect:non-scaling-stroke}
+.art-lines .o{stroke:#6F8FB3;stroke-dasharray:3 6;opacity:.5}
+.art-lines .n{stroke:#E2C58A;stroke-width:1.4;filter:drop-shadow(0 0 4px rgba(201,164,92,.8))}
+.art-lines circle{fill:#F3DFB0}
+.pvc-code{position:absolute;right:12px;top:8px;font-family:var(--f-display);font-weight:700;font-size:2.6rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(226,197,138,.55)}
+.pvc-thumb.has-img .pvc-code,.pvc-thumb.has-img .art-lines{display:none}
+.pvc-play{position:absolute;left:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:#C9A45C;box-shadow:0 0 0 5px rgba(201,164,92,.2)}
+.pvc-play::after{content:"";position:absolute;left:16px;top:12px;border-style:solid;border-width:9px 0 9px 13px;border-color:transparent transparent transparent #18202E}
+.pvc.is-off .pvc-play{background:#4F5868;box-shadow:none}
+.pvc-dur{position:absolute;right:10px;bottom:10px;font:500 .7rem/1 var(--f-mono);background:rgba(16,22,31,.8);color:#F7F4EE;padding:5px 7px}
+.pvc-body{display:grid;gap:6px;padding:16px 18px 18px;flex:1;align-content:start}
+.pvc-sec{font:500 .66rem/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.pvc-title{font-family:var(--f-display);font-weight:600;font-size:1.08rem;line-height:1.25}
+.pvc-why{font-size:.88rem;color:var(--mute);line-height:1.45}
+.pvc-go{margin-top:6px;font-weight:600;font-size:.88rem;color:var(--copper)}
+.pv-modal{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+.pv-modal::backdrop{background:rgba(10,14,20,.82)}
+.pv-mbox{position:relative;aspect-ratio:16/9;background:#000}
+.pv-x{position:absolute;right:0;top:-44px;background:transparent;border:0;color:#F7F4EE;font-size:1.4rem;cursor:pointer;padding:6px 10px}
+
+/* ---------- Highlights strip & gains ---------- */
+.hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);background:var(--ink-2)}
+.hl > div{padding:18px 20px;display:grid;gap:4px;border-left:1px solid var(--line)}
+.hl > div:first-child{border-left:0}
+.hl span{font:500 .66rem/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hl b{font-family:var(--f-display);font-weight:600;font-size:1.25rem;line-height:1.2}
+@media (max-width:820px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.hl > div{border-left:0;border-top:1px solid var(--line)}.hl > div:nth-child(-n+2){border-top:0}.hl > div:nth-child(even){border-left:1px solid var(--line)}}
+.gain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.gain li{background:var(--ink-2);border:1px solid var(--line);padding:22px 20px;display:grid;gap:10px;align-content:start;border-top:2px solid #C9A45C}
+.gain li span{font:500 .72rem/1 var(--f-mono);color:var(--copper);letter-spacing:.1em}
+.gain li b{font-family:var(--f-display);font-weight:600;font-size:1.08rem;line-height:1.25}
+.gain li p{margin:0;font-size:.9rem;color:var(--mute);line-height:1.45}
+@media (max-width:1000px){.gain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gain{grid-template-columns:minmax(0,1fr)}}
+.names{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.names span{font:500 .66rem/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.names b{font-family:var(--f-display);font-weight:600;font-size:1.1rem;color:var(--paper);opacity:.75}
+.sec-tight{padding-block:clamp(40px,6vw,72px)}
+.sec-head.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.sec-head.row > div{display:grid;gap:10px}
+
+/* ---------- Final CTA banner ---------- */
+.banner-cta{position:relative;overflow:hidden;padding-block:clamp(64px,8vw,104px);background:#10161F}
+.banner-cta .cover{opacity:.5}
+.banner-cta .cv-x .c,.banner-cta .cv-x .r{display:none}
+.banner-cta .cv-glow{opacity:.5}
+.banner-cta .cv-text{display:none}
+.banner-cta .wrap{position:relative;z-index:1;display:grid;gap:18px;justify-items:center;text-align:center}
+.banner-cta h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;max-width:20ch;color:#F7F4EE}
+.banner-cta h2 em{color:#E2C58A}
+.banner-cta p{color:#D8DCE3;max-width:56ch;margin:0}
+.banner-cta .cta-row{justify-content:center}
+.link-more{font-weight:600;color:var(--copper);text-decoration:none;white-space:nowrap}
+.link-more:hover{text-decoration:underline;text-underline-offset:4px}
+.proof-band.light{padding-block:28px}
+@media (max-width:640px){
+  .offer-bar{padding:8px 12px;font-size:.82rem;flex-wrap:nowrap}
+  .offer-bar .ob-more{display:none}
+  .hero.hx .hero-grid > div:first-child{display:flex;flex-direction:column}
+  .hero.hx .hx-chips{order:2}
+  .hero.hx .byline{order:3}
+  .hero.hx .cv-sub{display:none}
+  .hero.hx .hero-cover{aspect-ratio:16/8.4}
+}
+.light .case-grid{background:transparent;border:0;gap:14px}
+.light .case{background:var(--ink-2);border:1px solid var(--line)}
+
+</style>
+</head>
+<body>
+<a class="offer-bar" id="offerBar" href="#enrol" hidden><span id="offerText">Launch offer</span><b id="offerCount"></b><span class="go">See plans →</span></a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" data-href="hub" href="./" aria-label="Back to the REWIRE Learning Hub"><b>REWIRE <i>X</i></b><span>← Learning Hub</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#preview">Free lessons</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#framework">X-Framework</a>
+      <a href="#instructor">Instructor</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary enrol-link" href="#enrol">Enrol <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Your journey through this page">
+  <a href="#top" data-for="top"><span>Notice</span></a>
+  <a href="#diagnostic" data-for="diagnostic"><span>Understand</span></a>
+  <a href="#curriculum" data-for="curriculum"><span>Reframe</span></a>
+  <a href="#framework" data-for="framework"><span>Design</span></a>
+  <a href="#cases" data-for="cases"><span>Apply</span></a>
+  <a href="#enrol" data-for="enrol"><span>Act</span></a>
+</nav>
+
+<main>
+<!-- ============ HERO ============
+     Conversion rule: the decision (what it is, who it is from, price, refund, play) fits in the first screen. -->
+<section class="hero hx" id="top" data-stage="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">REWIRE X · Module 1 of 6 · Rewire 01: Growth</p>
+      <h1>The Exponential <em>Shift</em></h1>
+      <p class="tagline">Rewire how you see growth.</p>
+      <p class="outcome">Your growth model was wired for an age when advantage came from access. See why it now comes from design, and <b>where your organisation is still wired for linear growth</b>.</p>
+      <ul class="hx-chips" aria-label="Module at a glance"><li><b>46</b> lessons</li><li><b>140</b> min video</li><li><b>16</b> companies</li><li>Self-paced</li></ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#enrol"><span class="l1"><span data-hero-cta>Start learning</span> <span class="arrow">→</span></span><span class="hx-price">from <span id="heroPrice">₹5,000</span> · <span id="heroPriceLab">certificate included</span></span></a>
+        <a class="btn btn-ghost" href="#preview">▶ Free lessons</a>
+      </div>
+      <p class="assure-line" data-assure>7-day full refund · Certificate included</p>
+      <div class="byline" data-byline></div>
+    </div>
+    <div id="heroMedia"><div class="hero-cover" data-cover="MODULE 1" data-cover-sub="Rewire 01 · Growth"><div class="cv-playwrap" data-cover-play></div></div></div>
+  </div>
+</section>
+
+<!-- ============ PREVIEW (free lessons from Graphy) ============
+     Rendered from REWIRE.modules.m1.previews in assets/rewire-config.js.
+     Each lesson listed there must also be switched to FREE PREVIEW inside Graphy. -->
+<section id="preview" class="light sec-tight" data-stage="top">
+  <div class="wrap">
+    <div class="sec-head row">
+      <div><p class="eyebrow">Free preview · Watch before you decide</p>
+      <h2>Experience the learning journey.</h2>
+      <p class="lede">Three complete lessons from the module and a short introduction from Anuj Pandey, free to watch. The same videos enrolled learners see.</p></div>
+      <a class="link-more" href="#curriculum">See all 46 lessons <span class="arrow">↓</span></a>
+    </div>
+    <div id="previewMount" data-module="m1"></div>
+    <div class="hl" style="margin-top:28px" aria-label="Course highlights"><div><span>Duration</span><b>140 minutes</b></div><div><span>Lessons</span><b>46 videos</b></div><div><span>Format</span><b>Self-paced</b></div><div><span>Cases</span><b>16 companies</b></div><div><span>Certificate</span><b>On completion</b></div></div>
+    <div class="pv-lead" id="pvLead"></div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============
+     Learner reviews from REWIRE.testimonials; until they exist, an honest
+     "founding cohort" line plus the book's endorsers. -->
+<section class="proof-band light" aria-label="Proof">
+  <div class="wrap" id="proofMount"></div>
+</section>
+
+<!-- ============ GAIN ============ -->
+<section id="gain" class="light alt sec-tight" data-stage="top">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">What you will gain</p><h2>Five capabilities you leave Module 1 with.</h2></div>
+    <ul class="gain"><li><span>01</span><b>See the shift clearly</b><p>Read what has changed in pace, scale and efficiency, and why it is no longer gradual.</p></li><li><span>02</span><b>Find where you are linear</b><p>Tell linear growth from compounding growth inside your own organisation.</p></li><li><span>03</span><b>Understand hyperconvergence</b><p>See how autonomous platforms and networks within networks create compounding models.</p></li><li><span>04</span><b>Apply the X-Framework</b><p>Test strategy against X-treme Reach, X-tracting Emotional Influence and X-tending Value.</p></li><li><span>05</span><b>Picture the exponential enterprise</b><p>Know what an exponential enterprise looks like in its operations and in its numbers.</p></li></ul>
+    <div class="names"><span>Cases include</span><b>NVIDIA</b><b>Microsoft</b><b>Shein</b><b>Zara</b><b>Nubank</b><b>Samsung</b><b>Tesla</b><b>Ocado</b><b>Amul</b><b>AirAsia</b><b>Amazon</b><b>Google</b><b>John Deere</b></div>
+  </div>
+</section>
+
+<!-- ============ TENSION ============ -->
+<section id="why" data-stage="top">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The rewiring · Why now</p>
+      <h2>Four assumptions your growth model was wired on. Each one has been cut.</h2>
+      <p class="lede">Most leaders can feel the shift. Few can name the wiring underneath it. These are the four rewires this module takes you through.</p>
+    </div>
+    <div id="rewires"></div>
+    <p class="pull" style="margin-top:40px">Growth in the AI era is a <em>design</em> problem, not a technology problem.</p>
+    <div id="visualHome" style="max-width:720px;margin-top:40px"><div class="instrument" aria-labelledby="gap-title">
+      <div class="inst-top">
+        <h3 id="gap-title">Same growth rate. Different architecture.</h3>
+        <div class="legend"><span><i style="background:var(--steel)"></i>Linear</span><span><i style="background:var(--copper)"></i>Compounding</span></div>
+      </div>
+      <svg class="chart" id="gapChart" viewBox="0 0 520 300" role="img" aria-label="Linear versus compounding growth over time"></svg>
+      <div class="readout" aria-live="polite">
+        <div><span>Year</span><b id="ro-year">10</b></div>
+        <div><span>Linear</span><b class="s" id="ro-lin">2.0×</b></div>
+        <div><span>Compounding</span><b class="c" id="ro-cmp">2.6×</b></div>
+      </div>
+      <div class="controls">
+        <label for="years">Move through time
+          <input type="range" id="years" min="1" max="20" value="10">
+        </label>
+        <div class="seg" role="group" aria-label="Annual growth rate">
+          <button type="button" data-rate="0.05" aria-pressed="false">5%</button>
+          <button type="button" data-rate="0.1" aria-pressed="true">10%</button>
+          <button type="button" data-rate="0.2" aria-pressed="false">20%</button>
+        </div>
+      </div>
+      <p class="note">Both lines grow at the same annual rate. One adds to its starting base; the other builds on everything it has already learned. <b id="ro-gap">The gap at year 10: 30%.</b> Illustrative arithmetic, not a forecast.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ CURRICULUM ============ -->
+<section class="light" id="curriculum" data-stage="curriculum">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The rewiring sequence · Curriculum</p>
+      <h2>Five sections. Each rewires one assumption a leader cannot afford to keep.</h2>
+    </div>
+    <div class="curr">
+      <div class="tabs" role="tablist" aria-label="Module sections" id="tabs"></div>
+      <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRAMEWORK ============ -->
+<section id="framework" data-stage="framework">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span data-xmark></span> The new wiring · The X-Framework</p>
+      <h2>The X is where the new wiring connects.</h2>
+      <p class="lede">The module introduces the X-Framework, the backbone of all six rewires. It starts with how capabilities come together and ends with what that combination makes possible.</p>
+    </div>
+    <div class="flow">
+      <div><span class="eyebrow" style="color:var(--mute)">Stage 1</span><b>Convergence</b><p>Technology, data, networks and human experience come together.</p></div>
+      <span class="to" aria-hidden="true">→</span>
+      <div><span class="eyebrow" style="color:var(--mute)">Stage 2</span><b>Divergence</b><p>That combination lets you create experiences, products and models others cannot match.</p></div>
+      <span class="to" aria-hidden="true">→</span>
+      <div><span class="eyebrow">Outcome</span><b>X-Factor</b><p>Growth that linear business models cannot easily replicate.</p></div>
+    </div>
+    <div class="pillars" id="pillars"></div>
+    <div class="networks">
+      <canvas id="net" width="640" height="640" aria-label="Animated diagram of networks within networks"></canvas>
+      <div style="display:grid;gap:14px;max-width:56ch">
+        <p class="eyebrow">Hyperconvergence</p>
+        <h3 style="font-size:clamp(1.8rem,3vw,2.4rem)">Networks within networks.</h3>
+        <p style="color:var(--mute)">Exponential organisations operate through connected networks: customers, products, partners, data and intelligence, each strengthening the others. Section III shows how converging autonomous platforms change the economics of scale, and why the multiplier works in three stages.</p>
+      </div>
+    </div>
+    <div class="sec-head sub" id="cases">
+      <p class="eyebrow">The case library</p>
+      <h2>Fifteen cases, sixteen companies, one question: what design made the growth possible?</h2>
+      <p class="lede">These cases are not success stories. Each one is chosen to reveal a design decision you can test against your own organisation, across B2B, B2C and platform businesses.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter cases" id="filters">
+      <button type="button" class="chip" data-f="All" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="B2B" aria-pressed="false">B2B &amp; industrial</button>
+      <button type="button" class="chip" data-f="B2C" aria-pressed="false">B2C &amp; consumer</button>
+      <button type="button" class="chip" data-f="Platform" aria-pressed="false">Platforms</button>
+    </div>
+    <div class="case-grid" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- ============ DIAGNOSTIC ============ -->
+<section class="light alt" id="diagnostic" data-stage="diagnostic">
+  <div class="wrap diag">
+    <div class="diag-side">
+      <p class="eyebrow">Find your old wiring</p>
+      <h2>Where is your organisation still wired for linear growth?</h2>
+      <p class="lede">Six questions. About two minutes. You get a read on how your organisation is designed today and the parts of the module that will matter most to you.</p>
+      <div class="why">
+        <div><b>01</b><span>Nothing is stored or sent unless you choose to email yourself the result.</span></div>
+        <div><b>02</b><span>There are no right answers. Most organisations sit between linear and compounding.</span></div>
+        <div><b>03</b><span>For a full organisational assessment, use the <a data-href="hub" data-hash="organisations" href="./#organisations">EbD Maturity Assessment</a>.</span></div>
+      </div>
+    </div>
+    <div class="diag-card" id="diagCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ INSTRUCTOR ============ -->
+<section id="instructor" data-stage="cases">
+  <div class="wrap inst">
+    <div class="portrait" data-portrait></div>
+    <div class="inst-body">
+      <p class="eyebrow">Your instructor</p>
+      <h2>Anuj Pandey</h2>
+      <p><strong>Founder and Managing Partner, XBD Consulting. Author of <em>Exponential by Design</em>.</strong></p>
+      <p>Anuj has spent more than 20 years leading enterprise transformation across telecom, technology and aviation. He advises leadership teams on AI-led growth and operating model redesign, and speaks to boards and executive forums on how organisations can design growth for an AI-first world.</p>
+      <p>REWIRE X turns the ideas in his book into a structured learning journey. The book explains why the world has changed. This programme shows how to design for it.</p>
+      <div class="career" aria-label="Prior experience">
+        <span>Tech Mahindra</span><span>Bharti Airtel</span><span>British Telecom</span><span>HCL Technologies</span><span>CAPA India</span>
+      </div>
+      <div class="endorse">
+        <p class="eyebrow" style="color:var(--mute)">Exponential by Design is endorsed by leaders including</p>
+        <ul data-endorsers></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENROL ============ -->
+<section class="light" id="enrol" data-stage="enrol">
+  <div class="wrap">
+    <div class="plans-head">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Act · Choose your plan</p>
+        <h2>Choose how deep you rewire.</h2>
+        <p class="lede">See the rewiring, work it through against your own organisation, or wire it into your organisation with a live cohort. Every plan includes all 46 lessons, 140 minutes of video and a certificate of completion.</p>
+      </div>
+      <div class="cur" role="group" aria-label="Currency" id="cur">
+        <button type="button" data-c="INR" aria-pressed="true">₹ INR</button>
+        <button type="button" data-c="USD" aria-pressed="false">$ USD</button>
+      </div>
+    </div>
+    <div class="plans" id="plans"></div>
+    <p class="note" style="margin-top:18px" id="planNote">Prices in Indian rupees for learners in India, inclusive of GST.</p>
+    <div id="plansFoot"></div>
+    <div class="enrol" style="margin-top:48px">
+      <div class="teams" style="margin-top:0">
+        <p class="eyebrow">For leadership teams</p>
+        <h3>Taking your leadership team through it together?</h3>
+        <p>XBD runs facilitated cohorts and onsite workshops that apply the X-Framework to your own organisation's context.</p>
+        <a class="btn btn-ghost" data-url="bookCall" href="https://www.xbd.co.in/book-a-call" target="_blank" rel="noopener" style="justify-self:start">Book a 30-minute discovery call <span class="arrow">↗</span></a>
+      </div>
+      <div class="next-step">
+        <p class="eyebrow">Next · Rewire 02 · The market</p>
+        <h3>Hyper-convergence</h3>
+        <p>Rewire 01 changes how you see growth. Rewire 02 changes how you see the market: the consumer, the product and the experience as one system.</p>
+        <a class="btn btn-ghost" data-href="m2" href="hyper-convergence.html" style="justify-self:start">Preview Module 2 <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="light alt" id="faq" data-stage="enrol">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Questions</p><h2>Before you decide.</h2></div>
+    <div class="faq">
+      <details><summary>What if it isn't right for me?</summary><p data-guarantee-long>Enrol and start watching. If the module isn't right for you, email us within 7 days for a full refund, no questions asked.</p></details>
+      <details><summary>Is this a course about AI tools?</summary><p>No. You will not learn prompts or software. The module rewires how you see growth when AI, data, products, experiences and ecosystems converge. It is a strategy programme for people who lead, or will lead, that change.</p></details>
+      <details><summary>What does REWIRE X mean?</summary><p>Most organisations are still wired for an age that has ended. REWIRE X is a six-part journey that rewires the leader first, then the business: how you see growth, the market, reach, influence, value and intelligence. The X is the X-Framework, where the new wiring connects.</p></details>
+      <details><summary>Do I need a technical background?</summary><p>No. The module is written for business leaders. Technical ideas such as AI agents or autonomous platforms are explained through what they mean for strategy, customers and value.</p></details>
+      <details><summary>I work in a B2B or industrial business. Is it relevant?</summary><p>Yes. Alongside consumer cases, the module examines NVIDIA, Microsoft, Ocado and John Deere, and closes with a reflection on what the X-Framework means for traditional industries.</p></details>
+      <details><summary>How is this different from reading the book?</summary><p>The book builds the mental model. The module turns it into a structured sequence of lessons, cases and reflections, and it is the first step of a six-module journey that moves from perspective to capability.</p></details>
+      <details><summary>How long does it take?</summary><p>Module 1 has 46 video lessons, about 140 minutes of video in total. Allow extra time for the reflections. It is self-paced, so you can finish it in a few focused sessions or spread it across several weeks.</p></details>
+      <details><summary>Do I get a certificate?</summary><p>Yes. Every plan includes a certificate of completion from XBD when you finish the module.</p></details>
+      <details><summary>What is the difference between the plans?</summary><p>Explore and Engage both include the full module and the certificate. Explore is the self-paced video module. Engage adds case dilemmas and reflection exercises, downloadable frameworks and canvases, and a short self-diagnostic for your organisation. Design, the live cohort tier, starts from Module 2.</p></details>
+      <details><summary>What comes after Module 1?</summary><p>Module 2 reframes how hyperconvergence changes business dynamics. Modules 3 to 6 follow as one capability programme covering X-treme Reach, X-tracting Emotional Influence, X-tending Value and Intelligence.</p></details>
+      <details><summary>Can I watch some of it before I enrol?</summary><p>Yes. The lessons in "Watch before you decide" are free, and they are the same videos enrolled learners see. They play on our course platform.</p></details>
+      <details><summary>Which currency will I pay in?</summary><p>Learners in India pay in Indian rupees, inclusive of GST. International learners pay in US dollars. Use the currency switch above the plans to see your price.</p></details>
+      <details><summary>Can my organisation take this as a group?</summary><p>Yes. XBD offers facilitated cohorts and onsite workshops that apply the material to your organisation. Book a discovery call to discuss what fits your team.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="banner-cta" data-cover="" data-stage="enrol">
+  <div class="wrap">
+    <p class="eyebrow">Rewire 01 · The Exponential Shift</p>
+    <h2>The ground has already moved. <em>Rewire for it.</em></h2>
+    <p data-assure>7-day full refund · Certificate included</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#enrol"><span data-hero-cta>Start learning</span> <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#preview" style="color:#F7F4EE;border-color:#4A5568">▶ Watch the free lessons</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© XBD Consulting LLP · Exponential by Design</span>
+    <nav aria-label="XBD links">
+      <a href="https://www.xbd.co.in/" target="_blank" rel="noopener">xbd.co.in</a>
+      <a data-href="hub" href="./">Learning Hub</a>
+      <a href="https://www.xbd.co.in/book" target="_blank" rel="noopener">The book</a>
+      <a href="https://www.xbd.co.in/contact" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div><b>Rewire 01 · The Exponential Shift</b><span id="stickyPrice">From ₹5,000 · Certificate included</span></div>
+  <div class="sticky-actions"><a class="btn btn-ghost" href="#preview" tabindex="-1">▶ Free lessons</a><a class="btn btn-primary" href="#enrol" tabindex="-1">See plans <span class="arrow">↓</span></a></div>
+</div>
+
+<script>
+/* =====================================================================
+   REWIRE — single source of truth for the Learning Hub and module pages
+   ---------------------------------------------------------------------
+   Every page (index.html, the-exponential-shift.html, hyper-convergence.html)
+   reads this file. Change a price, a link or a preview lesson HERE and it
+   updates everywhere. Nothing else on the pages should hold a price or URL.
+
+   Items in [SQUARE BRACKETS] are placeholders waiting for a real value.
+   ===================================================================== */
+window.REWIRE = {
+
+  /* ---------- Page addresses ----------
+     Relative file names work as delivered. On the live site, swap them for
+     your clean routes, e.g. "/learning-hub/", "/learning-hub/the-exponential-shift". */
+  urls: {
+    hub: "./",
+    m1:  "the-exponential-shift.html",
+    m2:  "hyper-convergence.html",
+    bookCall:      "https://www.xbd.co.in/book-a-call",
+    assessment:    "https://assessment-xbd.replit.app/",
+    book:          "https://www.xbd.co.in/book",
+    freeIntro:     "#",            // [Registration link for the free 12-minute introduction]
+    studentPricing:"#",            // [Student verification form]
+    capabilityWaitlist: "https://www.xbd.co.in/learning-hub" // [Modules 3–6 waitlist form]
+  },
+
+  /* ---------- Founding learner offer ----------
+     Shown on all three pages while on:true. The SAME price must be set up in
+     Graphy (sale price or coupon), otherwise buyers see one price here and another
+     at checkout. `ends` is optional: leave null for no end date (no countdown is
+     ever shown — the page only stops showing the offer after `ends`).
+     The pages never strike through the regular price: a course that has not yet
+     sold at ₹5,000 cannot show ₹5,000 as a "was" price. They say what the price
+     RISES to instead. Whatever `untilText` promises must be enforced in Graphy. */
+  founding: {
+    on: true,
+    pct: 25,
+    label: "Founding learner price",
+    untilText: "on 30 November or after the first 100 learners, whichever comes first", // [CONFIRM]
+    terms: "Everyone on the pre-launch waitlist receives it automatically.",
+    ends: null            // e.g. "2026-11-30T23:59:00+05:30"
+  },
+
+  /* ---------- Trust layer ---------- */
+  instructor: {
+    name: "Anuj Pandey",
+    credential: "Author of Exponential by Design · 20+ years leading enterprise transformation",
+    photo: ""             // [REQUIRED] square headshot URL, at least 400×400. Empty = initials placeholder.
+  },
+  guarantee: {            // [CONFIRM] recommended default: 7-day full refund
+    short: "7-day full refund",
+    long: "Enrol and start watching. If the module isn't right for you, email us within 7 days for a full refund, no questions asked."
+  },
+  certificateImage: "",   // [Image URL of a sample certificate] shown under the plans when set
+  student: {
+    text: "Student? Verified student pricing is available on Explore.",
+    cta: "Apply with your college email"   // links to urls.studentPricing
+  },
+  /* Learner reviews. Leave empty until real reviews exist: the pages then say
+     plainly that the founding cohort is open. Add each as:
+     { quote:"…", name:"…", role:"Head of Strategy, Company", module:"m1" }   */
+  testimonials: [],
+  /* Optional bundles shown under the plans, e.g.
+     { title:"Perspective bundle: Modules 1 and 2", note:"Save 20%", url:"https://…graphy…", modules:["m1","m2"] } */
+  bundles: [],
+
+  /* ---------- Email capture ----------
+     Diagnostic results and the preview section offer to email the visitor.
+     The form POSTs JSON { email, source, module, detail } to `endpoint`.
+     README section 4a has a ready Vercel route that forwards to Mailchimp.
+     Empty endpoint = the form shows a "not connected yet" note on submit. */
+  lead: {
+    endpoint: "",
+    consent: "We'll email you this once, plus occasional REWIRE updates. Unsubscribe any time."
+  },
+
+  /* ---------- Tier prices (list prices, before the founding offer) ----------
+     India pays INR incl. GST; everyone else pays USD. */
+  tiers: {
+    explore: { name: "Explore", verb: "See the rewiring",            inr: 5000,  usd: 99  },
+    engage:  { name: "Engage",  verb: "Work it through",            inr: 9500,  usd: 189,
+               extra: [] },  // [DECIDE] e.g. ["Monthly live group Q&A with Anuj Pandey"] — added to Engage on every page
+    design:  { name: "Design",  verb: "Wire it into your organisation", inr: 19500, usd: 389 } // [CONFIRM Design pricing]
+  },
+
+  /* ---------- Modules ----------
+     status: "open"  → enrol buttons go to Graphy checkout
+             "soon"  → enrol buttons go to waitlistUrl, badges say "Coming next"
+     graphy.courseUrl : the Graphy course page. Free-preview lessons play there.
+     graphy.checkout  : one checkout link per tier. Empty → falls back to courseUrl.
+     previews         : the lessons you have switched to FREE PREVIEW inside Graphy.
+                        The `id` must match the lesson code in the curriculum (A1, A9 …).
+
+     Preview `play` types
+       { type:"graphy" }                    → opens the Graphy course page in a new tab,
+                                              where the free preview plays (always works).
+       { type:"graphy", url:"https://…" }   → same, but a direct link to that lesson if
+                                              Graphy gives you one.
+       { type:"embed",  url:"https://…" }   → plays inline in the page. Use only for a
+                                              player URL that may be iframed (YouTube
+                                              unlisted, Vimeo, Bunny, or a Graphy embed
+                                              link if your plan offers one).
+       { type:"youtube", id:"VIDEO_ID" }    → plays inline via youtube-nocookie.com.
+     duration: "4:12" style string, or null to hide. poster: image URL, or null for the
+     typographic poster. */
+  modules: {
+    m1: {
+      code: "01",
+      title: "The Exponential Shift",
+      rewire: "Growth",
+      /* The signature panel: each row = old wiring → new wiring, and why it changed */
+      rewires: [
+        { old: "Advantage comes from access to technology", now: "Advantage comes from how intelligence is designed in",
+          why: "Every competitor can now buy the same AI. Access stopped being an edge the day it became cheap." },
+        { old: "AI arrives as pilots and tools", now: "AI is designed into how value is created",
+          why: "Tools bolted onto a linear model make it faster. They do not make it compound." },
+        { old: "Growth adds resources", now: "Growth compounds on what the system learns",
+          why: "Same growth rate, different architecture: one adds to its base, the other builds on everything it has learned." },
+        { old: "A five-year plan, reviewed once a year", now: "Continuous sensing and fast reallocation",
+          why: "In a winner-takes-most economy, structural advantages form early and quietly." }
+      ],
+      status: "open",
+      lessons: 46,
+      minutes: 140,
+      graphy: {
+        courseUrl: "https://anujpandey3732.graphy.com/l/8Y4sawf",
+        checkout: { explore: "", engage: "" }   // [Graphy checkout link per tier]
+      },
+      waitlistUrl: "",
+      /* 60–90 s face-to-camera trailer shown in the hero. null = the hero keeps the
+         growth chart. { type:"youtube", id:"…" } or { type:"embed", url:"…" } */
+      trailer: null,
+      previews: [
+        { id: "A1", section: "Section I · The ground has already moved",
+          title: "The exponential shift: pace, scale, efficiency",
+          why: "The opening argument. What has actually changed, and why it is no longer gradual.",
+          duration: null, poster: null, play: { type: "graphy" } },
+        { id: "A8", section: "Section II · Design",
+          title: "Demand 1, design: linear versus compounding growth",
+          why: "Why two organisations growing at the same rate end up a decade apart.",
+          duration: null, poster: null, play: { type: "graphy" } },
+        { id: "A9", section: "Section II · Case",
+          title: "How Shein beat Zara: the architecture behind ultra-fast fashion",
+          why: "A full case, read for its design rather than its success.",
+          duration: null, poster: null, play: { type: "graphy" } }
+      ]
+    },
+    m2: {
+      code: "02",
+      title: "Hyper-convergence",
+      rewire: "The market",
+      rewires: [
+        { old: "The consumer is a segment you target", now: "A person living across connected, emotional and economic spheres",
+          why: "A segment in a slide deck cannot hold someone who moves across devices, platforms and moments at once." },
+        { old: "The product is finished at the sale", now: "An ever-evolving product that keeps adding value",
+          why: "Products now learn and update after purchase, and cross into industries their makers never planned to enter." },
+        { old: "The experience is designed channel by channel", now: "Physical and digital fused around the customer's moments",
+          why: "The experience built for one channel has already lost relevance for a customer who uses all of them at once." },
+        { old: "The organisation is connected", now: "The organisation is wired for intelligence",
+          why: "When consumer, product and experience converge, four networks make every interaction compound." }
+      ],
+      status: "soon",              // switch to "open" on Module 2 launch day
+      lessons: 41,
+      minutes: null,               // [Total video minutes for Module 2]
+      graphy: {
+        courseUrl: "",             // [Graphy course page for Module 2]
+        checkout: { explore: "", engage: "", design: "" }
+      },
+      waitlistUrl: "https://www.xbd.co.in/learning-hub", // [Module 2 waitlist form]
+      trailer: null,
+      previews: [
+        { id: "A1", section: "Section 1 · The hyper-converged economy",
+          title: "The rise of hyper-convergence",
+          why: "Why being connected defined the last era, and what replaces it.",
+          duration: null, poster: null, play: { type: "graphy" } },
+        { id: "A4", section: "Section 2 · The reframe",
+          title: "Reframing the consumer",
+          why: "The first of the three reframes: from segment to a person living across three spheres.",
+          duration: null, poster: null, play: { type: "graphy" } },
+        { id: "A35", section: "Section 5 · Case",
+          title: "Amazon Go: value-based experiences in a physical store",
+          why: "Where physical and digital fuse, read through the three dimensions of experience.",
+          duration: null, poster: null, play: { type: "graphy" } }
+      ]
+    }
+  },
+
+  /* Shown in the preview playlist on both module pages, after the lessons. */
+  instructorVideo: {
+    id: "intro", section: "Meet the instructor",
+    title: "Anuj Pandey on why this curriculum matters",
+    why: "Four reasons the programme is built the way it is.",
+    duration: null, poster: null,
+    play: { type: "youtube", id: "TTqdS2dKDOw" }
+  }
+};
+
+/* ---------- Shared helpers (no edits needed below) ---------- */
+(function (R) {
+  var KEY = "rewire-cur";
+  R.getCurrency = function () {
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s === "INR" || s === "USD") return s;
+    } catch (e) {}
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    return (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") ? "INR" : "USD";
+  };
+  R.setCurrency = function (c) { try { localStorage.setItem(KEY, c); } catch (e) {} };
+  R.foundingLive = function () {
+    var f = R.founding;
+    if (!f || !f.on) return false;
+    return !f.ends || Date.now() < new Date(f.ends).getTime();
+  };
+  /* price("explore","INR") → { list, now, pct } rounded to whole units */
+  R.price = function (tier, cur) {
+    var t = R.tiers[tier], list = cur === "INR" ? t.inr : t.usd;
+    var pct = R.foundingLive() ? R.founding.pct : 0;
+    return { list: list, now: Math.round(list * (1 - pct / 100)), pct: pct };
+  };
+  R.money = function (n, cur) {
+    return cur === "INR" ? "₹" + Math.round(n).toLocaleString("en-IN") : "$" + Math.round(n).toLocaleString("en-US");
+  };
+  /* enrolUrl("m1","engage") → checkout link, course page, or waitlist */
+  /* Campaign tags (utm_*) on the visitor's landing URL are carried onto every
+     Graphy link, so each sale can be traced to the post or ad that produced it. */
+  var UTM = "";
+  try {
+    var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+    q.forEach(function (v, k) { if (/^utm_/.test(k)) keep.set(k, v); });
+    if ([].slice.call(keep.keys()).length) { UTM = keep.toString(); sessionStorage.setItem("rewire-utm", UTM); }
+    else UTM = sessionStorage.getItem("rewire-utm") || "";
+  } catch (e) {}
+  R.withUtm = function (url) {
+    if (!UTM || !/^https?:/.test(url) || url.indexOf(location.host) > -1) return url;
+    return url + (url.indexOf("?") < 0 ? "?" : "&") + UTM;
+  };
+  R.enrolUrl = function (mod, tier) {
+    var m = R.modules[mod];
+    if (m.status !== "open") return m.waitlistUrl || R.urls.hub;
+    return R.withUtm((m.graphy.checkout && m.graphy.checkout[tier]) || m.graphy.courseUrl || R.urls.hub);
+  };
+  R.untilLine = function (tier, cur) {
+    return "Rises to " + R.money(R.price(tier, cur).list, cur) + " " + R.founding.untilText;
+  };
+  /* Analytics hook: pushes to GTM/GA4 dataLayer if the site has one. */
+  R.track = function (event, data) {
+    try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: event }, data || {})); } catch (e) {}
+  };
+})(window.REWIRE);
+
+</script>
+<script>
+/* =====================================================================
+   REWIRE module page components
+   1. REWIREPlans   — plan cards, currency switch, founding-offer bar, hero/sticky price
+   2. REWIREPreview — the free-preview player
+   Both read window.REWIRE (assets/rewire-config.js). Load that file first.
+   ===================================================================== */
+(function () {
+  var R = window.REWIRE;
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  };
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* plans: [{ tier:"explore", rec:bool, later:"Opens with Module 2", laterUrl, laterCta, for:"…", lead:"…", items:[…] }] */
+  window.REWIREPlans = {
+    mount: function (mod, plans) {
+      var m = R.modules[mod], cur = R.getCurrency(), open = m.status === "open";
+      function priceBlock(p) {
+        var x = R.price(p.tier, cur);
+        if (p.later) return '<div class="price"><b class="later">' + R.money(x.list, cur) + '</b><span>' + esc(p.later) + '</span></div>';
+        if (!x.pct) return '<div class="price"><b>' + R.money(x.list, cur) + '</b><span>Per learner</span></div>';
+        return '<div class="price"><b>' + R.money(x.now, cur) + '</b><span class="founding-tag">' + esc(R.founding.label) + '</span></div>' +
+          '<p class="rises">' + esc(R.untilLine(p.tier, cur)) + '</p>';
+      }
+      function button(p) {
+        var t = R.tiers[p.tier];
+        if (p.later) return '<a class="btn btn-ghost" href="' + esc(p.laterUrl || "#") + '">' + esc(p.laterCta || "Find out more") + ' <span class="arrow">→</span></a>';
+        var label = open ? "Choose " + t.name : "Join the waitlist";
+        return '<a class="btn ' + (p.rec ? "btn-primary" : "btn-ghost") + '" data-tier="' + p.tier + '" href="' + esc(R.enrolUrl(mod, p.tier)) +
+          '" target="_blank" rel="noopener">' + label + ' <span class="arrow">↗</span></a>';
+      }
+      function items(p) {
+        var list = p.items.slice();
+        if (p.tier === "engage" && !p.later && R.tiers.engage.extra) list = list.concat(R.tiers.engage.extra);
+        return list.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("");
+      }
+      function foot() {
+        var g = R.guarantee || {}, html = '<div class="assure">';
+        if (g.short) html += '<div class="assure-item"><b>' + esc(g.short) + '</b><span>' + esc(g.long) + '</span></div>';
+        html += '<div class="assure-item"><b>Certificate of completion</b><span>Issued by XBD when you finish the module.' +
+          (R.certificateImage ? ' <a href="' + esc(R.certificateImage) + '" target="_blank" rel="noopener">See a sample</a>' : '') + '</span></div>';
+        html += '<div class="assure-item"><b>Secure checkout</b><span>Pay in rupees or dollars on our course platform. Instant access on web and mobile.</span></div></div>';
+        if (R.student && R.urls.studentPricing) html += '<p class="student-line">' + esc(R.student.text) + ' <a href="' + esc(R.urls.studentPricing) + '">' + esc(R.student.cta) + ' →</a></p>';
+        (R.bundles || []).filter(function (b) { return !b.modules || b.modules.indexOf(mod) > -1; }).forEach(function (b) {
+          html += '<a class="bundle" href="' + esc(R.withUtm(b.url)) + '" target="_blank" rel="noopener"><b>' + esc(b.title) + '</b><span>' + esc(b.note || "") + ' ↗</span></a>';
+        });
+        return html;
+      }
+      function render() {
+        document.querySelectorAll("#cur [data-c]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === cur); });
+        $("#plans").innerHTML = plans.map(function (p) {
+          var t = R.tiers[p.tier];
+          return '<article class="plan' + (p.rec ? " rec" : "") + (p.later ? " later" : "") + '">' +
+            (p.rec ? '<span class="flag">Recommended</span>' : "") +
+            '<div><h3>' + esc(t.name) + '</h3><p class="tier-q">' + esc(t.verb) + '</p></div>' +
+            '<div>' + priceBlock(p) + '</div>' +
+            '<p class="for">' + esc(p.for) + '</p>' +
+            '<ul class="incl">' + (p.lead ? '<li class="lead">' + esc(p.lead) + '</li>' : "") + items(p) + '</ul>' +
+            button(p) + '</article>';
+        }).join("");
+        var note = cur === "INR" ? "Prices in Indian rupees for learners in India, inclusive of GST." : "Prices in US dollars for international learners.";
+        if (!open) note += " Module " + m.code.replace(/^0/, "") + " opens soon. Join the waitlist to hear first and keep the founding price.";
+        if ($("#planNote")) $("#planNote").textContent = note;
+        if ($("#plansFoot")) $("#plansFoot").innerHTML = foot();
+        var b = R.price(plans[0].tier, cur);
+        if ($("#heroPrice")) $("#heroPrice").textContent = R.money(b.now, cur);
+        document.querySelectorAll("[data-hero-cta]").forEach(function (el) { el.textContent = open ? "Start learning" : "Join the launch list"; });
+        if ($("#heroPriceLab")) $("#heroPriceLab").textContent = b.pct ? "founding price" : "certificate included";
+        if ($("#stickyPrice")) $("#stickyPrice").textContent = "From " + R.money(b.now, cur) + (b.pct ? " · Founding price" : " · Certificate included");
+        document.querySelectorAll("[data-assure]").forEach(function (el) {
+          el.textContent = [R.guarantee && R.guarantee.short, "Certificate included", b.pct ? "Founding price " + R.money(b.now, cur) : null].filter(Boolean).join(" · ");
+        });
+      }
+      var cs = $("#cur");
+      if (cs) cs.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-c]"); if (!b) return;
+        cur = b.getAttribute("data-c"); R.setCurrency(cur); render();
+      });
+      $("#plans").addEventListener("click", function (e) {
+        var a = e.target.closest("[data-tier]");
+        if (a) R.track("rewire_plan_click", { page: mod, module: mod, tier: a.getAttribute("data-tier"), currency: cur });
+      });
+      /* founding-offer bar: no countdown unless `ends` is set */
+      var bar = $("#offerBar");
+      if (bar) {
+        if (R.foundingLive()) {
+          bar.hidden = false;
+          $("#offerText").innerHTML = esc(R.founding.label) + " now open<span class=\"ob-more\"> · rises " + esc(R.founding.untilText) + "</span>";
+          var cnt = $("#offerCount");
+          if (R.founding.ends && cnt) {
+            var end = new Date(R.founding.ends);
+            var tick = function () {
+              var ms = end - Date.now(); if (ms <= 0) { bar.hidden = true; render(); return; }
+              var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60;
+              cnt.textContent = d > 0 ? "Ends in " + d + "d " + h + "h" : "Ends in " + h + "h " + mm + "m";
+            };
+            tick(); setInterval(tick, 60000);
+          }
+        } else bar.hidden = true;
+      }
+      render();
+    }
+  };
+
+  /* ---------- Trust layer: instructor byline + portrait, proof band, endorsers ---------- */
+  var ENDORSERS = [
+    ["CP Gurnani", "Co-Founder & MD, AIONOS; former CEO, Tech Mahindra"],
+    ["Najib Khan", "Chief Business Officer, Ooredoo Group"],
+    ["Kapil Kaul", "CEO, CAPA India"],
+    ["Khushru Siganporia", "Former VP-IT, IHCL / Taj Hotels"],
+    ["Amin Mohammed", "CEO, Kout Food Group"]
+  ];
+  function face(cls) {
+    var i = R.instructor || {};
+    return i.photo
+      ? '<img class="' + cls + '" src="' + esc(i.photo) + '" alt="' + esc(i.name) + '">'
+      : '<span class="' + cls + ' is-empty" role="img" aria-label="Photo of ' + esc(i.name) + ' to come">AP</span>';
+  }
+  window.REWIRETrust = {
+    mount: function (mod) {
+      var i = R.instructor || {};
+      document.querySelectorAll("[data-byline]").forEach(function (el) {
+        el.innerHTML = face("byline-face") + '<span class="byline-text"><b>' + esc(i.name) + '</b><span>' + esc(i.credential) + '</span></span>';
+      });
+      document.querySelectorAll("[data-portrait]").forEach(function (el) {
+        el.innerHTML = i.photo
+          ? '<img src="' + esc(i.photo) + '" alt="' + esc(i.name) + '">'
+          : '<span class="portrait-empty"><b>AP</b><em>Portrait of ' + esc(i.name) + ' goes here</em></span>';
+      });
+      document.querySelectorAll("[data-endorsers]").forEach(function (el) {
+        el.innerHTML = ENDORSERS.map(function (e) { return "<li>" + esc(e[0]) + "<small>" + esc(e[1]) + "</small></li>"; }).join("");
+      });
+      var proof = document.getElementById("proofMount");
+      if (proof) {
+        var t = (R.testimonials || []).filter(function (x) { return !x.module || x.module === mod; });
+        if (t.length) {
+          proof.innerHTML = '<p class="eyebrow">What learners say</p><div class="quotes">' + t.slice(0, 3).map(function (x) {
+            return '<figure class="quote"><blockquote>“' + esc(x.quote) + '”</blockquote><figcaption><b>' + esc(x.name) + '</b><span>' + esc(x.role) + '</span></figcaption></figure>';
+          }).join("") + '</div>';
+        } else {
+          proof.innerHTML = '<div class="proof-open"><p class="eyebrow">Founding cohort · Now open</p>' +
+            '<p class="proof-line">REWIRE X launches in 2026. The first learners help shape it, at the founding price.</p></div>' +
+            '<div class="proof-book"><p class="proof-label">The book behind the programme is endorsed by</p><ul class="proof-names">' +
+            ENDORSERS.slice(0, 4).map(function (e) { return "<li><b>" + esc(e[0]) + "</b><span>" + esc(e[1]) + "</span></li>"; }).join("") + '</ul></div>';
+        }
+      }
+    }
+  };
+
+  /* ---------- Email capture ---------- */
+  window.REWIRELead = {
+    /* returns form markup; one delegated submit handler serves every form on the page */
+    form: function (source, mod, label, detail) {
+      return '<form class="lead" data-source="' + esc(source) + '" data-module="' + esc(mod) + '" data-detail="' + esc(detail || "") + '" novalidate>' +
+        '<label class="lead-label" for="lead-' + esc(source) + '">' + esc(label) + '</label>' +
+        '<div class="lead-row"><input id="lead-' + esc(source) + '" type="email" name="email" autocomplete="email" placeholder="you@company.com" required>' +
+        '<button type="submit" class="btn btn-primary">Send it</button></div>' +
+        '<p class="lead-note">' + esc((R.lead && R.lead.consent) || "") + '</p></form>';
+    }
+  };
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest && e.target.closest("form.lead");
+    if (!f) return;
+    e.preventDefault();
+    var input = f.querySelector("input[type=email]"), note = f.querySelector(".lead-note"), email = (input.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.textContent = "Please enter a valid email address."; input.focus(); return; }
+    var ep = R.lead && R.lead.endpoint;
+    if (!ep) { note.textContent = "Not connected yet: your developer links this form to Mailchimp (README 4a)."; return; }
+    var btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Sending…";
+    fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, source: f.getAttribute("data-source"), module: f.getAttribute("data-module"), detail: f.getAttribute("data-detail") }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () {
+        R.track("rewire_lead", { source: f.getAttribute("data-source"), module: f.getAttribute("data-module") });
+        f.innerHTML = '<p class="lead-done"><b>On its way.</b> Check your inbox for an email from XBD.</p>';
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = "Send it"; note.textContent = "That didn't go through. Please try again in a moment."; });
+  });
+
+  /* ---------- Hero trailer: replaces the hero visual when a trailer is configured ---------- */
+  window.REWIREHero = {
+    /* No trailer: the cover's play button opens free lesson 1 (REWIREPreview.bindCover).
+       With a trailer: the cover's play button plays the trailer in place instead. */
+    trailer: function (mod) {
+      var t = R.modules[mod].trailer, slot = document.getElementById("heroMedia");
+      if (!t || !slot) return;
+      var src = t.type === "youtube" ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(t.id) + "?autoplay=1&rel=0" : t.url;
+      var host = slot.querySelector("[data-cover-play]");
+      if (!host) return;
+      host.removeAttribute("data-cover-play");
+      host.innerHTML = '<button type="button" class="cv-play"><span class="cv-tri" aria-hidden="true"></span><span><b>Watch the 90-second trailer</b><small>Why this module, in Anuj Pandey\'s words</small></span></button>';
+      host.firstChild.addEventListener("click", function () {
+        R.track("rewire_trailer_play", { module: mod });
+        slot.querySelector(".hero-cover").innerHTML = '<iframe class="pv-frame" src="' + esc(src) + '" title="Module trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      });
+    }
+  };
+
+  /* data-href="m2" data-hash="enrol" → link from config; data-url="bookCall" → R.urls.bookCall */
+  window.REWIRELinks = function () {
+    document.querySelectorAll("[data-href]").forEach(function (a) {
+      a.href = R.urls[a.getAttribute("data-href")] + (a.getAttribute("data-hash") ? "#" + a.getAttribute("data-hash") : "");
+    });
+    document.querySelectorAll("[data-url]").forEach(function (a) { var u = R.urls[a.getAttribute("data-url")]; if (u) a.href = u; });
+  };
+})();
+
+/* =====================================================================
+   REWIRE preview player
+   Renders the "Watch before you decide" section on a module page from
+   window.REWIRE.modules[<key>].previews (see rewire-config.js).
+
+   Markup needed on the page:
+     <div id="previewMount" data-module="m1"></div>
+   Public API (used by the curriculum list on each module page):
+     REWIREPreview.has("A9")          → true if A9 is a free preview
+     REWIREPreview.open("A9")         → scrolls to the section and selects A9
+   ===================================================================== */
+(function () {
+  var R = window.REWIRE;
+  var state = { mod: null, items: [], i: 0, mount: null };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  };
+
+  function playHref(item) {
+    var p = item.play || {};
+    if (p.type === "youtube") return "https://www.youtube.com/watch?v=" + encodeURIComponent(p.id);
+    if (p.type === "embed") return p.url;
+    return p.url || R.modules[state.mod].graphy.courseUrl || "";
+  }
+  function embedSrc(item) {
+    var p = item.play || {};
+    if (p.type === "youtube") return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(p.id) + "?autoplay=1&rel=0";
+    if (p.type === "embed" && p.url) return p.url + (p.url.indexOf("?") < 0 ? "?" : "&") + "autoplay=1";
+    return "";
+  }
+
+  /* Cards: one per free lesson. Graphy lessons open the course page in a new tab
+     (where the preview plays for logged-out visitors); embed/YouTube lessons play
+     in a modal on this page. */
+  function card(item, k) {
+    var href = playHref(item), inline = !!embedSrc(item), code = item.id === "intro" ? "Meet Anuj" : "Lesson " + item.id;
+    var thumb = '<span class="pvc-thumb' + (item.poster ? " has-img" : "") + '"' +
+      (item.poster ? ' style="background-image:url(\'' + esc(item.poster) + '\')"' : "") + '>' +
+      (item.poster ? "" : window.REWIREArt.lines()) +
+      '<span class="pvc-code" aria-hidden="true">' + esc(item.id === "intro" ? "AP" : item.id) + '</span>' +
+      '<span class="pvc-play" aria-hidden="true"></span>' +
+      (item.duration ? '<span class="pvc-dur">' + esc(item.duration) + '</span>' : '') + '</span>';
+    var body = '<span class="pvc-body"><span class="pvc-sec">' + esc(code) + ' · Free preview</span>' +
+      '<b class="pvc-title">' + esc(item.title) + '</b><span class="pvc-why">' + esc(item.why || "") + '</span>' +
+      '<span class="pvc-go">' + (inline ? "Play here ▶" : href ? "Watch on the course page ↗" : "Opens at launch") + '</span></span>';
+    if (inline) return '<button type="button" class="pvc" data-k="' + k + '">' + thumb + body + '</button>';
+    if (href) return '<a class="pvc" data-k="' + k + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + thumb + body + '</a>';
+    return '<div class="pvc is-off">' + thumb + body + '</div>';
+  }
+
+  function modal(item) {
+    var d = document.getElementById("pvModal");
+    if (!d) {
+      document.body.insertAdjacentHTML("beforeend", '<dialog class="pv-modal" id="pvModal" aria-label="Preview lesson">' +
+        '<div class="pv-mbox"><button type="button" class="pv-x" aria-label="Close">✕</button><div class="pv-mstage"></div></div></dialog>');
+      d = document.getElementById("pvModal");
+      var close = function () { d.querySelector(".pv-mstage").innerHTML = ""; if (d.open) d.close(); };
+      d.querySelector(".pv-x").addEventListener("click", close);
+      d.addEventListener("click", function (e) { if (e.target === d) close(); });
+      d.addEventListener("close", function () { d.querySelector(".pv-mstage").innerHTML = ""; });
+    }
+    d.querySelector(".pv-mstage").innerHTML = '<iframe class="pv-frame" src="' + esc(embedSrc(item)) + '" title="' + esc(item.title) +
+      '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  }
+
+  function play(k) {
+    var item = state.items[k];
+    R.track("rewire_preview_play", { module: state.mod, lesson: item.id, mode: (item.play || {}).type || "graphy" });
+    if (embedSrc(item)) { modal(item); return true; }
+    return false;
+  }
+
+  window.REWIREPreview = {
+    mount: function (el) {
+      if (!el || !R) return;
+      state.mount = el;
+      state.mod = el.getAttribute("data-module");
+      var m = R.modules[state.mod];
+      state.items = (m.previews || []).slice();
+      if (R.instructorVideo) state.items.push(R.instructorVideo);
+      el.innerHTML = '<div class="pvc-grid">' + state.items.map(card).join("") + '</div>';
+      el.addEventListener("click", function (e) {
+        var c = e.target.closest(".pvc[data-k]"); if (!c) return;
+        if (play(+c.getAttribute("data-k"))) e.preventDefault();
+      });
+    },
+    has: function (id) {
+      return state.items.some(function (it) { return it.id === id && it.id !== "intro"; });
+    },
+    /* Link for a lesson (used by the hero cover's play button) */
+    href: function (id) { var it = state.items.filter(function (x) { return x.id === id; })[0]; return it ? playHref(it) : ""; },
+    open: function (id) {
+      var k = state.items.findIndex(function (it) { return it.id === id; });
+      if (k < 0) return;
+      if (play(k)) return;
+      var href = playHref(state.items[k]);
+      if (href) window.open(href, "_blank", "noopener");
+    },
+    /* Hero cover: <div data-cover-play> becomes a play button for the first free lesson */
+    bindCover: function () {
+      var first = state.items[0]; if (!first) return;
+      document.querySelectorAll("[data-cover-play]").forEach(function (el) {
+        var href = playHref(first), inline = !!embedSrc(first);
+        var label = '<span class="cv-tri" aria-hidden="true"></span><span><b>Watch lesson ' + esc(first.id) + ' free</b><small>' +
+          esc(first.title) + (first.duration ? " · " + esc(first.duration) : "") + '</small></span>';
+        if (!inline && !href) label = '<span class="cv-tri" aria-hidden="true"></span><span><b>Free lessons open at launch</b><small>Join the launch list to be told first</small></span>';
+        el.innerHTML = inline || !href ? '<a class="cv-play" href="' + (inline ? "#preview" : "#enrol") + '">' + label + '</a>'
+          : '<a class="cv-play" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '</a>';
+        el.firstChild.addEventListener("click", function (e) { if ((inline || href) && play(0)) e.preventDefault(); });
+      });
+    }
+  };
+
+  /* ---------- Cover art: the REWIRE X banner used in heroes, Hub cards and thumbnails ---------- */
+  window.REWIREArt = {
+    lines: function () {
+      return '<svg class="art-lines" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        '<path class="o" d="M0 60 H400 M0 165 H400"/><path class="n" d="M0 60 H120 L200 112 L280 165 H400 M0 165 H120 L200 112 L280 60 H400"/>' +
+        '<circle cx="200" cy="112" r="4"/></svg>';
+    },
+    cover: function (kicker, label, sub) {
+      return '<div class="cover" aria-hidden="true"><span class="cv-glow"></span><span class="cv-horizon"></span>' +
+        '<svg class="cv-x" viewBox="0 0 800 800" aria-hidden="true" focusable="false">' +
+        '<path class="o" d="M0 250 H800 M0 550 H800"/>' +
+        '<path class="n" d="M0 250 H230 L400 400 L570 550 H800 M0 550 H230 L400 400 L570 250 H800"/>' +
+        '<path class="n2" d="M0 340 H280 L400 400 L520 460 H800 M0 460 H280 L400 400 L520 340 H800"/>' +
+        '<circle class="r" cx="400" cy="400" r="46"/><circle class="c" cx="400" cy="400" r="14"/></svg>' +
+        '<span class="cv-text"><span class="cv-brand">REWIRE <i>X</i></span><span class="cv-label">' + esc(label || "") + '</span>' +
+        (sub ? '<span class="cv-sub">' + esc(sub) + '</span>' : "") + '</span></div>';
+    },
+    /* <div data-cover="MODULE 1" data-cover-sub="Rewire 01 · Growth"></div> */
+    mount: function () {
+      document.querySelectorAll("[data-cover]").forEach(function (el) {
+        el.insertAdjacentHTML("afterbegin", window.REWIREArt.cover("REWIRE X", el.getAttribute("data-cover"), el.getAttribute("data-cover-sub")));
+      });
+    }
+  };
+
+  /* ---------- REWIRE X signature visuals ----------
+     X-junction: four old (dashed, straight) wires and four new (gold) wires that
+     re-route through one junction. Used as the hero backdrop and as a small mark. */
+  var XJ = function (cls) {
+    var olds = [180, 330, 470, 620].map(function (y) { return '<path class="xw-old" d="M0 ' + y + ' H800"/>'; }).join("");
+    var news = ["M0 180 H220 L400 400 L580 620 H800", "M0 620 H220 L400 400 L580 180 H800",
+                "M0 330 H260 L400 400 L540 470 H800", "M0 470 H260 L400 400 L540 330 H800"]
+      .map(function (d, i) { return '<path class="xw-new" pathLength="1" style="--d:' + (i * 0.18) + 's" d="' + d + '"/>'; }).join("");
+    return '<svg class="' + cls + '" viewBox="0 0 800 800" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">' +
+      olds + news + '<circle class="xw-ring" cx="400" cy="400" r="34"/><circle class="xw-node" cx="400" cy="400" r="12"/></svg>';
+  };
+  var MARK = '<svg class="xw-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
+    '<path d="M2 10 H12 L28 30 H38 M2 30 H12 L28 10 H38" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+    '<circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg>';
+
+  window.REWIREWires = {
+    svg: XJ, mark: MARK,
+    /* Injects the junction behind the hero content: <section class="hero" data-wires> */
+    hero: function () {
+      document.querySelectorAll("[data-wires]").forEach(function (h) {
+        if (h.querySelector(".xw-hero")) return;
+        h.insertAdjacentHTML("afterbegin", XJ("xw-hero"));
+        requestAnimationFrame(function () { h.classList.add("wired"); });
+      });
+      document.querySelectorAll("[data-xmark]").forEach(function (el) { el.innerHTML = MARK; });
+    }
+  };
+
+  /* ---------- The rewires panel: old wiring → new wiring, row by row ---------- */
+  window.REWIRERewires = {
+    mount: function (el, mod) {
+      if (typeof el === "string") el = document.getElementById(el);
+      var m = R.modules[mod]; if (!el || !m || !m.rewires) return;
+      var cut = '<svg class="rw-wire" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+        '<path class="rw-old" d="M0 30 H44"/><path class="rw-cut" d="M50 20 L56 40"/>' +
+        '<path class="rw-new" d="M56 30 C 80 30, 80 30, 120 30"/><circle class="rw-dot" cx="56" cy="30" r="3.5"/></svg>';
+      el.innerHTML = '<div class="rw" role="table" aria-label="Rewire ' + esc(m.code) + ': old wiring and new wiring">' +
+        '<div class="rw-head" role="row"><span role="columnheader">Old wiring</span><span class="rw-x" aria-hidden="true">' + MARK + '</span><span role="columnheader">New wiring</span></div>' +
+        m.rewires.map(function (r, i) {
+          return '<div class="rw-row" role="row" style="--i:' + i + '">' +
+            '<p class="rw-from" role="cell"><span class="rw-n">0' + (i + 1) + '</span>' + esc(r.old) + '</p>' + cut +
+            '<p class="rw-to" role="cell">' + esc(r.now) + '</p>' +
+            (r.why ? '<p class="rw-why">' + esc(r.why) + '</p>' : "") + '</div>';
+        }).join("") + '</div>';
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+        el.querySelectorAll(".rw-row").forEach(function (r) { io.observe(r); });
+      } else el.querySelectorAll(".rw-row").forEach(function (r) { r.classList.add("on"); });
+    }
+  };
+})();
+
+</script>
+<script>
+(function(){
+/* Prices, links, offer and preview lessons live in assets/rewire-config.js */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+REWIREArt.mount();
+REWIRELinks();
+REWIREPreview.mount(document.getElementById('previewMount'));
+REWIRETrust.mount('m1');
+REWIREHero.trailer('m1');
+REWIREWires.hero();
+REWIREPreview.bindCover();
+REWIRERewires.mount('rewires','m1');
+document.getElementById('pvLead').innerHTML=REWIRELead.form('m1-preview','m1','Out of time? Get the free lessons and the curriculum by email.','preview-pack');
+document.querySelectorAll('[data-guarantee-long]').forEach(el=>{if(REWIRE.guarantee)el.textContent=REWIRE.guarantee.long});
+
+/* ================= PLANS (module-specific wording; prices come from the config) ================= */
+REWIREPlans.mount('m1',[
+ {tier:"explore",for:"For leaders who want the full argument, at their own pace.",items:["All 46 video lessons","Case narratives and framework summaries","Certificate of completion","Access for [DURATION]"]},
+ {tier:"engage",rec:true,for:"For leaders who want to test the ideas against their own organisation.",lead:"Everything in Explore, plus",items:["Case dilemmas and reflection exercises","Downloadable frameworks and canvases","A short self-diagnostic for your organisation"]},
+ {tier:"design",later:"Live cohort · opens with Module 2",laterUrl:REWIRE.urls.m2+"#enrol",laterCta:"Join the Design cohort list",for:"For leaders ready to wire it into their organisation, alongside a live cohort of peers.",lead:"Everything in Engage, plus",items:["An application project on your organisation","The full EbD Maturity Assessment","Fortnightly live sessions with Anuj Pandey","Certificate of applied completion"]}
+]);
+
+/* ================= GAP INSTRUMENT ================= */
+const svg=$('#gapChart'), yr=$('#years');
+let rate=0.1;
+const W=520,H=300,L=44,R=16,T=16,B=34;
+function fmt(v){return v>=10?v.toFixed(0)+'×':v.toFixed(1)+'×'}
+function draw(){
+  const t=+yr.value, N=Math.max(t,4);
+  const lin=k=>1+rate*k, cmp=k=>Math.pow(1+rate,k);
+  const ymax=cmp(N)*1.08;
+  const x=k=>L+(k/N)*(W-L-R), y=v=>H-B-((v-0)/(ymax))*(H-T-B);
+  let g='';
+  // grid + y ticks
+  const step=niceStep(ymax/4);
+  for(let v=0;v<=ymax+1e-9;v+=step){
+    const yy=y(v);
+    g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-width="1"/>`;
+    g+=`<text x="${L-8}" y="${yy+4}" text-anchor="end" fill="var(--mute)" font-family="IBM Plex Mono, monospace" font-size="10">${+v.toFixed(1)}×</text>`;
+  }
+  // x ticks
+  const xs=N<=6?1:N<=12?2:5;
+  for(let k=0;k<=N;k+=xs){
+    g+=`<text x="${x(k)}" y="${H-12}" text-anchor="middle" fill="var(--mute)" font-family="IBM Plex Mono, monospace" font-size="10">Y${k}</text>`;
+  }
+  // paths
+  let pl='',pc='',area=`M${x(0)},${y(0)} `;
+  const steps=60;
+  for(let i=0;i<=steps;i++){
+    const k=t*i/steps;
+    pl+=(i?'L':'M')+x(k).toFixed(1)+','+y(lin(k)).toFixed(1)+' ';
+    pc+=(i?'L':'M')+x(k).toFixed(1)+','+y(cmp(k)).toFixed(1)+' ';
+  }
+  // gap fill between curves
+  let gap='M'+x(0)+','+y(1)+' ';
+  for(let i=0;i<=steps;i++){const k=t*i/steps;gap+='L'+x(k).toFixed(1)+','+y(cmp(k)).toFixed(1)+' ';}
+  for(let i=steps;i>=0;i--){const k=t*i/steps;gap+='L'+x(k).toFixed(1)+','+y(lin(k)).toFixed(1)+' ';}
+  g+=`<path d="${gap}Z" fill="var(--copper)" fill-opacity=".12" stroke="none"/>`;
+  g+=`<path d="${pl}" fill="none" stroke="var(--steel)" stroke-width="2"/>`;
+  g+=`<path d="${pc}" fill="none" stroke="var(--copper)" stroke-width="2.5"/>`;
+  g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--paper)" stroke-opacity=".25" stroke-dasharray="3 4"/>`;
+  g+=`<circle cx="${x(t)}" cy="${y(lin(t))}" r="4" fill="var(--steel)"/>`;
+  g+=`<circle cx="${x(t)}" cy="${y(cmp(t))}" r="5" fill="var(--copper)"/>`;
+  svg.innerHTML=g;
+  const gp=Math.round((cmp(t)/lin(t)-1)*100);
+  $('#ro-year').textContent=t;
+  $('#ro-lin').textContent=fmt(lin(t));
+  $('#ro-cmp').textContent=fmt(cmp(t));
+  $('#ro-gap').textContent=`The gap at year ${t}: ${gp}%.`;
+}
+function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const n=raw/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
+yr.addEventListener('input',draw);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  rate=+b.dataset.rate;
+  document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  draw();
+}));
+draw();
+
+/* ================= DIAGNOSTIC ================= */
+const ROLES={cxo:"CXO / founder",exec:"Business executive",student:"Management student"};
+const QS=[
+ {q:"When AI arrives in your organisation, it usually comes as…",o:["A tool for one function","A programme run across functions","A redesign of how value is created"]},
+ {q:"After your product or service is sold, it…",o:["Stays the same until the next release","Gets updated from time to time","Learns and improves from how it is used"]},
+ {q:"Your strategy is set by…",o:["A multi-year plan reviewed annually","An annual plan with quarterly reviews","Continuous sensing and fast reallocation"]},
+ {q:"Your partners and ecosystem are…",o:["Suppliers and channels","A handful of strategic partnerships","Part of the product and experience itself"]},
+ {q:"Customer data in your organisation mainly…",o:["Sits in reports","Informs campaigns and decisions","Shapes the customer experience as it happens"]},
+ {q:"Growing ten times bigger would mostly require…",o:["Roughly ten times the people and cost","Significantly more people and cost","More intelligence and a stronger network"]}
+];
+const RESULTS=[
+ {max:4,name:"Wired for the last age",text:"Your organisation grows by adding resources. That model can be efficient, but it cannot compound. The good news is that the gap is visible once you know where to look.",focus:[["Section I","why the ground has already moved"],["Section II","the difference between linear and compounding growth"],["Section V","what an exponential enterprise looks like in numbers"]]},
+ {max:8,name:"Partly rewired",text:"Parts of your organisation already learn and connect, but they are not yet designed to reinforce each other. This is where most enterprises sit, and where design decisions matter most.",focus:[["Section III","how hyperconvergence creates compounding business models"],["Section IV","the three pillars of the X-Framework"],["Section II","building structural advantages before they become obvious"]]},
+ {max:12,name:"Wired for compounding",text:"Your organisation already behaves like a learning system in important ways. The opportunity is to make the compounding deliberate, so it scales across products, ecosystems and value.",focus:[["Section IV","X-tending Value and the evolving core"],["Section V","algorithmic operations and the X-Operating System"],["Modules 3–6","the capability programme, once you have the foundation"]]}
+];
+const CTA={cxo:"Bring this read to your next leadership offsite. Module 1 gives your team the shared language to discuss it.",exec:"Use this as the starting point for a sharper conversation with your leadership about where AI should change the business, not just the tools.",student:"This is exactly the lens interviewers and future employers will expect you to have. Module 1 gives you the vocabulary and the cases to back it up."};
+let role='cxo', idx=0, ans=[];
+const card=$('#diagCard');
+function roleChips(){return `<div class="roles" role="group" aria-label="Your role">${Object.entries(ROLES).map(([k,v])=>`<button type="button" class="chip" data-role="${k}" aria-pressed="${k===role}">${v}</button>`).join('')}</div>`}
+function renderQ(){
+  const q=QS[idx];
+  card.innerHTML=`${roleChips()}
+   <div class="qprog"><span>Question ${idx+1} of ${QS.length}</span><span>${Math.round(idx/QS.length*100)}%</span></div>
+   <div class="qbar"><b style="width:${idx/QS.length*100}%"></b></div>
+   <p class="qtext">${esc(q.q)}</p>
+   <div class="opts">${q.o.map((t,k)=>`<button type="button" class="opt" data-s="${k}"><span>${String.fromCharCode(65+k)}</span>${esc(t)}</button>`).join('')}</div>
+   <div class="qnav">${idx?'<button type="button" class="link-btn" id="back">Back</button>':'<span></span>'}<span class="note">Choose the closest fit.</span></div>`;
+}
+function renderR(){
+  const s=ans.reduce((a,b)=>a+b,0), r=RESULTS.find(x=>s<=x.max);
+  card.innerHTML=`${roleChips()}
+   <div class="result" style="display:grid;gap:16px">
+    <p class="eyebrow">Your read</p>
+    <div class="score"><b>${s}<span style="font-size:1.6rem;color:var(--mute)">/12</span></b><h3>${r.name}</h3></div>
+    <div><div class="meter"><i style="left:calc(${s/12*100}% - 1px)"></i></div><div class="meter-l"><span>Old wiring</span><span>Rewiring</span><span>New wiring</span></div></div>
+    <p style="color:var(--mute)">${r.text}</p>
+    <div class="focus"><p class="eyebrow" style="color:var(--mute)">Where to focus in the module</p><ul>${r.focus.map(f=>`<li><b>${f[0]}:</b> ${f[1]}</li>`).join('')}</ul></div>
+    <p>${CTA[role]}</p>
+    ${REWIRELead.form('m1-diagnostic','m1','Email me this result and the three free lessons',r.name)}
+    <div class="cta-row" style="margin-top:4px"><a class="btn btn-primary" href="#enrol">See plans <span class="arrow">→</span></a><button type="button" class="link-btn" id="again">Retake</button></div>
+   </div>`;
+}
+function render(){idx<QS.length?renderQ():renderR()}
+card.addEventListener('click',e=>{
+  if(e.target.closest('form.lead'))return;
+  const rb=e.target.closest('[data-role]'); if(rb){role=rb.dataset.role;render();return}
+  const o=e.target.closest('.opt'); if(o){ans[idx]=+o.dataset.s;idx++;render();return}
+  if(e.target.id==='back'){idx--;render();return}
+  if(e.target.id==='again'){idx=0;ans=[];render();}
+});
+render();
+
+/* ================= CURRICULUM ================= */
+const SECTIONS=[
+ {n:"I",t:"The ground has already moved",q:"What has actually changed, and how fast? The forces reshaping pace, scale and efficiency, and the exponential mindsets of the companies setting the pace.",l:[
+  ["A1","The exponential shift: pace, scale, efficiency"],["A2","The intelligence curve: the inflection point"],["A3","The agents are coming: ANI to AGI to ASI"],["A4","The world has already become exponential"],["A5","Three species of exponential mindset: OpenAI, NVIDIA, Microsoft"],["A6","NVIDIA",1]]},
+ {n:"II",t:"Design: the answer to a winner-takes-most economy",q:"If everyone has the same technology, what creates the advantage? The three demands the exponential world places on every organisation.",l:[
+  ["A7","Three demands of the exponential world"],["A8","Demand 1, design: linear versus compounding growth"],["A9","How Shein beat Zara: the architecture behind ultra-fast fashion",1],["A10","Demand 2: the planning horizon has collapsed"],["A11","How Nubank built a bank with zero branches: the architecture advantage",1],["A12","Demand 3: the competitive frame of a winner-takes-most market"],["A13","Building structural advantages before they become obvious"]]},
+ {n:"III",t:"Hyperconvergence",q:"How do compounding business models actually work? The design logic behind autonomous platforms and networks within networks.",l:[
+  ["A14","Technological convergence and the formation of autonomous platforms"],["A15","Autonomous platforms: a fundamentally different architecture"],["A16","Samsung: a glimpse of autonomous experiences",1],["A17","Converging autonomous platforms and the new economics of scale"],["A18","Microsoft's vision, then and now",1],["A19","Converging networks within networks"],["A20","The compounding logic: the three-stage multiplier effect"]]},
+ {n:"IV",t:"The X-Framework",q:"What capabilities define exponential growth? The three pillars, each tested against real companies.",l:[
+  ["A21","Three capabilities that define exponential growth"],["A22","ChatGPT: the X-Framework in action",1],["A23","X-treme Reach: the first pillar"],["A24","Cognitive products: the engine of X-treme Reach"],["A25","Amazon Kindle: reach at the point of need origination",1],["A26","Samsung Ballie: reach through cognitive presence",1],["A27","Tesla: X-treme Reach economics at scale",1],["A28","NVIDIA: exponential by design",1],["A29","Ocado: intelligence as the engine, not the add-on",1],["A30","X-tracting Emotional Influence in the moment of truth"],["A31","Why emotion is the multiplier"],["A32","Amul: zero marginal cost for maximum emotional reach",1],["A33","Oreo: organisational design for emotional moments",1],["A34","How exponential organisations extract at scale"],["A35","X-tending Value: the third pillar"],["A36","The evolving core: AirAsia, Amazon, Google, Microsoft",1],["A37","Amazon: three pivots at three tipping points",1],["A38","Google: three pivots and the intelligence extension",1],["A39","Reflection: traditional industries and the X-Framework"]]},
+ {n:"V",t:"The evolution of the exponential enterprise",q:"What does an exponential enterprise look like in practice, and in numbers? Where the divide is opening, and the choice it leaves you with.",l:[
+  ["A40","Algorithmic operations: the logic of the X-Operating System"],["A41","Defining the exponential enterprise"],["A42","The great divide: McKinsey's verdict"],["A43","John Deere as an exponential enterprise",1],["A44","NVIDIA as an exponential enterprise: the metrics",1],["A45","The numbers: what exponential leverage looks like"],["A46","The choice"]]}
+];
+const tabs=$('#tabs'), panel=$('#panel');
+tabs.innerHTML=SECTIONS.map((s,k)=>`<button type="button" class="tab" role="tab" id="tab${k}" aria-selected="${k===0}" aria-controls="panel"><small>Section ${s.n} · ${s.l.length} lessons</small><b>${esc(s.t)}</b></button>`).join('');
+function showSec(k){
+  const s=SECTIONS[k];
+  tabs.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===k));
+  panel.setAttribute('aria-labelledby','tab'+k);
+  panel.innerHTML=`<p class="eyebrow">Section ${s.n}</p><h3 style="margin-top:10px">${esc(s.t)}</h3><p class="q">${esc(s.q)}</p>
+   <ol class="lessons">${s.l.map(x=>`<li><code>${x[0]}</code><span>${esc(x[1])}</span><span class="tags">${REWIREPreview.has(x[0])?`<button type="button" class="tag-pv" data-pv="${x[0]}">▶ Preview</button>`:''}${x[2]?'<span class="tag">Case</span>':''}</span></li>`).join('')}</ol>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showSec([...tabs.children].indexOf(b))});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b)REWIREPreview.open(b.dataset.pv)});
+tabs.addEventListener('keydown',e=>{
+  const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');
+  if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();const n=(cur+1)%SECTIONS.length;showSec(n);tabs.children[n].focus()}
+  if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();const n=(cur-1+SECTIONS.length)%SECTIONS.length;showSec(n);tabs.children[n].focus()}
+});
+showSec(0);
+
+/* ================= PILLARS ================= */
+const PILLARS=[
+ {n:"PILLAR 01",h:'X-treme <span>Reach</span>',p:"Scaling access, distribution and influence far beyond what headcount or spend would predict.",m:"Cognitive products become the engine: offers that meet customers at the moment a need originates.",c:["Amazon Kindle","Samsung Ballie","Tesla","NVIDIA","Ocado"]},
+ {n:"PILLAR 02",h:'X-tracting <span>Emotional Influence</span>',p:"Creating trust, belonging and engagement at the moment of truth, at near-zero marginal cost.",m:"Emotion is the multiplier. The module shows how organisations design themselves to act in emotional moments at scale.",c:["Amul","Oreo"]},
+ {n:"PILLAR 03",h:'X-tending <span>Value</span>',p:"Continuously expanding the value an organisation creates, by evolving its core at each tipping point.",m:"The evolving core: how companies pivot from strength to strength instead of defending a single business.",c:["AirAsia","Amazon","Google","Microsoft"]}
+];
+const pw=$('#pillars');
+pw.innerHTML=PILLARS.map((p,k)=>`<button type="button" class="pillar" aria-expanded="false" aria-controls="pm${k}"><span class="n">${p.n}</span><h3>${p.h}</h3><p>${esc(p.p)}</p><div class="more" id="pm${k}" hidden><b>${esc(p.m)}</b><div class="cases">${p.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><span class="hint">Show the cases +</span></button>`).join('');
+pw.addEventListener('click',e=>{
+  const b=e.target.closest('.pillar'); if(!b)return;
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open); b.querySelector('.more').hidden=!open;
+  b.querySelector('.hint').textContent=open?'Hide the cases −':'Show the cases +';
+});
+
+/* ================= NETWORK CANVAS ================= */
+(function(){
+  const c=$('#net'), x=c.getContext('2d'), S=640, cx=S/2, cy=S/2;
+  const css=getComputedStyle(document.documentElement);
+  const COP=css.getPropertyValue('--copper').trim()||'#E4A65A', ST=css.getPropertyValue('--steel').trim()||'#6F8FB3', LN=css.getPropertyValue('--line').trim()||'#24324F';
+  const rings=[{r:70,n:5,s:.004},{r:160,n:9,s:-.0025},{r:250,n:14,s:.0015}];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0;
+  function frame(){
+    x.clearRect(0,0,S,S);
+    const pts=rings.map((g,gi)=>Array.from({length:g.n},(_,k)=>{const a=k/g.n*Math.PI*2+t*g.s*60;return [cx+Math.cos(a)*g.r,cy+Math.sin(a)*g.r,gi]}));
+    x.lineWidth=1;
+    rings.forEach(g=>{x.strokeStyle=LN;x.beginPath();x.arc(cx,cy,g.r,0,Math.PI*2);x.stroke()});
+    const all=pts.flat();
+    for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+      const a=all[i],b=all[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+      if(d<130){x.strokeStyle=COP;x.globalAlpha=(1-d/130)*.45;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+    }
+    x.globalAlpha=1;
+    pts[0].forEach(p=>{x.strokeStyle=COP;x.globalAlpha=.25;x.beginPath();x.moveTo(cx,cy);x.lineTo(p[0],p[1]);x.stroke()});
+    x.globalAlpha=1;
+    all.forEach(p=>{x.fillStyle=p[2]===0?COP:ST;x.beginPath();x.arc(p[0],p[1],p[2]===0?7:5,0,Math.PI*2);x.fill()});
+    x.fillStyle=COP;x.beginPath();x.arc(cx,cy,12,0,Math.PI*2);x.fill();
+    t++; if(!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================= CASES ================= */
+const CASES=[
+ ["NVIDIA","B2B","A6 · A28 · A44","Three lessons follow one company from mindset to metrics: how a chip maker designed itself into the centre of the AI economy."],
+ ["OpenAI / ChatGPT","Platform","A5 · A22","The X-Framework in action: reach, influence and value compounding inside a single product."],
+ ["Microsoft","B2B","A5 · A18 · A36","What changed when one of the world's largest software companies redesigned around intelligence."],
+ ["Shein vs Zara","B2C","A9","How a challenger out-designed the company that defined fast fashion."],
+ ["Nubank","B2C","A11","A bank built with zero branches, and why its architecture became its advantage."],
+ ["Samsung","B2C","A16 · A26","From connected devices to cognitive presence: a glimpse of autonomous experiences."],
+ ["Amazon Kindle","B2C","A25","Reach at the point where a customer's need first appears."],
+ ["Tesla","B2C","A27","The economics of X-treme Reach at scale."],
+ ["Ocado","B2B","A29","Intelligence as the engine of the business, not an add-on to it."],
+ ["Amul","B2C","A32","Maximum emotional reach at near-zero marginal cost."],
+ ["Oreo","B2C","A33","How an organisation is designed to act in emotional moments."],
+ ["AirAsia","B2C","A36","The evolving core: extending value beyond the original business."],
+ ["Amazon","Platform","A37","Three pivots at three tipping points."],
+ ["Google","Platform","A38","Three pivots and the intelligence extension."],
+ ["John Deere","B2B","A43","How an equipment maker became an exponential enterprise."]
+];
+const grid=$('#caseGrid');
+function showCases(f){
+  grid.innerHTML=CASES.filter(c=>f==='All'||c[1]===f).map(c=>`<article class="case"><header><h3>${esc(c[0])}</h3><span class="sec">${c[1]==='B2B'?'B2B · Industrial':c[1]}</span></header><p>${esc(c[3])}</p><footer>Lessons ${c[2]}</footer></article>`).join('');
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;
+  $('#filters').querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o===b));showCases(b.dataset.f)});
+showCases('All');
+
+/* ================= JOURNEY RAIL + STICKY ================= */
+const railLinks=[...document.querySelectorAll('.rail a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const st=en.target.dataset.stage;railLinks.forEach(a=>a.classList.toggle('on',a.dataset.for===st))}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[data-stage]').forEach(s=>io.observe(s));
+const sticky=$('#sticky'), hero=$('#top'), enrol=$('#enrol');
+let atEnrol=false;
+function upd(){const pastHero=window.scrollY>hero.offsetTop+hero.offsetHeight*0.85;const on=pastHero&&!atEnrol;sticky.classList.toggle('show',on);sticky.setAttribute('aria-hidden',!on);sticky.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)}
+window.addEventListener('scroll',upd,{passive:true});
+new IntersectionObserver(([e])=>{atEnrol=e.isIntersecting;upd()}).observe(enrol);
+upd();
+})();
+</script>
+
+</body></html>

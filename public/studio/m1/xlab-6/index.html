@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<script src="/studio/studio-sync.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Emotional Multiplier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: predict card → one chart with controls beside it → three readouts → reflect.
+   Single theme, matching the REWIRE X module page: steel = the human/linear line, copper = the intelligence curve. */
+:root{
+  --ink:#18202E; --ink-2:#222B3B; --ink-3:#2B3547; --line:#343E50;
+  --paper:#F7F4EE; --mute:#B9C0CC; --faint:#8791A2;
+  --copper:#C9A45C; --steel:#6F8FB3; --on-copper:#18202E; --warn:#E8A08A;
+  --f-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.5vw,3rem)} h1 em,h2 em{color:var(--copper);font-style:italic}
+h2{font-size:clamp(1.4rem,3.4vw,1.9rem)} h3{font-size:1.15rem}
+p{margin:0} .stack{display:grid;gap:16px} .stack-s{display:grid;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+.mute{color:var(--mute)} .small{font-size:.88rem} .faint{color:var(--faint)}
+.lede{font-size:1.1rem;color:var(--mute);max-width:64ch}
+a{color:var(--copper)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.bar{border-bottom:1px solid var(--line);padding-block:12px}
+.bar-in{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.05rem} .brand i{color:var(--copper)}
+.beats{display:flex;gap:16px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.beats span.on{color:var(--copper)} .beats span.done{color:var(--mute)}
+
+/* predict */
+.card{border:1px solid var(--line);background:var(--ink-2);padding:clamp(18px,3vw,28px);display:grid;gap:18px}
+.scenario{font-size:1.15rem;line-height:1.5;max-width:60ch}
+.scenario b{color:var(--copper);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{min-height:52px;padding:12px 16px;text-align:left;font:500 1rem/1.3 var(--f-body);color:var(--paper);background:var(--ink);border:1px solid var(--line);cursor:pointer}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true].right{border-color:var(--copper);background:var(--ink-3)}
+.opt[aria-pressed=true].wrong{border-color:var(--steel);background:var(--ink-3)}
+.opt.answer{border-color:var(--copper)}
+.opt[disabled]{cursor:default}
+.reveal{border-left:2px solid var(--copper);padding-left:16px;display:grid;gap:8px}
+
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.chartbox{display:grid;gap:10px;min-width:0}
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{font:500 .85rem/1 var(--f-body);color:var(--mute);background:transparent;border:0;padding:9px 14px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink-3);color:var(--paper)}
+.scn{display:grid;gap:8px;justify-items:start}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle}
+.scale-note{font-size:.92rem;color:var(--mute);border-left:2px solid var(--line);padding-left:12px;min-height:2.8em}
+.controls{display:grid;gap:20px;border:1px solid var(--line);padding:20px;background:var(--ink-2)}
+.ctl{display:grid;gap:6px}
+.ctl-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctl label{font-size:.92rem;color:var(--mute)}
+.ctl output{font-family:var(--f-mono);font-size:.95rem;color:var(--paper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl small{font-size:.78rem;color:var(--faint)}
+input[type=range]{width:100%;accent-color:var(--copper);height:28px;margin:0}
+.mine{display:grid;gap:10px}
+.mine-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine label{font-size:.82rem;color:var(--mute);display:grid;gap:4px}
+input[type=number],input[type=text],textarea,select{width:100%;font:inherit;font-size:1rem;color:var(--paper);background:var(--ink);border:1px solid var(--line);padding:9px 11px;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--copper);outline:none}
+.toggle{display:flex;align-items:center;gap:10px;font-size:.92rem;cursor:pointer;color:var(--paper)}
+.toggle input{accent-color:var(--copper);width:18px;height:18px}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+
+/* readouts */
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:760px){.reads{grid-template-columns:minmax(0,1fr)}}
+.read{background:var(--ink);padding:18px 20px;display:grid;gap:6px;align-content:start}
+.read .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.read .v{font-family:var(--f-display);font-size:clamp(1.9rem,4.5vw,2.5rem);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums}
+.read .v.c{color:var(--copper)}
+.read p{font-size:.9rem;color:var(--mute)}
+.insight{font-family:var(--f-display);font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.3;max-width:52ch;text-wrap:balance}
+.insight em{color:var(--copper)}
+
+/* reflect */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:11px 20px;font:600 .98rem/1 var(--f-body);border:1px solid var(--copper);background:var(--copper);color:var(--on-copper);cursor:pointer}
+.btn:hover{filter:brightness(1.07)} .btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.toast{font-size:.88rem;color:var(--copper);min-height:1.3em}
+.foot{font-size:.82rem;color:var(--faint);display:grid;gap:6px;max-width:80ch}
+.locked{opacity:.35;pointer-events:none;filter:saturate(.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:no-preference){.fade{animation:in .4s ease both}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body style="margin:0">
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">REWIRE <i>X</i> <span class="mute" style="font-family:var(--f-body);font-weight:400;font-size:.9rem">· X-Lab 6 of 7</span></div>
+  <div class="beats" id="beats"><span class="on">Predict</span><span>Play</span><span>Reflect</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="stack-s">
+    <p class="eyebrow">Module 1 · Section IV · After Lesson A31 · Used again with A32 and A33</p>
+    <h1>The Emotional <em>Multiplier</em></h1>
+    <p class="lede">Influence that people choose to pass on costs nothing to spread. But it spreads only while the moment is fresh. This lab shows the threshold where each person who sees your response brings in more than one new person, and how quickly an approval process pushes you back below it.</p>
+  </section>
+
+  <!-- PREDICT -->
+  <section class="card" id="predict" aria-labelledby="pq">
+    <p class="eyebrow">Beat 1 · Predict</p>
+    <p class="scenario" id="pq">A brand responds to a moment its customers care about. If it responds at once, each person who sees the response passes it to <b>1.2</b> new people on average. Its relevance <b>halves every 6 hours</b>. If approvals take <b>a day</b>, how many new people does each viewer bring?</p>
+    <div class="opts" role="group" aria-label="Your prediction">
+      <button class="opt" data-o="0" aria-pressed="false">About 1.0</button>
+      <button class="opt" data-o="1" aria-pressed="false">About 0.6</button>
+      <button class="opt" data-o="2" aria-pressed="false">About 0.3</button>
+      <button class="opt" data-o="3" aria-pressed="false">Less than 0.1</button>
+    </div>
+    <div class="reveal fade" id="reveal" hidden></div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="stack locked" id="play" aria-label="The simulator">
+    <div class="stack-s"><p class="eyebrow">Beat 2 · Play</p><h2>Catch the moment</h2></div>
+    <div class="scn">
+      <div class="seg" role="group" aria-label="Scenario">
+        <button id="scnB2C" aria-pressed="true">Consumer: a cultural moment</button>
+        <button id="scnB2B" aria-pressed="false">B2B: an industry disruption</button>
+      </div>
+      <p class="small mute" id="scnDesc"></p>
+    </div>
+    <div class="lab">
+      <div class="chartbox">
+        <div class="chart-top">
+          <span class="small mute" id="unitLabel"></span>
+          <div class="seg" role="group" aria-label="Chart view">
+            <button id="vWin" aria-pressed="true">The window</button>
+            <button id="vCas" aria-pressed="false">The cascade</button>
+          </div>
+        </div>
+        <svg id="chart" viewBox="0 0 640 380" role="img" aria-labelledby="chartDesc"><desc id="chartDesc">How sharing changes with response time.</desc></svg>
+        <div class="legend" id="legend"></div>
+        <p class="scale-note" id="scaleNote"></p>
+      </div>
+
+      <div class="controls">
+        <div class="ctl"><div class="ctl-top"><label for="del">Time to respond</label><output id="delO"></output></div>
+          <input type="range" id="del" min="0" max="12" step="1" value="2"><small id="delS"></small></div>
+        <div class="ctl"><div class="ctl-top"><label for="rel">Relevance to the audience</label><output id="relO"></output></div>
+          <input type="range" id="rel" min="1" max="10" step="1" value="8"><small>how much the response speaks to what they feel about the moment</small></div>
+        <div class="ctl"><div class="ctl-top"><label for="shr">Share rate at full relevance</label><output id="shrO"></output></div>
+          <input type="range" id="shr" min="1" max="20" step="0.5" value="6"><small id="shrS"></small></div>
+        <div class="ctl"><div class="ctl-top"><label for="seed">Paid audience</label><output id="seedO"></output></div>
+          <input type="range" id="seed" min="0" max="100" step="1" value="50"><small>people you pay to reach first</small></div>
+      </div>
+    </div>
+
+    <div class="reads" aria-live="polite">
+      <div class="read"><span class="k">Each viewer brings</span><span class="v" id="rR"></span><p id="rRP"></p></div>
+      <div class="read"><span class="k">Earned reach per paid view</span><span class="v c" id="rM"></span><p id="rMP"></p></div>
+      <div class="read"><span class="k">The window closes after</span><span class="v" id="rW"></span><p id="rWP"></p></div>
+    </div>
+    <p class="insight" id="insight"></p>
+  </section>
+
+  <!-- REFLECT -->
+  <section class="card locked" id="reflect" aria-labelledby="rq">
+    <p class="eyebrow">Beat 3 · Reflect</p>
+    <h2 id="rq">How long does your organisation take to respond to a moment that matters to your customer? <em>Who has to approve it?</em></h2>
+    <p class="mute small">Pick a real moment from the last year. In a B2B business it might be an outage, a price shock, a regulatory change or a competitor's failure. Count the approvals between the moment and your response, and the hours they took. Set the slider to that time and see where you land. Then write what would have to change for the response to go out inside the window: decision rights, guardrails agreed in advance, or the data the team needs in front of them.</p>
+    <label class="sr" for="note">Your reflection</label>
+    <textarea id="note" placeholder="The moment, how long we took, who approved it, where that put us against the threshold, and what we would change."></textarea>
+    <div class="row"><button class="btn" id="copy">Copy for my Rewiring Workbook</button><span class="toast" id="toast" role="status"></span></div>
+    <textarea id="copybox" rows="6" readonly hidden></textarea>
+  </section>
+
+  <footer class="foot">
+    <p><b style="color:var(--mute)">Illustrative arithmetic, not a forecast.</b> The model treats sharing as a chain: each round of viewers passes the response on to the next, until the audience runs out or the chain dies away. Relevance is assumed to halve at a steady rate after the moment. Real moments fade unevenly, and no single half-life fits every audience; the defaults are chosen to show the shape, not to predict a campaign.</p>
+    <p>The model also leaves out the content itself. A fast response that is off-key or careless can spread just as fast, and do harm. Speed is worth having only inside guardrails agreed in advance.</p>
+  </footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="rewire.xlab6.v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){return {}}}
+function saveLast(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),{last:o,lastAt:new Date().toISOString()})))}catch(e){}}
+const DELAYS=[0.25,0.5,1,2,4,8,12,24,48,72,168,336,672];
+const st={view:"win",pred:null,scn:"b2c"};
+const SCN={
+  b2c:{hl:6,fan:25,shr:6,rel:8,del:2,seed:50,seedLo:3,seedSpan:3,aud:2e7,who:"people",
+    desc:"Illustrative: a consumer brand responds to a cultural moment, such as a big sporting event or a viral conversation. Each share reaches about 25 people. Relevance halves every 6 hours."},
+  b2b:{hl:72,fan:10,shr:15,rel:8,del:7,seed:50,seedLo:2,seedSpan:3,aud:5e5,who:"professionals",
+    desc:"Illustrative: a supplier responds to a disruption across its industry, such as a regulatory change or a supply shock, with practical guidance for clients. Each share reaches about 10 colleagues or peers. The audience is smaller, but the moment lasts longer: relevance halves every 3 days."}
+};
+
+/* ---------- model ---------- */
+function seed(){const c=SCN[st.scn],x=+$("#seed").value;const v=Math.pow(10,c.seedLo+c.seedSpan*x/100);const m=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/m)*m}
+function params(){const c=SCN[st.scn];return {d:DELAYS[+$("#del").value],rel:+$("#rel").value,shr:+$("#shr").value/100,S:seed(),hl:c.hl,fan:c.fan,aud:c.aud,who:c.who}}
+const R0=p=>p.shr*p.fan*p.rel/10;            // at an instant response
+const Rat=(p,d)=>R0(p)*Math.pow(0.5,d/p.hl);
+function cascade(p,R){const rounds=[p.S];let cum=p.S,prev=p.S;
+  for(let g=1;g<=40;g++){const n=Math.max(prev*R*(1-cum/p.aud),0);if(n<1&&g>12)break;rounds.push(n);cum+=n;prev=n}
+  return {rounds,total:cum,earned:cum-p.S}}
+function closes(p){const r=R0(p);return r<=1?null:p.hl*Math.log2(r)}
+
+/* ---------- formatting ---------- */
+function dur(h){if(h<1)return Math.round(h*60)+" minutes";if(h<24){const v=Math.round(h*10)/10;return v+(v===1?" hour":" hours")}const d=h/24;if(d<7){const v=Math.round(d*10)/10;return v+(v===1?" day":" days")}const w=Math.round(d/7*10)/10;return w+(w===1?" week":" weeks")}
+function short(n){if(n>=1e6)return (n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"m";if(n>=1e3)return (n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,"")+"k";return String(Math.round(n))}
+const num=n=>Math.round(n).toLocaleString("en-IN");
+function mult(x){if(x>=100)return Math.round(x)+"×";if(x>=10)return x.toFixed(0)+"×";return x.toFixed(x<1?2:1)+"×"}
+
+/* ---------- chart ---------- */
+let W=640,Hh=380,M={l:56,r:20,t:18,b:42},PW=W-M.l-M.r,PH=Hh-M.t-M.b;
+function sizeChart(){const narrow=($('#chart').parentElement.clientWidth||640)<520;W=narrow?420:640;Hh=narrow?340:380;M={l:narrow?48:56,r:16,t:18,b:42};PW=W-M.l-M.r;PH=Hh-M.t-M.b;$('#chart').setAttribute('viewBox',`0 0 ${W} ${Hh}`)}
+function draw(p){
+  sizeChart();const svg=$("#chart"),R=Rat(p,p.d);let g="";
+  if(st.view==="win"){
+    const lo=Math.log10(0.25),hi=Math.log10(672),x=h=>M.l+PW*(Math.log10(h)-lo)/(hi-lo);
+    const top=Math.max(2,Math.ceil(R0(p)*2)/2),y=v=>M.t+PH*(1-Math.min(v,top)/top);
+    for(let v=0;v<=top+1e-9;v+=top>4?1:0.5){g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${M.l-10}" y="${y(v)+4}" text-anchor="end" fill="var(--faint)" font-family="var(--f-mono)" font-size="12">${v}</text>`}
+    [[0.25,"15m"],[1,"1h"],[6,"6h"],[24,"1d"],[168,"1w"],[672,"4w"]].forEach(([h,l],i,a)=>g+=`<text x="${x(h)}" y="${Hh-M.b+22}" text-anchor="${i===0?"start":i===a.length-1?"end":"middle"}" fill="var(--faint)" font-family="var(--f-mono)" font-size="12">${l}</text>`);
+    // self-sustaining zone
+    g+=`<rect x="${M.l}" y="${M.t}" width="${PW}" height="${y(1)-M.t}" fill="var(--copper)" fill-opacity=".08"/>`;
+    g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y(1)}" y2="${y(1)}" stroke="var(--copper)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+    g+=`<text x="${W-M.r-6}" y="${y(1)-8}" text-anchor="end" fill="var(--copper)" font-family="var(--f-mono)" font-size="12">Self-sustaining above 1</text>`;
+    let d="";for(let i=0;i<=200;i++){const h=Math.pow(10,lo+(hi-lo)*i/200);d+=(i?" L":"M")+x(h).toFixed(1)+","+y(Rat(p,h)).toFixed(1)}
+    g+=`<path d="${d}" fill="none" stroke="var(--steel)" stroke-width="3"/>`;
+    const c=closes(p);if(c!==null&&c>=0.25&&c<=672){g+=`<line x1="${x(c)}" x2="${x(c)}" y1="${y(1)}" y2="${Hh-M.b}" stroke="var(--mute)" stroke-dasharray="1 4" stroke-width="1.4"/>`;
+      const right=x(c)>W-150;g+=`<text x="${x(c)+(right?-6:6)}" y="${Hh-M.b-8}" text-anchor="${right?"end":"start"}" fill="var(--mute)" font-family="var(--f-mono)" font-size="12">Window closes</text>`}
+    g+=`<circle cx="${x(p.d)}" cy="${y(R)}" r="7" fill="${R>=1?"var(--copper)":"var(--paper)"}" stroke="var(--ink)" stroke-width="2"/>`;
+    const rightP=x(p.d)>W-120;g+=`<text x="${x(p.d)+(rightP?-12:12)}" y="${y(R)-12}" text-anchor="${rightP?"end":"start"}" fill="var(--paper)" font-family="var(--f-mono)" font-size="12">You</text>`;
+    $("#legend").innerHTML=`<span><i style="background:var(--steel)"></i>New people each viewer brings, by response time</span><span><i style="background:var(--copper);opacity:.3;height:10px"></i>Self-sustaining: each round bigger than the last</span>`;
+    $("#scaleNote").textContent="The time axis is stretched so that minutes, days and weeks all fit. Relevance falls by the same proportion in every equal stretch of time, so the curve drops steadily, and crosses the threshold sooner than intuition suggests.";
+    $("#unitLabel").textContent="New people each viewer brings, against time to respond";
+    svg.innerHTML=`<desc id="chartDesc">New people each viewer brings falls from ${R0(p).toFixed(2)} at an instant response, halving every ${dur(p.hl)}. At your response time of ${dur(p.d)} it is ${R.toFixed(2)}.</desc>`+g;
+  } else {
+    const cs=cascade(p,R),rs=cs.rounds.slice(0,13),n=rs.length,max=Math.max(...rs)*1.1;
+    const bw=PW/13,x=i=>M.l+bw*i+bw*0.15,y=v=>M.t+PH*(1-v/max);
+    const step=(()=>{const raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/mag;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*mag})();
+    for(let v=0;v<=max;v+=step){g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${M.l-10}" y="${y(v)+4}" text-anchor="end" fill="var(--faint)" font-family="var(--f-mono)" font-size="12">${short(v)}</text>`}
+    rs.forEach((v,i)=>{g+=`<rect x="${x(i)}" y="${y(v)}" width="${bw*0.7}" height="${Math.max(y(0)-y(v),0)}" fill="${i===0?"var(--steel)":"var(--copper)"}"/>`;
+      if(i%2===0||W>500)g+=`<text x="${x(i)+bw*0.35}" y="${Hh-M.b+22}" text-anchor="middle" fill="var(--faint)" font-family="var(--f-mono)" font-size="12">${i===0?"Paid":i}</text>`});
+    $("#legend").innerHTML=`<span><i style="background:var(--steel);height:10px"></i>People you paid to reach</span><span><i style="background:var(--copper);height:10px"></i>People reached by sharing, round by round</span>`;
+    $("#scaleNote").textContent=R>=1?"Above the threshold each round of sharing is bigger than the one before, until the audience starts to run out. The paid audience is only the spark.":"Below the threshold each round is smaller than the last, and the chain dies away. Almost everything you reach, you paid for.";
+    $("#unitLabel").textContent="People reached in each round of sharing";
+    svg.innerHTML=`<desc id="chartDesc">People reached in each round: paid round ${num(p.S)}, then sharing rounds shrinking or growing at ${R.toFixed(2)} new people per viewer.</desc>`+g;
+  }
+}
+
+/* ---------- readouts ---------- */
+function update(){
+  const p=params(),R=Rat(p,p.d),cs=cascade(p,R),m=cs.earned/p.S,c=closes(p);
+  $("#delO").textContent=dur(p.d);$("#delS").textContent="relevance halves every "+dur(p.hl)+" in this scenario";
+  $("#relO").textContent=p.rel+" of 10";$("#shrO").textContent=(+$("#shr").value)+"%";
+  $("#shrS").textContent="of viewers pass it on, each to about "+p.fan+" "+p.who;
+  $("#seedO").textContent=num(p.S);
+  draw(p);
+  $("#rR").textContent=R.toFixed(2);$("#rR").className="v"+(R>=1?" c":"");
+  $("#rRP").textContent=R>=1?"Above 1: every round of sharing is bigger than the one before.":"Below 1: every round is smaller than the last, and the sharing dies away.";
+  $("#rM").textContent=mult(m);
+  $("#rMP").textContent="Total reach "+num(cs.total)+" from "+num(p.S)+" paid."+(cs.total>=p.aud*0.9?" The audience is close to saturated.":"");
+  if(c===null){$("#rW").textContent="Never open";$("#rWP").textContent="Even an instant response stays below the threshold. Relevance or shareability has to rise first.";}
+  else{$("#rW").textContent=dur(c);$("#rWP").textContent=p.d<=c?"You are inside it, with "+dur(c-p.d)+" to spare.":"You responded "+dur(p.d-c)+" after it closed.";}
+  let ins;
+  if(c===null) ins=`Speed alone cannot fix this. <em>Relevance has to come first.</em>`;
+  else if(R>=1) ins=`Speed bought the multiplier. <em>Beyond the paid audience, reach is almost free.</em>`;
+  else ins=`The moment was there. <em>The approvals took it.</em> Respond within ${dur(c)} and each viewer brings more than one new one.`;
+  $("#insight").innerHTML=ins;
+  window._last={p,R,cs,m,c};
+  saveLast({scn:st.scn,d:p.d,rel:p.rel,shr:p.shr,S:p.S,R,mult:m,total:cs.total,close:c});
+}
+
+/* ---------- predict ---------- */
+document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+  if(st.pred!==null)return;st.pred=+b.dataset.o;const right=st.pred===3;
+  document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o===b){o.setAttribute("aria-pressed","true");o.classList.add(right?"right":"wrong")}if(o.dataset.o==="3")o.classList.add("answer")});
+  const r=$("#reveal");r.hidden=false;
+  r.innerHTML=`<h3>${right?"Right. A day sounds short, but it is four half-lives.":"Far less: about 0.08."}</h3>
+   <p class="mute">A day is four half-lives. Relevance falls to a sixteenth, so 1.2 becomes 0.075. At 1.2, every round of sharing is bigger than the last and reach keeps growing on its own. At 0.075, a hundred people you pay to reach bring in about eight more, and the response is effectively an advert.</p>
+   <p class="mute">The content did not change. Only the approval time did. Now play with it, and find where your organisation's response time puts you.</p>`;
+  unlock();try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),{pred:st.pred})))}catch(e){}
+}));
+function unlock(){$("#play").classList.remove("locked");$("#reflect").classList.remove("locked");const bs=document.querySelectorAll("#beats span");bs[0].className="done";bs[1].className="on";bs[2].className=""}
+
+/* ---------- controls ---------- */
+function setScn(k){st.scn=k;const c=SCN[k];$("#rel").value=c.rel;$("#shr").value=c.shr;$("#del").value=c.del;$("#seed").value=c.seed;
+  $("#scnB2C").setAttribute("aria-pressed",k==="b2c");$("#scnB2B").setAttribute("aria-pressed",k==="b2b");$("#scnDesc").textContent=c.desc;update()}
+["del","rel","shr","seed"].forEach(id=>$("#"+id).addEventListener("input",update));
+$("#scnB2C").addEventListener("click",()=>setScn("b2c"));$("#scnB2B").addEventListener("click",()=>setScn("b2b"));
+$("#vWin").addEventListener("click",()=>{st.view="win";$("#vWin").setAttribute("aria-pressed","true");$("#vCas").setAttribute("aria-pressed","false");update()});
+$("#vCas").addEventListener("click",()=>{st.view="cas";$("#vCas").setAttribute("aria-pressed","true");$("#vWin").setAttribute("aria-pressed","false");update()});
+
+/* ---------- reflect ---------- */
+$("#note").addEventListener("focus",()=>{const bs=document.querySelectorAll("#beats span");bs[1].className="done";bs[2].className="on"});
+$("#note").addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),{note:$("#note").value})))}catch(e){}});
+$("#copy").addEventListener("click",()=>{
+  const {p,R,cs,m,c}=window._last;
+  const text=["REWIRE X · X-Lab 6 · The Emotional Multiplier · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),
+    "Inputs: "+(st.scn==="b2b"?"B2B industry-disruption scenario":"consumer cultural-moment scenario")+"; response in "+dur(p.d)+"; relevance "+p.rel+"/10; share rate "+Math.round(p.shr*1000)/10+"% at full relevance; paid audience "+num(p.S),
+    "Each viewer brings "+R.toFixed(2)+" · earned reach "+mult(m)+" paid · total reach "+num(cs.total)+" · window "+(c===null?"never open":"closes after "+dur(c)),
+    "","My reflection:",$("#note").value.trim()||"(not written yet)"].join("\n");
+  const box=$("#copybox");box.value=text;
+  const ok=()=>{$("#toast").textContent="Copied. Paste it into your Rewiring Workbook.";setTimeout(()=>$("#toast").textContent="",3000)};
+  const fb=()=>{box.hidden=false;box.focus();box.select();$("#toast").textContent="Selected. Press Ctrl+C or ⌘C to copy."};
+  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
+});
+window.addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(update,150)});
+
+/* ---------- boot ---------- */
+(function(){const s=load();if(s.note)$("#note").value=s.note;$("#scnDesc").textContent=SCN.b2c.desc;
+  if(typeof s.pred==="number")document.querySelector(`.opt[data-o="${s.pred}"]`).click();update()})();
+</script>
+</body>
+</html>

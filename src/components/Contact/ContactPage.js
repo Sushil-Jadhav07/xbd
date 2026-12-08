@@ -73,7 +73,7 @@ const ContactPage = () => {
             <div className="bg-gray-200 text-white rounded-3xl p-10">
               <h2 className=" text-black text-2xl font-semibold mb-4">Prefer a quick call?</h2>
               <p className="text-gray-800 mb-6">Schedule a discovery call with our advisory team and explore how XBD can support your growth.</p>
-              <Link href="/book-a-call" className="inline-block bg-gradient-to-br from-[#9d7035] to-[#c1a35e] text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-200">Book a call</Link>
+              <Link href="https://xbdconsulting.zohobookings.in/358162000000389048/#/358162000000389048?booknow=true" className="inline-block bg-gradient-to-br from-[#9d7035] to-[#c1a35e] text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-200">Book a call</Link>
             </div>
           </div>
         </div>

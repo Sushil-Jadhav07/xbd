@@ -1,0 +1,100 @@
+/* =====================================================================
+   Visual enhancements on top of the redesign: layered gradients on every
+   band, a slow-drifting glow on the dark bands, gold shimmer on hero
+   accents, richer card hovers, a button sheen, a scroll progress bar,
+   and scroll-reveal (driven by components/xbd/Reveal.js).
+   Everything that moves is switched off for reduced-motion visitors.
+   ===================================================================== */
+
+/* ---------- dark bands: navy depth with a gold and steel glow ---------- */
+.band--dark,.hub .band--dark,.x-hero,.hub .hero,.site-footer{
+  position:relative;isolation:isolate;
+  background:
+    radial-gradient(1100px 520px at 88% -8%,rgba(201,164,92,.16),transparent 62%),
+    radial-gradient(900px 480px at -8% 108%,rgba(111,143,179,.17),transparent 62%),
+    linear-gradient(180deg,#1B2433 0%,#18202E 45%,#121925 100%);
+}
+.site-footer{
+  background:
+    radial-gradient(900px 420px at 100% 0%,rgba(201,164,92,.10),transparent 60%),
+    linear-gradient(180deg,#141C29 0%,#0F1520 100%);
+}
+/* a soft aurora that drifts behind the content */
+.band--dark::before,.x-hero::before,.hub .hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 42% at 22% 28%,rgba(201,164,92,.11),transparent 70%),
+    radial-gradient(34% 40% at 78% 72%,rgba(111,143,179,.13),transparent 70%),
+    radial-gradient(26% 30% at 60% 18%,rgba(226,197,138,.07),transparent 70%);
+  background-size:180% 180%;
+  background-position:0% 0%;
+}
+/* a gold hairline where a dark band begins */
+.band--dark::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(201,164,92,.55) 50%,transparent);
+}
+
+/* ---------- light bands: warm paper with a faint gold wash ---------- */
+.band:not(.band--dark):not(.band--alt),.hub .band:not(.band--dark):not(.band--alt){
+  background:
+    radial-gradient(800px 380px at 100% 0%,rgba(201,164,92,.07),transparent 60%),
+    linear-gradient(180deg,#FAF8F3 0%,var(--paper) 100%);
+}
+.band--alt,.hub .band--alt{
+  background:
+    radial-gradient(700px 360px at 0% 100%,rgba(111,143,179,.08),transparent 60%),
+    linear-gradient(160deg,var(--paper-2) 0%,#F3EEE4 100%);
+}
+
+/* ---------- cards: gradient fills and a lift with a gold edge on hover ---------- */
+.door:not(.door--primary),.outcome-card,.band--dark .card{background:linear-gradient(165deg,#263043 0%,var(--navy-2) 55%,#1D2534 100%)}
+.door--primary{background:linear-gradient(165deg,#FFFDF8 0%,var(--paper) 60%,#EFE8DA 100%)}
+.door:hover,.outcome-card:hover,.band--dark .card:hover{
+  box-shadow:0 26px 50px -26px rgba(0,0,0,.7),0 0 0 1px rgba(201,164,92,.35),0 0 40px -12px rgba(201,164,92,.25);
+}
+.post:hover,.card:hover,.feed__item:hover,.mod:hover,.hub .fmod:hover,.tier:hover{
+  box-shadow:0 26px 48px -28px rgba(24,32,46,.45);
+}
+
+/* ---------- gold buttons: a sheen sweeps across on hover ---------- */
+.btn--gold,.hub .btn--gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#D4B26C 0%,var(--gold) 50%,#B8924A 100%)}
+.btn--gold::after,.hub .btn--gold::after{
+  content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);
+}
+
+/* ---------- scroll progress bar ---------- */
+.xbd-progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;z-index:70;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold),#F3DFB0);transform-origin:0 50%;transform:scaleX(0)}
+
+@media (prefers-reduced-motion:no-preference){
+  .door,.post,.card,.feed__item,.outcome-card,.idea,.mod,.hub .fmod,.term,.tier{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s}
+  .door:hover,.outcome-card:hover,.post:hover,.card:hover,.feed__item:hover,.mod:hover,.hub .fmod:hover,.tier:hover{transform:translateY(-4px)}
+  .band--dark::before,.x-hero::before,.hub .hero::before{animation:xbd-drift 26s ease-in-out infinite alternate}
+
+  /* gold shimmer on the hero accents */
+  .x-hero .h1 em,.hub .hero__mark i{
+    background:linear-gradient(100deg,#C9A45C 0%,#C9A45C 35%,#F6E3B4 50%,#C9A45C 65%,#C9A45C 100%);
+    background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:xbd-shine 7s ease-in-out infinite;
+  }
+
+  .btn--gold:hover::after,.hub .btn--gold:hover::after{animation:xbd-sheen .8s ease-out}
+
+  @supports (animation-timeline:scroll()){
+    .xbd-progress{animation:xbd-progress linear both;animation-timeline:scroll(root)}
+  }
+
+  /* scroll reveal: Reveal.js adds .rv, then .rv-in as each element enters the viewport */
+  .rv{opacity:0;transform:translateY(26px);
+    transition:opacity .8s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 90ms),
+               transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 90ms)}
+  .rv.rv-in{opacity:1;transform:none}
+}
+
+@keyframes xbd-drift{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:40% 100%}}
+@keyframes xbd-shine{0%,20%{background-position:100% 0}80%,100%{background-position:0% 0}}
+@keyframes xbd-sheen{from{left:-60%}to{left:120%}}
+@keyframes xbd-progress{to{transform:scaleX(1)}}

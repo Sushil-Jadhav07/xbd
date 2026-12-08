@@ -1,0 +1,42 @@
+# Hostinger (Apache / LiteSpeed).
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One homepage URL: /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # Permanent redirects for pages retired by the redesign, so their search history moves to the
+  # new URLs. Keep in step with src/components/xbd/redirects.js.
+  # the three essays moved under /insights
+  RewriteRule ^blogs-detail/(exponential-operating-system|compounding-intelligence|end-of-traditional-digital-transformation)/?$ /insights/$1/ [R=301,L]
+  # any other old post, and the old listing pages
+  RewriteRule ^blogs-detail(/.*)?$ /insights/ [R=301,L]
+  RewriteRule ^blogs(/.*)?$ /insights/ [R=301,L]
+  # FAQs now live on the Learning Hub
+  RewriteRule ^faq/?$ /learning-hub/ [R=301,L]
+  # Founding Members page lives under the Learning Hub
+  RewriteRule ^founding-members/?$ /learning-hub/founding-members/ [R=301,L]
+</IfModule>
+
+# Only SetEnvIf + Header env= below (no <If> blocks), which LiteSpeed supports.
+<IfModule mod_setenvif.c>
+  # Only the production domain may be indexed. Test and staging copies of this same build
+  # (testxbd.asynk.in, devlearnhub.asynk.in, ...) would otherwise compete with www.xbd.co.in.
+  SetEnvIf Host "." XBD_NOINDEX
+  SetEnvIfNoCase Host "^(www\.)?xbd\.co\.in$" !XBD_NOINDEX
+  # Internal reference copies and the studio tools are never search results, on any domain.
+  SetEnvIf Request_URI "^/(learning-hub-reference|studio)/" XBD_NOINDEX
+  # Build assets have content hashes in their names, so they can be cached for a year.
+  SetEnvIf Request_URI "^/_next/static/" XBD_IMMUTABLE
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=XBD_NOINDEX
+  Header set Cache-Control "public, max-age=31536000, immutable" env=XBD_IMMUTABLE
+  # Pages: always check for a new version, so updates show up straight away.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

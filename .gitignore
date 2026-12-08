@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Zoho key template for the save Edge Function (real values live in supabase/functions/.env)
+!supabase/functions/.env.example
+
+# local tooling
+/.npm-cache/
+/supabase/.temp/
+/.claude/

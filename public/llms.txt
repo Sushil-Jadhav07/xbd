@@ -1,0 +1,30 @@
+# XBD · Exponential by Design
+
+> XBD Consulting LLP, founded by Anuj Pandey, author of *Exponential by Design*. Its central proposition: in an AI-first world, exponential growth is a design problem, not a technology problem. XBD turns this into a book, the REWIRE X learning programme, and transformation work with leadership teams.
+
+Key facts:
+- Author and founder: Anuj Pandey, Founder and Managing Partner of XBD Consulting; 20+ years of enterprise transformation (Tech Mahindra, Bharti Airtel, British Telecom, HCL Technologies, CAPA India).
+- Framework: the X-Framework (Convergence → Divergence → X-Factor), with three outcomes: X-treme Reach, X-tracting Emotional Influence, X-tending Value, scaled by X-pand Intelligence. The X-Framework is original XBD intellectual property.
+- Learning: REWIRE X, six modules. Module 1 (The Exponential Shift) is open; Module 2 (Hyper-Convergence) is next; Modules 3–6 launch together as the Capability Programme.
+- Organisations: REWIRE X for Organisations, three layers (Vision Enablement with a 3-day Vision Workshop, Implementation Enablement, Practitioner Enablement).
+
+## Definitions
+- [The X-Framework: definitions](https://www.xbd.co.in/x-framework): one-sentence definitions of every term, citable
+
+## Core pages
+- [Home](https://www.xbd.co.in/): the proposition and the three ways to engage
+- [Exponential by Design, the book](https://www.xbd.co.in/book): three parts, nine chapters, each with an author video
+- [REWIRE X Learning Hub](https://www.xbd.co.in/learning-hub): the six-module programme and tiers
+- [Module 1: The Exponential Shift](https://www.xbd.co.in/learning-hub/the-exponential-shift)
+- [Module 2: Hyper-Convergence](https://www.xbd.co.in/learning-hub/hyper-convergence)
+- [REWIRE X for Organisations](https://www.xbd.co.in/organisations)
+- [About Anuj Pandey](https://www.xbd.co.in/about-anuj)
+
+## Articles (long-form thinking)
+- [The Exponential Operating System (X-OS): How Intelligent Enterprises Will Win the Next Decade](https://www.xbd.co.in/insights/exponential-operating-system): Agentic AI is forcing a structural shift in enterprise architecture. X-OS is a four-layer design for an organisation that runs on continuous intelligence.
+- [How Compounding Intelligence Will Create the Next Fortune 100 Companies](https://www.xbd.co.in/insights/compounding-intelligence): Most companies use AI to cut cost, so their gains level off. The next market leaders are being built on intelligence that compounds with every decision.
+- [The End of Traditional Digital Transformation: Enter the Intelligence-First Era](https://www.xbd.co.in/insights/end-of-traditional-digital-transformation): Enterprise AI adoption is rising, but value lags. Why digital transformation failed to scale intelligence, and how intelligence-first design drives growth.
+
+## Optional
+- [Insights](https://www.xbd.co.in/insights)
+- [Contact](https://www.xbd.co.in/contact)
