@@ -3,7 +3,7 @@
 // The choice is stored in localStorage ("xbd.consent" = "granted" | "denied") and can be
 // changed from any element with data-cookie-settings (e.g. "Cookie settings" in the footer).
 
-const GTM_ID = "GTM-N8J7Z4KF";
+const GTM_ID = "GTM-NS33KSHZ"; // keep in step with public/rewire/consent.js
 const SALESIQ_SRC =
   "https://salesiq.zohopublic.in/widget?wc=siqb873a132ae772bbb688d844ed20fce83d43073e76eba16d39cfbdfd1097243b8";
 
