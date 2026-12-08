@@ -251,23 +251,23 @@ export default function Page() {
                     <li>Why traditional linear thinking no longer works, and why exponential is the new normal.</li>
                     <li>The impact of exponential technologies on industries and the wider business ecosystem.</li>
                   </ul>
-                </div><p className="chap__cases"><b>Case studies</b><span>NVIDIA</span> · <span>OpenAI</span> · <span>Google</span></p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/the-exponential-shift/" data-track="book-chapter-module">Module 1 · The Exponential Shift →</Link></div></div>
+                </div><p className="chap__cases"><b>Case studies</b><span>NVIDIA</span> · <span>OpenAI</span> · <span>Google</span></p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/courses/the-exponential-shift/" data-track="book-chapter-module">Module 1 · The Exponential Shift →</Link></div></div>
               <div className="chap" id="ch-2" role="tabpanel" aria-labelledby="tab-ch-2" tabIndex="0" hidden><p className="chap__k">Part I · Visualising the Future &amp; Navigating Disruption</p><h3>Chapter 2 · Converged Horizon</h3> <a className="vid" href="https://www.youtube.com/watch?v=u6BCpX6D-z4" rel="noopener" data-yt="u6BCpX6D-z4" data-yt-inline="" data-title="Chapter 2 · Converged Horizon" aria-label="Play video: Chapter 2 · Converged Horizon">
                   <img src="https://i.ytimg.com/vi/u6BCpX6D-z4/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
                   <span className="vid__play" aria-hidden="true" />
                   <span className="vid__cap"><b>Chapter 2 · Converged Horizon</b><span>Anuj Pandey · Chapter video</span></span>
-                </a> <p className="chap__line">How technologies, data and networks are converging, and what that horizon means for strategy.</p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/the-exponential-shift/" data-track="book-chapter-module">Module 1 · The Exponential Shift →</Link></div></div>
+                </a> <p className="chap__line">How technologies, data and networks are converging, and what that horizon means for strategy.</p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/courses/the-exponential-shift/" data-track="book-chapter-module">Module 1 · The Exponential Shift →</Link></div></div>
               <div className="chap" id="ch-3" role="tabpanel" aria-labelledby="tab-ch-3" tabIndex="0" hidden><p className="chap__k">Part II · Building the Foundation</p><h3>Chapter 3 · Hyper-converged Eco-system</h3> <a className="vid" href="https://www.youtube.com/watch?v=RgfVHx6D3Os" rel="noopener" data-yt="RgfVHx6D3Os" data-yt-inline="" data-title="Chapter 3 · Hyper-converged Eco-system" aria-label="Play video: Chapter 3 · Hyper-converged Eco-system">
                   <img src="https://i.ytimg.com/vi/RgfVHx6D3Os/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
                   <span className="vid__play" aria-hidden="true" />
                   <span className="vid__cap"><b>Chapter 3 · Hyper-converged Eco-system</b><span>Anuj Pandey · Chapter video</span></span>
-                </a> <p className="chap__line">The construct of the hyper-converged ecosystem: designing adaptive, intelligent systems.</p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/hyper-convergence/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div></div>
+                </a> <p className="chap__line">The construct of the hyper-converged ecosystem: designing adaptive, intelligent systems.</p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div></div>
               <div className="chap" id="ch-4" role="tabpanel" aria-labelledby="tab-ch-4" tabIndex="0" hidden>
                 <p className="chap__k">Part II · Building the Foundation</p>
                 <h3>Chapter 4 · The ‘X’ Factor Unveiled</h3>
                 <div className="chap__novid">Chapter video to come</div>
                 <p className="chap__line">Convergence, divergence and the X-Factor: growth that a linear business model cannot replicate.</p>
-                <div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/hyper-convergence/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div>
+                <div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div>
               </div>
               <div className="chap" id="ch-5" role="tabpanel" aria-labelledby="tab-ch-5" tabIndex="0" hidden><p className="chap__k">Part II · Building the Foundation</p><h3>Chapter 5 · ‘X’-treme Reach</h3> <a className="vid" href="https://www.youtube.com/watch?v=e786Hv2nM9A" rel="noopener" data-yt="e786Hv2nM9A" data-yt-inline="" data-title="Chapter 5 · X-treme Reach" aria-label="Play video: Chapter 5 · X-treme Reach">
                   <img src="https://i.ytimg.com/vi/e786Hv2nM9A/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
@@ -344,7 +344,7 @@ export default function Page() {
             <h2 className="h2">The book explains why. REWIRE X builds how.</h2>
             <p className="lede">REWIRE X turns the book's ideas into a structured journey of cases, exercises and application. Start with Module 1, The Exponential Shift, and watch the first lessons free.</p>
             <p className="price-line" style={{ color: "var(--mute-dark)" }}>Module 1 from <b data-price-now="explore" style={{ color: "var(--paper)" }}>₹1,249</b><span data-founding-note="" hidden style={{ color: "var(--gold)" }} /></p>
-            <div className="actions"><Link className="btn btn--gold" href="/rewirex/the-exponential-shift/" data-track="book-bridge-m1">Start REWIRE X Module 1</Link> <Link className="link" href="/rewirex/">See the Learning Hub →</Link></div>
+            <div className="actions"><Link className="btn btn--gold" href="/courses/the-exponential-shift/" data-track="book-bridge-m1">Start REWIRE X Module 1</Link> <Link className="link" href="/rewirex/">See the Learning Hub →</Link></div>
           </div> <Link className="x-cover" href="/courses/the-exponential-shift/#content" data-cover="MODULE 1" data-cover-sub="The Exponential Shift" aria-label="Free lessons from Module 1" data-track="book-bridge-cover" /></div>
       </section>
       <section className="band band--alt" id="chapter">

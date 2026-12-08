@@ -11,14 +11,14 @@ window.REWIRE = {
 
   /* ---------- Page addresses ----------
      Relative file names work as delivered. On the live site, swap them for
-     your clean routes, e.g. "/rewirex/", "/rewirex/the-exponential-shift". */
+     your clean routes, e.g. "/rewirex/", "/courses/the-exponential-shift/". */
   urls: {
     hub: "/rewirex/",
-    m1:  "/rewirex/the-exponential-shift/",
+    m1:  "/courses/the-exponential-shift/",
     founding: "/rewirex/founding-members/",
     // Course landing page (enrol + checkout): every "start / enrol / watch the lesson" button for Module 1.
     course: "/courses/the-exponential-shift/",
-    m2:  "/rewirex/hyper-convergence/",
+    m2:  "/rewirex/",
     bookCall:      "https://xbdconsulting.zohobookings.in/358162000000389048/#/358162000000389048?booknow=true",
     assessment:    "https://assessment-xbd.replit.app/",
     book:          "https://www.xbd.co.in/book",
