@@ -21,7 +21,7 @@ const fallbackData = {
     },
     secondaryButton: {
       text: 'Go to assessments',
-      link: '/learning-hub'
+      link: '/rewirex'
     }
   },
   categories: ['All', 'AI Systems', 'Go-To-Market', 'Leadership', 'Playbooks', 'Case Studies'],

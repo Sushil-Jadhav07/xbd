@@ -63,6 +63,7 @@ function enquiryForms(R, page) {
       new FormData(f).forEach((v, k) => { data[k] = v; });
       data.kind = "enquiry";
       data.page_url = location.href;
+      Object.assign(data, (window.XBD && window.XBD.formMeta ? window.XBD.formMeta() : {}));
       if (!ep) { msg.className = "form__msg is-err"; msg.textContent = "This form is not connected yet. Please email anuj@xbd.co.in."; return; }
       btn.disabled = true; btn.textContent = "Sending…";
       fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })

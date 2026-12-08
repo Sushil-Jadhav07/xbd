@@ -9,7 +9,7 @@ import { URLS } from "./links";
 const NAV = [
   { href: "/x-framework/", label: "X-Framework" },
   { href: "/book/", label: "Book" },
-  { href: "/learning-hub/", label: <>REWIRE <i>X</i></>, className: "nav__rx" },
+  { href: "/rewirex/", label: <>REWIRE <i>X</i></>, className: "nav__rx" },
   { href: "/organisations/", label: "For Organisations" },
   { href: "/insights/", label: "Insights" },
   { href: "/about-anuj/", label: "About" },

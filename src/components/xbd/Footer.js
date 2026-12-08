@@ -7,9 +7,9 @@ const COLUMNS = [
     title: "Learn",
     links: [
       { href: "/book/", label: "Exponential by Design, the book" },
-      { href: "/learning-hub/", label: "REWIRE X Learning Hub" },
-      { href: "/learning-hub/the-exponential-shift/", label: "Module 1 · The Exponential Shift" },
-      { href: "/learning-hub/hyper-convergence/", label: "Module 2 · Hyper-Convergence" },
+      { href: "/rewirex/", label: "REWIRE X Learning Hub" },
+      { href: "/rewirex/the-exponential-shift/", label: "Module 1 · The Exponential Shift" },
+      { href: "/rewirex/hyper-convergence/", label: "Module 2 · Hyper-Convergence" },
       { href: "/courses/the-exponential-shift/#content", label: "Free lessons" },
     ],
   },

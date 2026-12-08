@@ -11,20 +11,20 @@ window.REWIRE = {
 
   /* ---------- Page addresses ----------
      Relative file names work as delivered. On the live site, swap them for
-     your clean routes, e.g. "/learning-hub/", "/learning-hub/the-exponential-shift". */
+     your clean routes, e.g. "/rewirex/", "/rewirex/the-exponential-shift". */
   urls: {
-    hub: "/learning-hub/",
-    m1:  "/learning-hub/the-exponential-shift/",
-    founding: "/learning-hub/founding-members/",
+    hub: "/rewirex/",
+    m1:  "/rewirex/the-exponential-shift/",
+    founding: "/rewirex/founding-members/",
     // Course landing page (enrol + checkout): every "start / enrol / watch the lesson" button for Module 1.
     course: "/courses/the-exponential-shift/",
-    m2:  "/learning-hub/hyper-convergence/",
+    m2:  "/rewirex/hyper-convergence/",
     bookCall:      "https://xbdconsulting.zohobookings.in/358162000000389048/#/358162000000389048?booknow=true",
     assessment:    "https://assessment-xbd.replit.app/",
     book:          "https://www.xbd.co.in/book",
     freeIntro:     "#",            // [Registration link for the free 12-minute introduction]
     studentPricing:"",             // [Student verification form] empty = no link
-    capabilityWaitlist: "https://www.xbd.co.in/learning-hub" // [Modules 3–6 waitlist form]
+    capabilityWaitlist: "https://www.xbd.co.in/rewirex" // [Modules 3–6 waitlist form]
   },
 
   /* ---------- Founding Members (approved brief, 3 December 2026) ----------
@@ -34,7 +34,7 @@ window.REWIRE = {
      prices on its own. If all 50 places go earlier, set on:false that day.
      The SAME prices must be set in Graphy, or buyers see a different price at checkout.
      If the window moves (e.g. 7 to 20 December), change `starts`, `ends` and `untilText`
-     here, and the dates on /learning-hub/founding-members/ and the Module 2 page. */
+     here, and the dates on /rewirex/founding-members/ and the Module 2 page. */
   founding: {
     on: true,
     label: "Founding Member price",
@@ -46,7 +46,7 @@ window.REWIRE = {
     placesTaken: null,    // PLACES_TAKEN: set daily from Graphy (e.g. 12 → "12 of 50 places taken"); null hides it
     starts: "2026-12-05T00:00:00+05:30",
     ends: "2026-12-18T23:59:59+05:30",
-    page: "/learning-hub/founding-members/"
+    page: "/rewirex/founding-members/"
   },
 
   /* ---------- Trust layer ---------- */
@@ -125,7 +125,10 @@ window.REWIRE = {
       minutes: 140,
       graphy: {
         courseUrl: "/courses/the-exponential-shift/",   // course landing page; it links on to Graphy
-        checkout: { explore: "", engage: "" }   // [Graphy checkout link per tier]
+        checkout: {   // Graphy checkout link per tier: the plan buttons go straight here
+          explore: "https://rewirex.xbd.co.in/t/p/checkout/V4/course/6a883395ab9eabe2469d8d14/p1?callback_url=/courses/6a883395ab9eabe2469d8d14",
+          engage:  "https://rewirex.xbd.co.in/t/p/checkout/V4/course/6ae5c29a61233bef440885da/p1?callback_url=/courses/6ae5c29a61233bef440885da"
+        }
       },
       waitlistUrl: "",
       /* 60–90 s face-to-camera trailer shown in the hero. null = the hero keeps the
@@ -167,7 +170,7 @@ window.REWIRE = {
         courseUrl: "",             // [Graphy course page for Module 2]
         checkout: { explore: "", engage: "", design: "" }
       },
-      waitlistUrl: "https://www.xbd.co.in/learning-hub", // [Module 2 waitlist form]
+      waitlistUrl: "https://www.xbd.co.in/rewirex", // [Module 2 waitlist form]
       trailer: null,
       previews: [
         { id: "A1", section: "Section 1 · The hyper-converged economy",

@@ -15,9 +15,14 @@
   RewriteRule ^blogs-detail(/.*)?$ /insights/ [R=301,L]
   RewriteRule ^blogs(/.*)?$ /insights/ [R=301,L]
   # FAQs now live on the Learning Hub
-  RewriteRule ^faq/?$ /learning-hub/ [R=301,L]
+  RewriteRule ^faq/?$ /rewirex/ [R=301,L]
   # Founding Members page lives under the Learning Hub
-  RewriteRule ^founding-members/?$ /learning-hub/founding-members/ [R=301,L]
+  RewriteRule ^founding-members/?$ /rewirex/founding-members/ [R=301,L]
+  # The Learning Hub moved from /learning-hub to /rewirex (December 2026)
+  RewriteRule ^learning-hub/?$ /rewirex/ [R=301,L]
+  RewriteRule ^learning-hub/(.+)$ /rewirex/$1 [R=301,L]
+  # Short link used in social posts and UTM examples
+  RewriteRule ^rewire/?$ /rewirex/the-exponential-shift/ [R=301,L]
 </IfModule>
 
 # Only SetEnvIf + Header env= below (no <If> blocks), which LiteSpeed supports.

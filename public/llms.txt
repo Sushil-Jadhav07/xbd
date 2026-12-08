@@ -14,9 +14,9 @@ Key facts:
 ## Core pages
 - [Home](https://www.xbd.co.in/): the proposition and the three ways to engage
 - [Exponential by Design, the book](https://www.xbd.co.in/book): three parts, nine chapters, each with an author video
-- [REWIRE X Learning Hub](https://www.xbd.co.in/learning-hub): the six-module programme and tiers
-- [Module 1: The Exponential Shift](https://www.xbd.co.in/learning-hub/the-exponential-shift)
-- [Module 2: Hyper-Convergence](https://www.xbd.co.in/learning-hub/hyper-convergence)
+- [REWIRE X Learning Hub](https://www.xbd.co.in/rewirex): the six-module programme and tiers
+- [Module 1: The Exponential Shift](https://www.xbd.co.in/rewirex/the-exponential-shift)
+- [Module 2: Hyper-Convergence](https://www.xbd.co.in/rewirex/hyper-convergence)
 - [REWIRE X for Organisations](https://www.xbd.co.in/organisations)
 - [About Anuj Pandey](https://www.xbd.co.in/about-anuj)
 

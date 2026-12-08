@@ -98,6 +98,11 @@ Deno.serve(async (req) => {
     page_url: str(body.page_url, 500) ?? str(req.headers.get("referer"), 500),
     user_agent: str(req.headers.get("user-agent"), 500),
   };
+  // Campaign attribution from the site (first and last utm_* tags seen), forms only.
+  const utm = {
+    utm_first: str(body.utm_first, 500),
+    utm_last: str(body.utm_last, 500),
+  };
 
   // ---------- studio pages ----------
   if (body.kind === "studio") {
@@ -136,6 +141,7 @@ Deno.serve(async (req) => {
       consent: yes(body.consent),
       marketing_opt_in: yes(body.marketing),
       ...meta,
+      ...utm,
     };
     const { data, error } = await db.from(table).insert(row).select("id").single();
     if (error) return reply(500, { error: "save failed" });
@@ -163,6 +169,7 @@ Deno.serve(async (req) => {
       detail: str(body.detail, 500),
       ...(newsletter ? {} : { phone }),
       ...meta,
+      ...utm,
     }).select("id").single();
     if (error) return reply(500, { error: "save failed" });
     // Footer newsletter -> newsletter list; free chapter / lessons / glossary / pre-register -> leads list.

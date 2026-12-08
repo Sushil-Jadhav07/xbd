@@ -5,7 +5,7 @@ import whyDesignThumb from "@/asset/whydesign.webp";
 
 export const metadata = {
   "title": "XBD · Exponential by Design | Anuj Pandey",
-  "description": "Exponential growth in an AI-first world is a design problem. The book, the REWIRE X learning programme and the transformation practice of Anuj Pandey and XBD Consulting.",
+  "description": "Exponential growth in an AI-first world is a design problem. The book, the REWIRE X programme and the XBD practice of Anuj Pandey.",
   "alternates": {
     "canonical": "https://www.xbd.co.in/"
   },
@@ -13,7 +13,7 @@ export const metadata = {
     "type": "website",
     "siteName": "XBD · Exponential by Design",
     "title": "XBD · Exponential by Design | Anuj Pandey",
-    "description": "Exponential growth in an AI-first world is a design problem. The book, the REWIRE X learning programme and the transformation practice of Anuj Pandey and XBD Consulting.",
+    "description": "Exponential growth in an AI-first world is a design problem. The book, the REWIRE X programme and the XBD practice of Anuj Pandey.",
     "url": "https://www.xbd.co.in/",
     "images": [
       "https://www.xbd.co.in/og/home.png"
@@ -37,7 +37,7 @@ export default function Page() {
             <h1 className="h1">Exponential growth is a <em>design</em> problem.</h1>
             <p className="x-hero__sub">Every competitor can now buy the same AI. Very few have an organisation designed to compound on it. XBD helps leaders and leadership teams design that organisation, through a book, a learning programme and a transformation practice built on one framework.</p>
           </div>
-          <div className="doors"><Link className="door" href="/book/" data-track="door-book"><span className="door__verb">Read · The idea</span> <span className="door__name">Exponential by Design</span> <span className="door__desc">The mental model. Why some organisations compound in an AI-first world while others only grow, and what they design differently.</span> <span className="door__meta">The book · Hardcover &amp; eBook</span> <span className="door__go">Explore the book →</span></Link> <Link className="door door--primary" href="/courses/the-exponential-shift/" data-track="door-rewire"><span className="door__verb">Learn · The capability</span> <span className="door__name">REWIRE <i>X</i></span> <span className="door__desc">Six modules that turn the book into capability, one assumption at a time. Module 1, The Exponential Shift, is open now with free lessons.</span> <span className="door__meta"><span data-m1="lessons">42</span> lessons · <span data-m1="minutes">140</span> min · from <b data-price-now="explore">₹5,000</b></span> <span className="door__go">Start with Module 1 →</span></Link> <Link className="door" href="/organisations/" data-track="door-org"><span className="door__verb">Transform · The organisation</span> <span className="door__name">REWIRE <i>X</i> for Organisations</span> <span className="door__desc">For leadership teams redesigning the business. From a vision reset to an organisation of AI practitioners, in three layers.</span> <span className="door__meta">3-day Vision Workshop · Three layers</span> <span className="door__go">Explore the programme →</span></Link></div>
+          <div className="doors"><Link className="door" href="/book/" data-track="door-book"><span className="door__verb">Read · The idea</span> <span className="door__name">Exponential by Design</span> <span className="door__desc">The mental model. Why some organisations compound in an AI-first world while others only grow, and what they design differently.</span> <span className="door__meta">The book · Hardcover &amp; eBook</span> <span className="door__go">Explore the book →</span></Link> <Link className="door door--primary" href="/courses/the-exponential-shift/" data-track="door-rewire"><span className="door__verb">Learn · The capability</span> <span className="door__name">REWIRE <i>X</i></span> <span className="door__desc">Six modules that turn the book into capability, one assumption at a time. Module 1, The Exponential Shift, is open now with free lessons.</span> <span className="door__meta"><span data-m1="lessons">42</span> lessons · <span data-m1="minutes">140</span> min · from <b data-price-now="explore">₹1,249</b></span> <span className="door__go">Start with Module 1 →</span></Link> <Link className="door" href="/organisations/" data-track="door-org"><span className="door__verb">Transform · The organisation</span> <span className="door__name">REWIRE <i>X</i> for Organisations</span> <span className="door__desc">For leadership teams redesigning the business. From a vision reset to an organisation of AI practitioners, in three layers.</span> <span className="door__meta">3-day Vision Workshop · Three layers</span> <span className="door__go">Explore the programme →</span></Link></div>
           <p className="note mt-m">Not sure where your organisation stands? <a data-url="assessment" data-track="hero-assessment" href="https://assessment-xbd.replit.app/">Take the Exponential by Design Maturity Assessment →</a></p>
           <div className="hero-video"><a className="vid vid--feature" href="https://www.youtube.com/watch?v=NSDEovfKwXc" rel="noopener" data-yt="NSDEovfKwXc" data-yt-inline="" data-title="Why Exponential by Design" aria-label="Play video: Why Exponential by Design">
               <img src="https://i.ytimg.com/vi/NSDEovfKwXc/maxresdefault.jpg" alt="" loading="lazy" decoding="async" />
@@ -341,8 +341,8 @@ export default function Page() {
               <div><b>16</b><span>companies</span></div>
               <div><b>Cert.</b><span>on completion</span></div>
             </div>
-            <p className="price-line">From <b data-price-now="explore">₹5,000</b><span data-founding-note="" hidden /></p>
-            <div className="actions"><Link className="btn btn--navy" href="/courses/the-exponential-shift/#content" data-track="spot-free-lessons">▶ Watch the free lessons</Link> <Link className="btn btn--line" href="/learning-hub/" data-track="spot-hub">See all six modules</Link></div>
+            <p className="price-line">From <b data-price-now="explore">₹1,249</b><span data-founding-note="" hidden /></p>
+            <div className="actions"><Link className="btn btn--navy" href="/courses/the-exponential-shift/#content" data-track="spot-free-lessons">▶ Watch the free lessons</Link> <Link className="btn btn--line" href="/rewirex/" data-track="spot-hub">See all six modules</Link></div>
             <ol className="journey" aria-label="The six REWIRE X modules">
               <li className="on"><b>01 · OPEN</b>Growth</li>
               <li className="next"><b>02 · NEXT</b>The market</li>

@@ -57,7 +57,7 @@ const ComingSoon = ({
         const res = await fetch("https://pfhbikkeyphmbmybfbuh.supabase.co/functions/v1/save", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind: "lead", source: "community-preregister", module: "community", email, phone, page_url: location.href }),
+          body: JSON.stringify({ kind: "lead", source: "community-preregister", module: "community", email, phone, page_url: location.href, ...(window.XBD && window.XBD.formMeta ? window.XBD.formMeta() : {}) }),
         });
         if (!res.ok) throw new Error("save failed: " + res.status);
       }

@@ -10,7 +10,7 @@ import { FaSquareXTwitter } from "react-icons/fa6";
 const Footer = () => {
   const navItems = [
     { name: 'Book', href: '/book' },
-    { name: 'Learning Hub', href: '/learning-hub' },
+    { name: 'Learning Hub', href: '/rewirex' },
     { name: 'About Anuj', href: '/about-anuj' },
     { name: 'FAQ', href: '/faq' },
     // { name: 'Work with Anuj', href: '/work' },

@@ -1,5 +1,5 @@
 /* Shared behaviour for the standalone REWIRE X landing pages
-   (/learning-hub/founding-members/ and /learning-hub/hyper-convergence/).
+   (/rewirex/founding-members/ and /rewirex/hyper-convergence/).
    - [data-countdown="<ISO time>"]  fills [data-cd="d|h|m|s"] inside it, and every
      [data-cd-inline] on the page; when time is up, elements with [data-cd-open] hide and
      [data-cd-closed] show.
@@ -125,10 +125,10 @@
       fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: JSON.stringify(Object.assign({
           kind: "lead", source: f.getAttribute("data-lead"), module: f.getAttribute("data-module") || null,
           email: email, page_url: location.href, xbd_trap: f.xbd_trap ? f.xbd_trap.value : ""
-        })
+        }, (window.XBD && window.XBD.formMeta ? window.XBD.formMeta() : {})))
       }).then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
         var done = f.getAttribute("data-done") && document.querySelector(f.getAttribute("data-done"));

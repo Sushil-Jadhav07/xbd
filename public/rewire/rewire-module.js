@@ -222,7 +222,7 @@
     if (!ep) { note.textContent = "Not connected yet: your developer links this form to Mailchimp (README 4a)."; return; }
     var btn = f.querySelector("button"); btn.disabled = true; btn.textContent = "Sending…";
     fetch(ep, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "lead", page_url: location.href, email: email, source: f.getAttribute("data-source"), module: f.getAttribute("data-module"), detail: f.getAttribute("data-detail") }) })
+      body: JSON.stringify(Object.assign({ kind: "lead", page_url: location.href, email: email, source: f.getAttribute("data-source"), module: f.getAttribute("data-module"), detail: f.getAttribute("data-detail") }, (window.XBD && window.XBD.formMeta ? window.XBD.formMeta() : {}))) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () {
         R.track("rewire_lead", { source: f.getAttribute("data-source"), module: f.getAttribute("data-module") });

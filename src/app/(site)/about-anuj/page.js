@@ -71,7 +71,7 @@ export default function Page() {
               <p className="card__t">Exponential by Design</p>
               <p className="card__d">The book that sets out the argument and the X-Framework.</p>
               <span className="card__go">The book →</span>
-            </Link> <Link className="card" href="/learning-hub/">
+            </Link> <Link className="card" href="/rewirex/">
               <span className="card__k">Teaches</span>
               <p className="card__t">REWIRE X</p>
               <p className="card__d">Six modules that turn the book into capability for leaders and students.</p>
