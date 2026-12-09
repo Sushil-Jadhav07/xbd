@@ -13,8 +13,29 @@ const TARGETS = [
   ".x-lead", ".prose", ".mod", ".fmod", ".foot__letter",
 ].join(",");
 
+/* Scroll progress bar. Set from a scroll listener rather than a CSS scroll-driven animation
+   (animation-timeline: scroll()), which crashed Chrome tabs on first load. */
+function useProgressBar(pathname) {
+  useEffect(() => {
+    const bar = document.querySelector(".xbd-progress");
+    if (!bar) return;
+    const paint = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) + ")";
+    };
+    paint();
+    window.addEventListener("scroll", paint, { passive: true });
+    window.addEventListener("resize", paint);
+    return () => {
+      window.removeEventListener("scroll", paint);
+      window.removeEventListener("resize", paint);
+    };
+  }, [pathname]);
+}
+
 export default function Reveal() {
   const pathname = usePathname();
+  useProgressBar(pathname);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
