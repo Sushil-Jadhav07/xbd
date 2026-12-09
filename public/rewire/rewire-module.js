@@ -434,6 +434,18 @@
         if (h.querySelector(".xw-hero")) return;
         h.insertAdjacentHTML("afterbegin", XJ("xw-hero"));
         requestAnimationFrame(function () { h.classList.add("wired"); });
+        /* Home hero: sit the junction above the three doors, its bottom fifth over the cards. */
+        var doors = h.querySelector(".doors"), svg = h.querySelector(".xw-hero");
+        if (doors && svg) {
+          var place = function () {
+            var top = doors.getBoundingClientRect().top - h.getBoundingClientRect().top;
+            svg.style.transform = "none";
+            svg.style.top = Math.round(top - svg.getBoundingClientRect().height * 0.8) + "px";
+          };
+          place();
+          if (window.ResizeObserver) new ResizeObserver(place).observe(h);
+          else window.addEventListener("resize", place);
+        }
       });
       document.querySelectorAll("[data-xmark]").forEach(function (el) { el.innerHTML = MARK; });
     }

@@ -137,12 +137,12 @@ export default function Page() {
               <p className="drv__d">Fall in the cost of GPT-3.5-level inference in about 18 months, to October 2024.</p>
             </div>
             <div className="drv" style={{ "--i": "1" }}>
-              <p className="drv__n"><span data-count="5" data-dec="0">5</span><small> mo</small></p>
+              <p className="drv__n"><span data-count="5" data-dec="0">5</span><small> months</small></p>
               <p className="drv__l">compute doubling</p>
               <p className="drv__d">Training compute for notable AI models doubles about every five months.</p>
             </div>
             <div className="drv" style={{ "--i": "2" }}>
-              <p className="drv__n"><span data-count="8" data-dec="0">8</span><small> mo</small></p>
+              <p className="drv__n"><span data-count="8" data-dec="0">8</span><small> months</small></p>
               <p className="drv__l">data doubling</p>
               <p className="drv__d">Datasets used to train large language models double about every eight months.</p>
             </div>
