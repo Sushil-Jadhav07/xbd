@@ -304,7 +304,7 @@ Founding Members invitation closes in <span style="display: inline-flex; margin:
 <span style="flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #6A6F7A">{{k.tagLabel}}</span>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A4F5A">{{k.line}}</p>
-<sc-if value="{{k.free}}" hint-placeholder-val="{{false}}"><a href="https://anujpandey3732.graphy.com/l/8Y4sawf" style="align-self: flex-start; margin-top: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; background: #C9A45C; color: #18202E; padding: 4px 9px; text-decoration: none">▶ Watch free</a></sc-if>
+<sc-if value="{{k.free}}" hint-placeholder-val="{{false}}"><a href="https://youtu.be/{{k.vid}}" data-yt="{{k.vid}}" data-yt-title="{{k.name}} · free case" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; background: #C9A45C; color: #18202E; padding: 4px 9px; text-decoration: none">▶ Watch free</a></sc-if>
 </div>
 </sc-for>
 </div>
@@ -588,7 +588,7 @@ class Component extends DCLogic {
 
     const CASES = [
       { name: 'NVIDIA', tag: 'B2B', line: 'Two lessons follow one company from mindset to metrics: how a chip maker designed itself into the centre of the AI economy.', f: 1 },
-      { name: 'Shein vs Zara', tag: 'B2C', line: 'How a challenger out-designed the company that defined fast fashion.', f: 2, free: true },
+      { name: 'Shein vs Zara', tag: 'B2C', line: 'How a challenger out-designed the company that defined fast fashion.', f: 2, free: true, vid: 'zLde2ZxWPJY' },
       { name: 'John Deere', tag: 'B2B', line: 'How an equipment maker became an exponential enterprise.', f: 3 },
       { name: 'Nubank', tag: 'B2C', line: 'A bank built without branches, and why its architecture became its advantage.', f: 4 },
       { name: 'Ocado', tag: 'B2B', line: 'Intelligence as the engine of the business, not an add-on to it.', f: 5 },
