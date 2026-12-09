@@ -1,7 +1,5 @@
 import Link from "next/link";
 import SiteScripts from "@/components/xbd/SiteScripts";
-import networkThumb from "@/asset/network.webp";
-import whyDesignThumb from "@/asset/whydesign.webp";
 
 export const metadata = {
   "title": "XBD · Exponential by Design | Anuj Pandey",
@@ -171,12 +169,12 @@ export default function Page() {
           </div>
           <div className="ideas">
             <article className="idea">
-              <a className="vid" rel="noopener" aria-label="Watch: The power of networks" href="https://www.youtube.com/watch?v=6UFKW6JwzGk" data-yt="6UFKW6JwzGk" data-yt-inline=""><img src={whyDesignThumb.src} alt="" loading="lazy" decoding="async" /><span className="vid__play" aria-hidden="true" /><span className="vid__cap"><b>The power of networks</b><span>Anuj Pandey · video</span></span></a>
+              <a className="vid" rel="noopener" aria-label="Watch: The power of networks" href="https://www.youtube.com/watch?v=6UFKW6JwzGk" data-yt="6UFKW6JwzGk" data-yt-inline=""><img src="https://i.ytimg.com/vi/6UFKW6JwzGk/maxresdefault.jpg" alt="" loading="lazy" decoding="async" /><span className="vid__play" aria-hidden="true" /><span className="vid__cap"><b>The power of networks</b><span>Anuj Pandey · video</span></span></a>
               <h3 className="idea__t">Network power</h3>
               <p className="idea__d">Converged systems connected so that every move extends reach and speeds up the next one.</p>
             </article>
             <article className="idea">
-              <a className="vid" rel="noopener" aria-label="Watch: Why by design?" href="https://www.youtube.com/watch?v=j2s7t_bNa3Q" data-yt="j2s7t_bNa3Q" data-yt-inline=""><img src={networkThumb.src} alt="" loading="lazy" decoding="async" /><span className="vid__play" aria-hidden="true" /><span className="vid__cap"><b>Why by design?</b><span>Anuj Pandey · video</span></span></a>
+              <a className="vid" rel="noopener" aria-label="Watch: Why by design?" href="https://www.youtube.com/watch?v=j2s7t_bNa3Q" data-yt="j2s7t_bNa3Q" data-yt-inline=""><img src="https://i.ytimg.com/vi/j2s7t_bNa3Q/maxresdefault.jpg" alt="" loading="lazy" decoding="async" /><span className="vid__play" aria-hidden="true" /><span className="vid__cap"><b>Why by design?</b><span>Anuj Pandey · video</span></span></a>
               <h3 className="idea__t">Design at the core</h3>
               <p className="idea__d">Exponential growth is designed into how the company works, so growth is deliberate rather than luck.</p>
             </article>
