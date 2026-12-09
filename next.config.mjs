@@ -8,7 +8,7 @@ const nextConfig = {
     async rewrites() {
       return [
         ...['studio', 'courses'].map((dir) => ({ source: `/${dir}/:path+/`, destination: `/${dir}/:path+/index.html` })),
-        ...['/rewirex/founding-members/'].map((p) => ({ source: p, destination: `${p}index.html` })),
+        ...['/rewirex/founding-members/', '/rewirex/hyper-convergence/'].map((p) => ({ source: p, destination: `${p}index.html` })),
       ];
     },
   }),

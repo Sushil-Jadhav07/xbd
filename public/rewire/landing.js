@@ -1,5 +1,5 @@
 /* Shared behaviour for the standalone REWIRE X landing pages
-   (/rewirex/founding-members/).
+   (/rewirex/founding-members/ and /rewirex/hyper-convergence/).
    - [data-countdown="<ISO time>"]  fills [data-cd="d|h|m|s"] inside it, and every
      [data-cd-inline] on the page; when time is up, elements with [data-cd-open] hide and
      [data-cd-closed] show.

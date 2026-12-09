@@ -70,14 +70,14 @@ export default function Page() {
                   <p className="fmod__meta"><span data-m1="lessons">42</span> lessons · <span data-m1="minutes">140</span> min · 16 companies · from <b data-price-now="explore">₹1,249</b></p>
                   <div className="actions"><a className="btn btn--gold" data-url="course" href="/courses/the-exponential-shift/">Start learning →</a><a className="btn btn--line" data-href="course" data-hash="content" href="/courses/the-exponential-shift/#content">▶ Free lessons</a></div>
                 </div></article>
-              <article className="fmod"><a className="fmod__art" data-href="m2" href="/rewirex/" aria-label="Hyper-convergence">
+              <article className="fmod"><a className="fmod__art" data-href="m2" href="/rewirex/hyper-convergence/" aria-label="Hyper-convergence">
                   <div data-cover="MODULE 2" data-cover-sub="The market" />
                 </a> <div className="fmod__body">
                   <p className="fmod__k"><span>Module 2 · The market</span><span className="fmod__badge is-soon" data-m2-badge="">Coming next</span></p>
                   <h3>Hyper-convergence</h3>
                   <p className="fmod__d">Rewire how you see the consumer, the product and the experience, and the four networks that make growth compound.</p>
                   <p className="fmod__meta">41 lessons · 3 rewires · 5 cases</p>
-                  <div className="actions"><a className="btn btn--navy" data-href="m2" href="/rewirex/" data-m2-cta="">Preview the module →</a></div>
+                  <div className="actions"><a className="btn btn--navy" data-href="m2" href="/rewirex/hyper-convergence/" data-m2-cta="">Preview the module →</a></div>
                 </div></article>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function Page() {
             <div className="phases">
               <div className="phase phase--1">
                 <div className="phase__head"><span className="phase__num">PHASE 1</span><span className="phase__name">Visualise &amp; Navigate</span></div>
-                <div className="phase__mods"><a className="mod" data-mod="m1" href="/courses/the-exponential-shift/"><div className="mod__top"><span className="mod__n">01</span><span className="mod__badge" data-badge="">OPEN NOW</span></div> <span className="mod__kicker">AWARENESS</span> <h3 className="mod__t">The Exponential Shift</h3><p className="mod__d">Rewire how you see growth: why it has become a design question.</p><p className="mod__rw"><s>Growth adds resources</s><b>→ Growth compounds on what the system learns</b></p> <span className="mod__pv" data-pv-count="" /> <span className="mod__cta" data-cta="">See the module →</span></a> <a className="mod" data-mod="m2" href="/rewirex/"><div className="mod__top"><span className="mod__n">02</span><span className="mod__badge" data-badge="">COMING NEXT</span></div> <span className="mod__kicker">REFRAMING</span> <h3 className="mod__t">Hyper­convergence</h3><p className="mod__d">Rewire how you see the market: the consumer, the product and the experience.</p><p className="mod__rw"><s>Three things, managed separately</s><b>→ One system, wired for intelligence</b></p> <span className="mod__pv" data-pv-count="" /> <span className="mod__cta" data-cta="">Preview the module →</span></a></div>
+                <div className="phase__mods"><a className="mod" data-mod="m1" href="/courses/the-exponential-shift/"><div className="mod__top"><span className="mod__n">01</span><span className="mod__badge" data-badge="">OPEN NOW</span></div> <span className="mod__kicker">AWARENESS</span> <h3 className="mod__t">The Exponential Shift</h3><p className="mod__d">Rewire how you see growth: why it has become a design question.</p><p className="mod__rw"><s>Growth adds resources</s><b>→ Growth compounds on what the system learns</b></p> <span className="mod__pv" data-pv-count="" /> <span className="mod__cta" data-cta="">See the module →</span></a> <a className="mod" data-mod="m2" href="/rewirex/hyper-convergence/"><div className="mod__top"><span className="mod__n">02</span><span className="mod__badge" data-badge="">COMING NEXT</span></div> <span className="mod__kicker">REFRAMING</span> <h3 className="mod__t">Hyper­convergence</h3><p className="mod__d">Rewire how you see the market: the consumer, the product and the experience.</p><p className="mod__rw"><s>Three things, managed separately</s><b>→ One system, wired for intelligence</b></p> <span className="mod__pv" data-pv-count="" /> <span className="mod__cta" data-cta="">Preview the module →</span></a></div>
               </div>
               <div className="phase phase--2">
                 <div className="phase__head"><span className="phase__num">PHASE 2</span><span className="phase__name">Build</span></div>

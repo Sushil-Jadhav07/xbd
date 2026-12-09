@@ -228,19 +228,19 @@ export default function Page() {
                 <h3>Convergence</h3>
                 <p className="def"><dfn>Convergence</dfn> is the coming together of technologies, data, intelligence, networks and human experiences that previously existed separately.</p>
                 <p className="more">It is the first movement of the X-Framework. On its own, convergence creates possibility, not advantage.</p>
-                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="divergence">
                 <h3>Divergence</h3>
                 <p className="def"><dfn>Divergence</dfn> is what an organisation does with convergence: recombining what has come together into sharply differentiated products, experiences, business models and value propositions.</p>
                 <p className="more">Two companies can converge the same technologies. Divergence is where their designs, and their outcomes, separate.</p>
-                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="x-factor">
                 <h3>X-Factor</h3>
                 <p className="def"><dfn>X-Factor</dfn> is the exponential possibility that convergence and divergence create together: growth that a linear business model cannot easily replicate.</p>
                 <p className="more">In the X-Framework the X-Factor is built from three outcomes: X-treme Reach, X-tracting Emotional Influence and X-tending Value.</p>
-                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/">REWIRE X Module 2</Link> · <Link href="/rewirex/">REWIRE X Modules 3–6</Link></p>
+                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link> · <Link href="/rewirex/">REWIRE X Modules 3–6</Link></p>
               </article>
             </section>
             <section className="ggroup" aria-labelledby="g-the-three-outcomes">
@@ -276,13 +276,13 @@ export default function Page() {
                 <h3>Hyperconvergence</h3>
                 <p className="def"><dfn>Hyperconvergence</dfn> is the increasing combination of capabilities that previously existed separately, such as technology, data, AI, connectivity, experience and ecosystem, so that advantage lies in what an organisation creates by combining them rather than in any single technology.</p>
                 <p className="more">Being connected defined the last era. Hyperconvergence asks whether the organisation is wired for intelligence: whether consumer, product and experience act as one system.</p>
-                <p className="where">Where it is taught: <Link href="/rewirex/">REWIRE X Module 2</Link> · <Link href="/book/">Exponential by Design, the book</Link></p>
+                <p className="where">Where it is taught: <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link> · <Link href="/book/">Exponential by Design, the book</Link></p>
               </article>
               <article className="term" id="networks-within-networks">
                 <h3>Networks within networks</h3>
                 <p className="def"><dfn>Networks within networks</dfn> is the principle that exponential organisations operate through interconnected networks of customers, employees, partners, products, platforms, data, devices and intelligence, each strengthening the others.</p>
                 <p className="more">Value compounds when these networks reinforce one another, which is why growth in such organisations is not proportional to resources.</p>
-                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/courses/the-exponential-shift/">REWIRE X Module 1</Link> · <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="four-networks">
                 <h3>The four networks</h3>
@@ -294,7 +294,7 @@ export default function Page() {
                   <li><b>Value network</b>Creation, exchange and amplification of value</li>
                   <li><b>Intelligence network</b>Data, learning, prediction and inference</li>
                 </ul>
-                <p className="where">Where it is taught: <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="x-os">
                 <h3>X-OS (the Exponential Operating System)</h3>
@@ -318,7 +318,7 @@ export default function Page() {
                 <h3>Hyperpersonalisation</h3>
                 <p className="def"><dfn>Hyperpersonalisation</dfn> is the stage beyond personalisation in which an experience keeps learning from the individual customer and adapting to them.</p>
                 <p className="more">The progression runs from mass, to segmented, to personalised, to hyperpersonalised. The opportunity is not knowing the customer once, but learning from them continuously.</p>
-                <p className="where">Where it is taught: <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
             </section>
             <section className="ggroup" aria-labelledby="g-design-frameworks">
@@ -332,7 +332,7 @@ export default function Page() {
                   <li><b>Emotional sphere</b>Trust, identity and belonging</li>
                   <li><b>Economic sphere</b>How value, payment and exchange flow</li>
                 </ul>
-                <p className="where">Where it is taught: <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="ivr-product-design-framework">
                 <h3>The IVR Product Design Framework</h3>
@@ -343,7 +343,7 @@ export default function Page() {
                   <li><b>Value Creators</b>Activities that keep creating value after purchase</li>
                   <li><b>Revenue Generators</b>Where the converged product earns</li>
                 </ul>
-                <p className="where">Where it is taught: <Link href="/book/">Exponential by Design, the book</Link> · <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/book/">Exponential by Design, the book</Link> · <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="three-dimensions-of-experience">
                 <h3>The three dimensions of experience</h3>
@@ -354,7 +354,7 @@ export default function Page() {
                   <li><b>Moment-based</b>The instant economy, measured in seconds</li>
                   <li><b>Value-based</b>The deepest level of loyalty</li>
                 </ul>
-                <p className="where">Where it is taught: <Link href="/rewirex/">REWIRE X Module 2</Link></p>
+                <p className="where">Where it is taught: <Link href="/rewirex/hyper-convergence/">REWIRE X Module 2</Link></p>
               </article>
               <article className="term" id="rewire-x">
                 <h3>REWIRE X</h3>

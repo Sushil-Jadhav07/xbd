@@ -261,13 +261,13 @@ export default function Page() {
                   <img src="https://i.ytimg.com/vi/RgfVHx6D3Os/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
                   <span className="vid__play" aria-hidden="true" />
                   <span className="vid__cap"><b>Chapter 3 · Hyper-converged Eco-system</b><span>Anuj Pandey · Chapter video</span></span>
-                </a> <p className="chap__line">The construct of the hyper-converged ecosystem: designing adaptive, intelligent systems.</p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div></div>
+                </a> <p className="chap__line">The construct of the hyper-converged ecosystem: designing adaptive, intelligent systems.</p><div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/hyper-convergence/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div></div>
               <div className="chap" id="ch-4" role="tabpanel" aria-labelledby="tab-ch-4" tabIndex="0" hidden>
                 <p className="chap__k">Part II · Building the Foundation</p>
                 <h3>Chapter 4 · The ‘X’ Factor Unveiled</h3>
                 <div className="chap__novid">Chapter video to come</div>
                 <p className="chap__line">Convergence, divergence and the X-Factor: growth that a linear business model cannot replicate.</p>
-                <div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div>
+                <div className="chap__go"><span>Learn it in REWIRE X</span><Link href="/rewirex/hyper-convergence/" data-track="book-chapter-module">Module 2 · Hyper-Convergence →</Link></div>
               </div>
               <div className="chap" id="ch-5" role="tabpanel" aria-labelledby="tab-ch-5" tabIndex="0" hidden><p className="chap__k">Part II · Building the Foundation</p><h3>Chapter 5 · ‘X’-treme Reach</h3> <a className="vid" href="https://www.youtube.com/watch?v=e786Hv2nM9A" rel="noopener" data-yt="e786Hv2nM9A" data-yt-inline="" data-title="Chapter 5 · X-treme Reach" aria-label="Play video: Chapter 5 · X-treme Reach">
                   <img src="https://i.ytimg.com/vi/e786Hv2nM9A/hqdefault.jpg" alt="" loading="lazy" decoding="async" />

@@ -19,10 +19,9 @@
   # Founding Members page lives under the Learning Hub
   RewriteRule ^founding-members/?$ /rewirex/founding-members/ [R=301,L]
   # The Learning Hub moved from /learning-hub to /rewirex (December 2026)
-  # Module pages retired: Module 1 sells on the course page, Module 2 waits on the hub
+  # Module 1 page retired: it sells on the course page
   RewriteRule ^(learning-hub|rewirex)/the-exponential-shift/?$ /courses/the-exponential-shift/ [R=301,L]
-  RewriteRule ^(learning-hub|rewirex)/hyper-convergence/?$ /rewirex/ [R=301,L]
-  RewriteRule ^learning-hub/?$ /rewirex/ [R=301,L]
+    RewriteRule ^learning-hub/?$ /rewirex/ [R=301,L]
   RewriteRule ^learning-hub/(.+)$ /rewirex/$1 [R=301,L]
   # Short link used in social posts and UTM examples
   RewriteRule ^rewire/?$ /courses/the-exponential-shift/ [R=301,L]

@@ -12,6 +12,7 @@ const pages = [
   { path: '/rewirex/', updated: '2026-11-15', priority: 0.9 },
   { path: '/courses/the-exponential-shift/', updated: '2026-11-15', priority: 0.9 },
   { path: '/rewirex/founding-members/', updated: '2026-12-04', priority: 0.9 },
+  { path: '/rewirex/hyper-convergence/', updated: '2026-12-09', priority: 0.8 },
   { path: '/organisations/', updated: '2026-11-15', priority: 0.9 },
   { path: '/about-anuj/', updated: '2026-11-15', priority: 0.7 },
   { path: '/insights/', updated: '2026-11-15', priority: 0.7 },

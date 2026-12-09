@@ -1,5 +1,5 @@
 /* Cookie consent + Google Tag Manager for the static HTML pages
-   (/courses/the-exponential-shift/, /rewirex/founding-members/).
+   (/courses/the-exponential-shift/, /rewirex/founding-members/, /rewirex/hyper-convergence/).
    Same behaviour as src/components/xbd/Consent.js on the rest of the site: nothing that tracks
    visitors loads until they press "Accept". The choice is shared across the site through
    localStorage ("xbd.consent" = "granted" | "denied"). Keep GTM_ID and SALESIQ_SRC in step with

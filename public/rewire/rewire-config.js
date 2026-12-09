@@ -18,7 +18,7 @@ window.REWIRE = {
     founding: "/rewirex/founding-members/",
     // Course landing page (enrol + checkout): every "start / enrol / watch the lesson" button for Module 1.
     course: "/courses/the-exponential-shift/",
-    m2:  "/rewirex/",
+    m2:  "/rewirex/hyper-convergence/",
     bookCall:      "https://xbdconsulting.zohobookings.in/358162000000389048/#/358162000000389048?booknow=true",
     assessment:    "https://assessment-xbd.replit.app/",
     book:          "https://www.xbd.co.in/book",
